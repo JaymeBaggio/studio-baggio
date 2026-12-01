@@ -770,6 +770,17 @@ const firecrawlWorkflow: Array<{ title: string; Icon: LucideIcon; items: string[
 const setupStyleSlugs = new Set(["ai-set-up-guide", "how-to-master-seo-ai-search-2026"]);
 const ninetyDaysSlug = "how-to-build-an-ai-literate-business-in-90-days";
 
+// Intrinsic pixel sizes so the browser reserves each figure's space before it loads
+// (CSS still scales them to the column: width 100%, height auto).
+const setupFigureSizes: Record<string, { width: number; height: number }> = {
+  "/insights/how-to-master-seo-ai-search-2026/difference-in-one-glance.png": { width: 4140, height: 1380 },
+  "/insights/how-to-master-seo-ai-search-2026/how-ai-search-answers.png": { width: 2064, height: 2148 },
+  "/insights/how-to-master-seo-ai-search-2026/how-to-get-named.png": { width: 2082, height: 1470 },
+  "/insights/ai-set-up-guide/key-files.png": { width: 1372, height: 588 },
+  "/insights/ai-set-up-guide/setup-at-a-glance.png": { width: 2240, height: 1024 },
+  "/insights/ai-set-up-guide/team.png": { width: 1376, height: 508 }
+};
+
 function ArticleSetupFigure({
   caption,
   src,
@@ -785,7 +796,13 @@ function ArticleSetupFigure({
     <figure className="insight-article-setup-figure">
       <figcaption>{caption}</figcaption>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} style={maxWidth ? { maxWidth } : undefined} />
+      <img
+        src={src}
+        alt={alt}
+        width={setupFigureSizes[src]?.width}
+        height={setupFigureSizes[src]?.height}
+        style={maxWidth ? { maxWidth } : undefined}
+      />
     </figure>
   );
 }
