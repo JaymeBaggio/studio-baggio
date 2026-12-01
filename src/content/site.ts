@@ -1440,7 +1440,7 @@ export const servicesPage = {
       },
       {
         name: "Professional Adviser",
-        href: "https://www.professionaladviser.com/news/4407649/could-linkedin-ai-platform-financial-advisers-best-kept-secret",
+        href: "https://www.professionaladviser.com/news/4527581/linkedin-ai-platform-financial-advisers-best-kept-secret",
         logo: "/assets/logos/professional-adviser-print.png",
         width: 193
       },

@@ -185,7 +185,7 @@ export const insightArticles: InsightArticle[] = [
     summary: "These three documents can supercharge your output- they should be one page each, in plain English.",
     preview: "These three documents can supercharge your output- they should be one page each, in plain English. What the business does, who you serve, and how you work.",
     thesis: "AI is only as good as what it knows about your business.",
-    metaTitle: "3x documents that can 10x the effectiveness of AI in your business | Studio Baggio",
+    metaTitle: "3x documents that can 10x the effectiveness of AI in your business",
     metaDescription: "The three documents that give AI the context it needs: what your business does, who you serve, and how you work. With examples to copy and the prompt that writes them.",
     related: [
       "chatgpt-for-business-owners",

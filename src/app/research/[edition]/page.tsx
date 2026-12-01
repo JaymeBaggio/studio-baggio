@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: ResearchEditionPageProps): Pr
   const edition = getResearchEditionDefinition(slug);
   if (!edition) return {};
   const route = getResearchEditionPath(edition);
-  const title = "93 of the UK's top 150 financial advice firms were invisible in AI search";
+  const title = "93 of 150 top UK financial advice firms were invisible in AI search";
   const description =
     "Across 450 answers, AI relied on a narrow source ecosystem while 93 of 150 established UK financial advice firms remained invisible.";
 
