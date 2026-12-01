@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ResearchDrawer } from "./ResearchDrawer.client";
 import { LawSelect } from "./law-select";
+import { useResearchDetail } from "./use-research-detail";
 
 export type LawQuestion = {
   id: string;
@@ -46,6 +47,30 @@ export type LawEntity = {
     pages: Array<{ title: string; url: string; host: string; count: number }>;
   }>;
 };
+
+// What the page ships: question summaries, and entity appearances reduced to ids and counts
+// (question text and area are rejoined in the browser). Drawer firms and sources load per question.
+export type LawQuestionSummary = Pick<LawQuestion, "id" | "areaIndex" | "area" | "type" | "question" | "answerCount">;
+export type LawQuestionDetail = Pick<LawQuestion, "firms" | "topSources">;
+export type LawEntityLite = Omit<LawEntity, "appearances"> & {
+  appearances: Array<Pick<LawEntity["appearances"][number], "questionId" | "namedAnswers" | "citedAnswers">>;
+};
+export type LawEntityAppearance = LawEntityLite["appearances"][number] & { question: string; area: string };
+export type LawEntityView = Omit<LawEntity, "appearances"> & { appearances: LawEntityAppearance[] };
+
+export const lawQuestionDetailUrl = (questionId: string) =>
+  `/api/research/uk-law-2026/questions/${encodeURIComponent(questionId)}`;
+
+export function rejoinLawEntities(entities: LawEntityLite[], questions: LawQuestionSummary[]): LawEntityView[] {
+  const byId = new Map(questions.map((question) => [question.id, question]));
+  return entities.map((entity) => ({
+    ...entity,
+    appearances: entity.appearances.flatMap((appearance) => {
+      const question = byId.get(appearance.questionId);
+      return question ? [{ ...appearance, question: question.question, area: question.area }] : [];
+    })
+  }));
+}
 
 export type LawLegal500Ranking = {
   canonicalName: string;
@@ -164,10 +189,24 @@ export function LawMethodDrawer() {
   );
 }
 
-function LawQuestionDrawerContent({ question }: { question: LawQuestion }) {
-  const suggestedFirms = question.firms.filter((firm) => firm.namedAnswers > 0).sort((left, right) => right.namedAnswers - left.namedAnswers || left.name.localeCompare(right.name, "en-GB")).slice(0, 12);
-  const citedFirms = question.firms.filter((firm) => firm.citedAnswers > 0).sort((left, right) => right.citedAnswers - left.citedAnswers || left.name.localeCompare(right.name, "en-GB")).slice(0, 12);
-  const sources = question.topSources.slice(0, 12);
+function LawQuestionDrawerContent({ question }: { question: LawQuestionSummary }) {
+  const detail = useResearchDetail<LawQuestionDetail>(lawQuestionDetailUrl(question.id));
+  if (detail.status !== "ready") {
+    return (
+      <div className="law-question-drawer__content">
+        <p className="law-question-drawer__loading" role="status">
+          {detail.status === "error" ? "The answers could not be loaded. Please try again." : "Loading…"}
+        </p>
+      </div>
+    );
+  }
+  return <LawQuestionDrawerDetail question={question} detail={detail.data} />;
+}
+
+function LawQuestionDrawerDetail({ question, detail }: { question: LawQuestionSummary; detail: LawQuestionDetail }) {
+  const suggestedFirms = detail.firms.filter((firm) => firm.namedAnswers > 0).sort((left, right) => right.namedAnswers - left.namedAnswers || left.name.localeCompare(right.name, "en-GB")).slice(0, 12);
+  const citedFirms = detail.firms.filter((firm) => firm.citedAnswers > 0).sort((left, right) => right.citedAnswers - left.citedAnswers || left.name.localeCompare(right.name, "en-GB")).slice(0, 12);
+  const sources = detail.topSources.slice(0, 12);
   return (
     <div className="law-question-drawer__content">
       <p className="law-question-drawer__intro">
@@ -243,7 +282,7 @@ function LawQuestionDrawerContent({ question }: { question: LawQuestion }) {
   );
 }
 
-export function LawQuestionExplorer({ questions }: { questions: LawQuestion[] }) {
+export function LawQuestionExplorer({ questions }: { questions: LawQuestionSummary[] }) {
   const [query, setQuery] = useState("");
   const [type, setType] = useState<"problem" | "choice" | "all">("all");
   const [area, setArea] = useState("all");

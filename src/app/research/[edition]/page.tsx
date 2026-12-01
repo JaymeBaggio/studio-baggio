@@ -16,7 +16,7 @@ import {
   getResearchEditionPath,
   researchEditions
 } from "@/content/research";
-import { loadFa3ReportView } from "@/lib/fa3-report-data";
+import { loadFa3ReportView, toFa3PageData } from "@/lib/fa3-report-data";
 import { siteUrl } from "@/lib/utils";
 import { LastWordMark } from "@/components/last-word-mark";
 
@@ -86,6 +86,7 @@ export default async function ResearchEditionPage({ params }: ResearchEditionPag
   if (!edition || slug !== "uk-financial-advice-2026") notFound();
 
   const report = await loadFa3ReportView();
+  const pageData = toFa3PageData(report);
   const findings = report.headline_findings;
   const validCandidateOccurrences = findings.candidate_occurrence_count;
   const ownDomainShare = Math.round(
@@ -332,7 +333,7 @@ export default async function ResearchEditionPage({ params }: ResearchEditionPag
         </div>
       </section>
 
-      <Fa3FamilyViews families={report.nationalFamilies} />
+      <Fa3FamilyViews families={pageData.families} />
 
       <section className="fa3-section fa3-context fa3-context--compact" aria-labelledby="fa3-context-title">
         <div className="editorial-container">
@@ -393,12 +394,12 @@ export default async function ResearchEditionPage({ params }: ResearchEditionPag
         </div>
       </section>
 
-      <Fa3QuestionExplorer studyQuestions={report.studyQuestions} />
+      <Fa3QuestionExplorer studyQuestions={pageData.studyQuestions} />
 
       <Fa3BreadthExplorer
-        entities={report.breadth}
-        searchEntities={report.searchEntities}
-        questions={report.questions}
+        entities={pageData.breadth}
+        searchEntities={pageData.searchEntities}
+        questions={pageData.questions}
       />
 
       <section className="fa3-section fa3-conclusion" aria-labelledby="fa3-conclusion-title">

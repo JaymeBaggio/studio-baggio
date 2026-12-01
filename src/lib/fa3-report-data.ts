@@ -533,3 +533,92 @@ export async function loadFa3ReportView(): Promise<Fa3ReportView> {
     limitations: raw.limitations
   };
 }
+
+// What the page ships to the browser: only the fields the views display or rank by.
+// The full evidence package stays on the server.
+export type Fa3PageEntity = Pick<
+  ReportEntity,
+  | "entity_id"
+  | "canonical_name"
+  | "score"
+  | "candidate_presence_rate"
+  | "candidate_answers"
+  | "family_scores"
+  | "national_families_reached"
+>;
+export type Fa3PageCandidate = Pick<QuestionCandidate, "entity_id" | "shortlist_position" | "own_domain_cited">;
+export type Fa3PageQuestion = Pick<QuestionView, "query_id" | "query_text" | "family" | "valid_answer_count"> & {
+  answers: Array<Pick<QuestionAnswer, "provider" | "repetition"> & { candidates: Fa3PageCandidate[] }>;
+};
+export type Fa3PageFamily = Pick<FamilyView, "family"> & { entities: Fa3PageEntity[] };
+export const FA3_DRAWER_LIST_LENGTH = 5;
+export type Fa3PageStudyQuestion = Pick<StudyQuestion, "query_id" | "query_text" | "stage"> & {
+  evidence: Pick<StudyQuestionEvidence, "kind" | "valid_answer_count"> & {
+    firm_count: number;
+    source_count: number;
+    firms: Array<Pick<StudyQuestionFirm, "name" | "recommended_answers" | "named_answers" | "cited_answers">>;
+    sources: Array<Pick<StudyQuestionSource, "domain" | "answer_count"> & { url: string }>;
+  };
+};
+
+const toPageEntity = (entity: ReportEntity): Fa3PageEntity => ({
+  entity_id: entity.entity_id,
+  canonical_name: entity.canonical_name,
+  score: entity.score,
+  candidate_presence_rate: entity.candidate_presence_rate,
+  candidate_answers: entity.candidate_answers,
+  family_scores: entity.family_scores,
+  national_families_reached: entity.national_families_reached
+});
+
+export function toFa3PageData(report: Fa3ReportView) {
+  return {
+    families: report.nationalFamilies.map((family): Fa3PageFamily => ({
+      family: family.family,
+      entities: family.entities.map(toPageEntity)
+    })),
+    breadth: report.breadth.map(toPageEntity),
+    searchEntities: report.searchEntities.map(toPageEntity),
+    questions: report.questions.map((question): Fa3PageQuestion => ({
+      query_id: question.query_id,
+      query_text: question.query_text,
+      family: question.family,
+      valid_answer_count: question.valid_answer_count,
+      answers: question.answers.map((answer) => ({
+        provider: answer.provider,
+        repetition: answer.repetition,
+        candidates: answer.candidates.map(({ entity_id, shortlist_position, own_domain_cited }) => ({
+          entity_id,
+          shortlist_position,
+          own_domain_cited
+        }))
+      }))
+    })),
+    studyQuestions: report.studyQuestions.map((question): Fa3PageStudyQuestion => ({
+      query_id: question.query_id,
+      query_text: question.query_text,
+      stage: question.stage,
+      evidence: {
+        kind: question.evidence.kind,
+        valid_answer_count: question.evidence.valid_answer_count,
+        firm_count: question.evidence.firms.length,
+        source_count: question.evidence.sources.length,
+        firms: question.evidence.firms
+          .slice(0, FA3_DRAWER_LIST_LENGTH)
+          .map(({ name, recommended_answers, named_answers, cited_answers }) => ({
+            name,
+            recommended_answers,
+            named_answers,
+            cited_answers
+          })),
+        sources: question.evidence.sources
+          .slice(0, FA3_DRAWER_LIST_LENGTH)
+          .map((source) => ({
+            domain: source.domain,
+            answer_count: source.answer_count,
+            url: source.urls[0] ?? `https://${source.domain}`
+          }))
+      }
+    }))
+  };
+}

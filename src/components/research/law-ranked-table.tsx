@@ -1,7 +1,13 @@
 "use client";
 
 import { Fragment, useMemo, useState } from "react";
-import type { LawEntity, LawLegal500Ranking } from "./law-report-explorers";
+import {
+  rejoinLawEntities,
+  type LawEntityLite,
+  type LawEntityView,
+  type LawLegal500Ranking,
+  type LawQuestionSummary
+} from "./law-report-explorers";
 import { LawSelect } from "./law-select";
 import { ResearchDrawer } from "./ResearchDrawer.client";
 
@@ -12,8 +18,8 @@ const compact = (value: string) => value.toLocaleLowerCase("en-GB").replace(/[^a
 
 
 type FirmRow = {
-  entity: LawEntity;
-  appearances: LawEntity["appearances"];
+  entity: LawEntityView;
+  appearances: LawEntityView["appearances"];
   recommended: number;
   cited: number;
   problems: number;
@@ -64,14 +70,16 @@ function LawFirmPanel({ row, area }: { row: FirmRow; area: string }) {
 }
 
 export function LawRankedTable({
-  entities,
+  entities: liteEntities,
+  questions,
   legal500Rankings,
   areas,
   trackedFirmCount,
   studyAnswerCount,
   namedAnswerOverrides = {}
 }: {
-  entities: LawEntity[];
+  entities: LawEntityLite[];
+  questions: LawQuestionSummary[];
   legal500Rankings: LawLegal500Ranking[];
   areas: string[];
   trackedFirmCount: number;
@@ -84,6 +92,7 @@ export function LawRankedTable({
   const [sort, setSort] = useState<SortKey>("recommended");
   const [dir, setDir] = useState<"desc" | "asc">("desc");
   const [limit, setLimit] = useState(50);
+  const entities = useMemo(() => rejoinLawEntities(liteEntities, questions), [liteEntities, questions]);
 
   const tierIndex = useMemo(() => {
     const map = new Map<string, Map<string, number>>();
@@ -98,7 +107,7 @@ export function LawRankedTable({
   const searchableEntities = useMemo(() => {
     const existingNames = new Set(entities.map((entity) => entity.name));
     const comparisonNames = [...new Set(legal500Rankings.map((ranking) => ranking.canonicalName))];
-    const comparisonOnlyEntities: LawEntity[] = comparisonNames
+    const comparisonOnlyEntities: LawEntityView[] = comparisonNames
       .filter((name) => !existingNames.has(name))
       .map((name) => ({
         name,

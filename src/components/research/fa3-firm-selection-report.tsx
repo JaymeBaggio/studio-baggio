@@ -4,10 +4,12 @@ import { Search } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type {
-  FamilyView,
-  QuestionCandidate,
+  Fa3PageCandidate,
+  Fa3PageEntity,
+  Fa3PageFamily,
+  Fa3PageQuestion,
+  Fa3PageStudyQuestion,
   QuestionView,
-  ReportEntity,
   StudyQuestion
 } from "@/lib/fa3-report-data";
 import { LawSelect } from "./law-select";
@@ -58,7 +60,7 @@ const collator = new Intl.Collator("en-GB", { numeric: true, sensitivity: "base"
 const ANSWERS_PER_NATIONAL_FAMILY = 45;
 const ANSWERS_PER_QUESTION = 9;
 
-type FirmOccurrence = QuestionCandidate & {
+type FirmOccurrence = Fa3PageCandidate & {
   query_id: string;
   query_text: string;
   family: string;
@@ -70,7 +72,7 @@ function percentage(value = 0) {
   return pct.format(value);
 }
 
-function familyRecommendationCount(entity: ReportEntity) {
+function familyRecommendationCount(entity: Fa3PageEntity) {
   return Math.round((entity.candidate_presence_rate ?? 0) * ANSWERS_PER_NATIONAL_FAMILY);
 }
 
@@ -80,7 +82,7 @@ function questionStageLabel(stage: StudyQuestion["stage"]) {
   return "Choosing a firm";
 }
 
-function StudyQuestionDrawerContent({ question }: { question: StudyQuestion }) {
+function StudyQuestionDrawerContent({ question }: { question: Fa3PageStudyQuestion }) {
   const { evidence } = question;
   const isSelection = evidence.kind === "verified_selection";
   const visibleFirms = evidence.firms.slice(0, 5);
@@ -96,13 +98,13 @@ function StudyQuestionDrawerContent({ question }: { question: StudyQuestion }) {
 
       <div className="fa3-drawer-summary">
         <div>
-          <strong>{evidence.firms.length}</strong>
+          <strong>{evidence.firm_count}</strong>
           <span>
             {isSelection ? "firms were recommended" : "established firms were named or cited"}
           </span>
         </div>
         <div>
-          <strong>{evidence.sources.length}</strong>
+          <strong>{evidence.source_count}</strong>
           <span>websites were cited</span>
         </div>
       </div>
@@ -144,9 +146,9 @@ function StudyQuestionDrawerContent({ question }: { question: StudyQuestion }) {
                 : `No established firm was named or cited in the ${evidence.valid_answer_count} ${answerWord}.`}
             </p>
           )}
-          {evidence.firms.length > visibleFirms.length ? (
+          {evidence.firm_count > visibleFirms.length ? (
             <p className="fa3-question-evidence__more">
-              {evidence.firms.length - visibleFirms.length} other firms appeared less often.
+              {evidence.firm_count - visibleFirms.length} other firms appeared less often.
             </p>
           ) : null}
         </section>
@@ -160,7 +162,7 @@ function StudyQuestionDrawerContent({ question }: { question: StudyQuestion }) {
               {visibleSources.map((source) => (
                 <li key={source.domain}>
                   <a
-                    href={source.urls[0] ?? `https://${source.domain}`}
+                    href={source.url}
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -173,9 +175,9 @@ function StudyQuestionDrawerContent({ question }: { question: StudyQuestion }) {
           ) : (
             <p className="fa3-empty-result">No website citation was available.</p>
           )}
-          {evidence.sources.length > visibleSources.length ? (
+          {evidence.source_count > visibleSources.length ? (
             <p className="fa3-question-evidence__more">
-              {evidence.sources.length - visibleSources.length} other websites were cited less often.
+              {evidence.source_count - visibleSources.length} other websites were cited less often.
             </p>
           ) : null}
         </section>
@@ -193,7 +195,7 @@ function StudyQuestionDrawerContent({ question }: { question: StudyQuestion }) {
 export function Fa3QuestionExplorer({
   studyQuestions
 }: {
-  studyQuestions: StudyQuestion[];
+  studyQuestions: Fa3PageStudyQuestion[];
 }) {
   const groups = [
     {
@@ -279,7 +281,7 @@ export function Fa3QuestionExplorer({
   );
 }
 
-function FamilyColumn({ family }: { family: FamilyView }) {
+function FamilyColumn({ family }: { family: Fa3PageFamily }) {
   const leader = [...family.entities]
     .sort((left, right) => {
       return (
@@ -300,7 +302,7 @@ function FamilyColumn({ family }: { family: FamilyView }) {
   );
 }
 
-export function Fa3FamilyViews({ families }: { families: FamilyView[] }) {
+export function Fa3FamilyViews({ families }: { families: Fa3PageFamily[] }) {
   return (
     <section className="fa3-section fa3-family-section" aria-labelledby="fa3-families-title">
       <div className="editorial-container">
@@ -326,9 +328,9 @@ export function Fa3BreadthExplorer({
   searchEntities,
   questions
 }: {
-  entities: ReportEntity[];
-  searchEntities: ReportEntity[];
-  questions: QuestionView[];
+  entities: Fa3PageEntity[];
+  searchEntities: Fa3PageEntity[];
+  questions: Fa3PageQuestion[];
 }) {
   const [search, setSearch] = useState("");
   const [family, setFamily] = useState("all");
@@ -626,7 +628,7 @@ function FirmEvidenceContent({
   entity,
   occurrences
 }: {
-  entity: ReportEntity;
+  entity: Fa3PageEntity;
   occurrences: FirmOccurrence[];
 }) {
   const groupedQuestions = useMemo(() => {
@@ -799,6 +801,6 @@ export function Fa3MethodDrawer() {
   );
 }
 
-export function sortEntitiesAlphabetically(entities: ReportEntity[]) {
+export function sortEntitiesAlphabetically<T extends Pick<Fa3PageEntity, "canonical_name">>(entities: T[]) {
   return [...entities].sort((left, right) => collator.compare(left.canonical_name, right.canonical_name));
 }

@@ -4,6 +4,7 @@ import { Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { ResearchDrawer } from "./ResearchDrawer.client";
 import { LawSelect } from "./law-select";
+import { useResearchDetail } from "./use-research-detail";
 
 type EntityScore = {
   id: string;
@@ -80,6 +81,37 @@ export type SportsQuestion = {
     isGeminiRedirect: boolean;
   }>;
 };
+
+// What the page ships: question summaries, and entity appearances reduced to ids and
+// counts (question text and labels are rejoined from the summaries in the browser).
+// Sample answers and source links load per question when its drawer opens.
+export type SportsQuestionDetail = Pick<SportsQuestion, "samples" | "sources">;
+export type SportsQuestionSummary = Omit<SportsQuestion, "samples" | "sources">;
+export type SportsEntityLite = Omit<SportsEntity, "appearances"> & {
+  appearances: Array<Pick<SportsEntity["appearances"][number], "questionId" | "answerCount" | "providers">>;
+};
+
+export const sportsQuestionDetailUrl = (questionId: string) =>
+  `/api/research/uk-sports-law-2026/questions/${encodeURIComponent(questionId)}`;
+
+function rejoinEntities(entities: SportsEntityLite[], questions: SportsQuestionSummary[]): SportsEntity[] {
+  const byId = new Map(questions.map((question) => [question.id, question]));
+  return entities.map((entity) => ({
+    ...entity,
+    appearances: entity.appearances.flatMap((appearance) => {
+      const question = byId.get(appearance.questionId);
+      if (!question) return [];
+      return [{
+        ...appearance,
+        question: question.question,
+        sport: question.sport,
+        sportLabel: question.sportLabel,
+        buyerType: question.buyerType,
+        legalNeed: question.legalNeed
+      }];
+    })
+  }));
+}
 
 const providerLabels = {
   openai: "ChatGPT",
@@ -280,7 +312,14 @@ function scopeEntityToPracticeArea(entity: SportsEntity, practiceArea: string): 
   };
 }
 
-export function SportsEntityExplorer({ entities }: { entities: SportsEntity[] }) {
+export function SportsEntityExplorer({
+  entities: liteEntities,
+  questions
+}: {
+  entities: SportsEntityLite[];
+  questions: SportsQuestionSummary[];
+}) {
+  const entities = useMemo(() => rejoinEntities(liteEntities, questions), [liteEntities, questions]);
   const [query, setQuery] = useState("");
   const [entityType, setEntityType] = useState("all");
   const [sport, setSport] = useState("all");
@@ -505,34 +544,11 @@ export function SportsEntityExplorer({ entities }: { entities: SportsEntity[] })
   );
 }
 
-function QuestionDrawerContent({ question }: { question: SportsQuestion }) {
+function QuestionDrawerDetail({ question, detail }: { question: SportsQuestionSummary; detail: SportsQuestionDetail }) {
   const [provider, setProvider] = useState<QuestionSample["provider"]>("openai");
-  const sample = question.samples.find((item) => item.provider === provider) ?? question.samples[0];
-  const recommendations = [...question.firms, ...question.lawyers, ...question.chambers]
-    .sort((left, right) => right.answerCount - left.answerCount || left.name.localeCompare(right.name));
+  const sample = detail.samples.find((item) => item.provider === provider) ?? detail.samples[0];
   return (
-    <div className="sports-question-drawer__content">
-      <div className="sports-question-drawer__summary">
-        <span>{question.sportLabel}</span>
-        <span>{humanise(question.buyerType)}</span>
-        <span>{humanise(question.legalNeed)}</span>
-      </div>
-      <section className="sports-question-drawer__names">
-        <header>
-          <h3>Names appearing most often</h3>
-          <span>Counted across nine answers</span>
-        </header>
-        {recommendations.length ? (
-          <ol>
-            {recommendations.slice(0, 16).map((entity) => (
-              <li key={`${question.id}-${entity.id}`}>
-                <span>{entity.name}</span>
-                <strong>{entity.answerCount}/9</strong>
-              </li>
-            ))}
-          </ol>
-        ) : <p>No tracked firm, lawyer or chambers appeared.</p>}
-      </section>
+    <>
       <section className="sports-question-drawer__samples">
         <header>
           <div>
@@ -540,7 +556,7 @@ function QuestionDrawerContent({ question }: { question: SportsQuestion }) {
             <span>One captured answer from each platform</span>
           </div>
           <div role="tablist" aria-label="Choose sample platform">
-            {question.samples.map((item) => (
+            {detail.samples.map((item) => (
               <button
                 key={item.provider}
                 type="button"
@@ -571,9 +587,9 @@ function QuestionDrawerContent({ question }: { question: SportsQuestion }) {
       </section>
       <section className="sports-question-drawer__all-sources">
         <h3>All links supplied for this question</h3>
-        <p>{question.sources.length} distinct captured URLs across the nine answers.</p>
+        <p>{detail.sources.length} distinct captured URLs across the nine answers.</p>
         <ol>
-          {question.sources.map((source, index) => (
+          {detail.sources.map((source, index) => (
             <li key={`${question.id}-${source.url}-${index}`}>
               <a href={source.url} target="_blank" rel="noreferrer">{source.domain}</a>
               <span>
@@ -584,6 +600,44 @@ function QuestionDrawerContent({ question }: { question: SportsQuestion }) {
           ))}
         </ol>
       </section>
+    </>
+  );
+}
+
+function QuestionDrawerContent({ question }: { question: SportsQuestionSummary }) {
+  const detail = useResearchDetail<SportsQuestionDetail>(sportsQuestionDetailUrl(question.id));
+  const recommendations = [...question.firms, ...question.lawyers, ...question.chambers]
+    .sort((left, right) => right.answerCount - left.answerCount || left.name.localeCompare(right.name));
+  return (
+    <div className="sports-question-drawer__content">
+      <div className="sports-question-drawer__summary">
+        <span>{question.sportLabel}</span>
+        <span>{humanise(question.buyerType)}</span>
+        <span>{humanise(question.legalNeed)}</span>
+      </div>
+      <section className="sports-question-drawer__names">
+        <header>
+          <h3>Names appearing most often</h3>
+          <span>Counted across nine answers</span>
+        </header>
+        {recommendations.length ? (
+          <ol>
+            {recommendations.slice(0, 16).map((entity) => (
+              <li key={`${question.id}-${entity.id}`}>
+                <span>{entity.name}</span>
+                <strong>{entity.answerCount}/9</strong>
+              </li>
+            ))}
+          </ol>
+        ) : <p>No tracked firm, lawyer or chambers appeared.</p>}
+      </section>
+      {detail.status === "ready" ? (
+        <QuestionDrawerDetail question={question} detail={detail.data} />
+      ) : (
+        <p className="sports-question-drawer__loading" role="status">
+          {detail.status === "error" ? "The answers could not be loaded. Please try again." : "Loading…"}
+        </p>
+      )}
       <p className="fa3-question-evidence__caveat">
         Sample answers are published as captured. The report does not endorse their recommendations
         or assess whether the legal guidance is correct.
@@ -592,7 +646,7 @@ function QuestionDrawerContent({ question }: { question: SportsQuestion }) {
   );
 }
 
-export function SportsQuestionExplorer({ questions }: { questions: SportsQuestion[] }) {
+export function SportsQuestionExplorer({ questions }: { questions: SportsQuestionSummary[] }) {
   const [query, setQuery] = useState("");
   const [sport, setSport] = useState("all");
   const [buyerType, setBuyerType] = useState("all");

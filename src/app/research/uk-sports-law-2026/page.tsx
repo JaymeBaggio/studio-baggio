@@ -7,7 +7,9 @@ import {
   SportsLawMethodDrawer,
   SportsQuestionExplorer,
   type SportsEntity,
-  type SportsQuestion
+  type SportsEntityLite,
+  type SportsQuestion,
+  type SportsQuestionSummary
 } from "@/components/research/sports-law-report-explorers";
 import sportsReportData from "@/data/sports-law-report-data.json";
 import { pageMetadata } from "@/lib/metadata";
@@ -53,6 +55,17 @@ type SportsReportData = {
 };
 
 const report = sportsReportData as unknown as SportsReportData;
+// Sample answers and source links load per question from the detail route when a drawer opens.
+const questionSummaries: SportsQuestionSummary[] = report.questions.map((question) => {
+  const summary: Partial<SportsQuestion> = { ...question };
+  delete summary.samples;
+  delete summary.sources;
+  return summary as SportsQuestionSummary;
+});
+const entityList: SportsEntityLite[] = report.entities.map((entity) => ({
+  ...entity,
+  appearances: entity.appearances.map(({ questionId, answerCount, providers }) => ({ questionId, answerCount, providers }))
+}));
 const sportResults = [
   { sport: "Football", firms: [{ name: "Stewarts", answers: 26 }, { name: "Centrefield", answers: 25 }, { name: "Brabners", answers: 23 }] },
   { sport: "Rugby", firms: [{ name: "Brabners", answers: 57 }, { name: "Morgan Sports Law", answers: 36 }, { name: "Rylands Garth", answers: 23 }] },
@@ -384,9 +397,9 @@ export default function UkSportsLawReportPage() {
         </div>
       </section>
 
-      <SportsEntityExplorer entities={report.entities} />
+      <SportsEntityExplorer entities={entityList} questions={questionSummaries} />
 
-      <SportsQuestionExplorer questions={report.questions} />
+      <SportsQuestionExplorer questions={questionSummaries} />
 
       <ResearchAuditCta
         href="/contact?intent=ai-search-audit&utm_content=sports-law-report"

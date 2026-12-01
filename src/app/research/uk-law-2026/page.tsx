@@ -6,8 +6,9 @@ import {
   LawMethodDrawer,
   LawQuestionExplorer,
   type LawEntity,
+  type LawEntityLite,
   type LawLegal500Ranking,
-  type LawQuestion
+  type LawQuestionSummary
 } from "@/components/research/law-report-explorers";
 import { LawRankedTable } from "@/components/research/law-ranked-table";
 import lawLegal500Benchmark from "@/data/law-legal500-benchmark.json";
@@ -17,6 +18,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { researchDataLicense } from "@/lib/research-schema";
 import { siteUrl } from "@/lib/utils";
 import { LastWordMark } from "@/components/last-word-mark";
+import { lawQuestions, lawrenceStephensRecommendationCounts } from "@/lib/law-report-questions";
 import { ResearchAuditCta } from "@/components/research";
 import { seoSearchPlanName } from "@/content/site";
 
@@ -31,41 +33,6 @@ const namedAnswerOverrides = {
     "LAW-BEST-10": 4
   }
 };
-
-// The capture recorded this firm as "Lawrence Stephens", while the Legal 500
-// comparison row uses "Lawrence Stephens Solicitors". These reviewed counts
-// restore the five exact-name recommendations that the original merge omitted.
-const lawrenceStephensRecommendationCounts: Record<string, number> = {
-  "LAW-SPT-01": 2,
-  "LAW-SPT-02": 2,
-  "LAW-SPT-03": 1
-};
-
-function withLawrenceStephensRecommendations(source: LawQuestion[]): LawQuestion[] {
-  return source.map((question) => {
-    const count = lawrenceStephensRecommendationCounts[question.id];
-    if (!count) return question;
-
-    const named = question.named.some((firm) => firm.name === "Lawrence Stephens")
-      ? question.named
-      : [...question.named, { name: "Lawrence Stephens", count }]
-          .sort((left, right) => right.count - left.count || left.name.localeCompare(right.name, "en-GB"));
-    const firms = question.firms.some((firm) => firm.name === "Lawrence Stephens")
-      ? question.firms
-      : [
-          ...question.firms,
-          {
-            name: "Lawrence Stephens",
-            namedAnswers: count,
-            citedAnswers: 0,
-            citationInstances: 0,
-            pages: []
-          }
-        ];
-
-    return { ...question, named, firms };
-  });
-}
 
 const route = "/research/uk-law-2026";
 const title = "UK Law Firms in AI Search 2026 | Studio Baggio Research";
@@ -205,7 +172,7 @@ const lawReportSchema = {
 };
 
 export default function UkLawReportPage() {
-  const questions = withLawrenceStephensRecommendations(lawReportData.questions as LawQuestion[]);
+  const questions = lawQuestions;
   const legal500Rankings = lawLegal500Benchmark.practices.flatMap((practice) =>
     practice.rankedFirms.map((firm) => ({
       canonicalName:
@@ -247,6 +214,17 @@ export default function UkLawReportPage() {
   ];
   const firmsTracked = entities.filter((entity) => entity.namedAnswers || entity.citedAnswers).length;
   const areas = lawLegal500Benchmark.practices.map((practice) => practice.area).sort();
+  // The page ships what the tables and lists show. Appearances keep ids and counts (question
+  // text and area are rejoined in the browser); drawer firms and sources load per question.
+  const questionSummaries: LawQuestionSummary[] = questions.map(({ id, areaIndex, area, type, question, answerCount }) => ({
+    id, areaIndex, area, type, question, answerCount
+  }));
+  const entityList: LawEntityLite[] = entities.map(({ appearances, ...entity }) => ({
+    ...entity,
+    appearances: appearances
+      .filter((item) => item.namedAnswers || item.citedAnswers)
+      .map(({ questionId, namedAnswers, citedAnswers }) => ({ questionId, namedAnswers, citedAnswers }))
+  }));
 
   return (
     <main className="home-4b research-page fa3-report law-report" data-research-page>
@@ -333,13 +311,14 @@ export default function UkLawReportPage() {
       <LawRankedTable
         trackedFirmCount={firmsTracked}
         studyAnswerCount={lawReportData.counts.answers}
-        entities={entities}
+        entities={entityList}
+        questions={questionSummaries}
         legal500Rankings={legal500Rankings}
         areas={areas}
         namedAnswerOverrides={namedAnswerOverrides}
       />
 
-      <LawQuestionExplorer questions={questions} />
+      <LawQuestionExplorer questions={questionSummaries} />
 
       <ResearchAuditCta
         href="/contact?type=seo-ai-search&utm_content=law-report"
