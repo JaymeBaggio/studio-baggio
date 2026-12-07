@@ -1,0 +1,472 @@
+/* Services preview, December 2026: the opening and the three ways of working.
+   Tokens, type roles, cards, links and the button all come from the homepage (home-next.module.css
+   and home-sections.module.css). This file only arranges them. Each way is a split: its name, lead
+   and action in one third, its detail in the other two, and anything that closes the way (a quote,
+   the published studies) across the full width beneath. */
+
+/* Opening: the three ways, named, each a link to its own section. */
+.index {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--hn-in) var(--hn-title);
+  margin-top: clamp(22px, 4.6vh, 44px);
+}
+
+.indexNumber {
+  color: var(--hn-grey);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A way of working. Reached from a link, it stops clear of the bar. */
+.way {
+  scroll-margin-top: calc(var(--hn-bar) - 1px);
+}
+
+.layout {
+  display: grid;
+  gap: var(--hn-title);
+}
+
+.head {
+  display: grid;
+  gap: var(--hn-around);
+  align-content: start;
+}
+
+.name > * + * {
+  margin-top: var(--hn-in);
+}
+
+.intro > * + * {
+  margin-top: var(--hn-in);
+}
+
+.intro p {
+  text-wrap: pretty;
+}
+
+.intro .action {
+  margin-top: var(--hn-around);
+}
+
+.body {
+  display: grid;
+  gap: var(--hn-around);
+  align-content: start;
+}
+
+/* A part that a link can land on (Commissioned research) stops clear of the bar. */
+.part {
+  scroll-margin-top: calc(var(--hn-bar) + var(--hn-around));
+}
+
+/* The headed parts of a way: the homepage card, name in bold, explanation in grey. */
+.parts {
+  display: grid;
+  gap: var(--hn-around);
+}
+
+.label {
+  font-weight: 700;
+}
+
+.line {
+  max-width: 720px;
+  text-wrap: pretty;
+}
+
+/* A tile is a card that is a link: a name and nothing else. It lifts as the cards do and its
+   name turns blue. No line is drawn round it. */
+.tiles {
+  display: grid;
+  gap: var(--hn-around);
+}
+
+.tile {
+  justify-content: center;
+  min-height: 80px;
+  font-weight: 700;
+  color: var(--hn-ink);
+  text-decoration: none;
+  transition:
+    transform 240ms var(--hn-ease),
+    box-shadow 240ms var(--hn-ease),
+    color 160ms ease;
+}
+
+.tile:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+/* Advisory: two parts stacked beside the longer one, which carries its example questions. */
+.advisory {
+  display: grid;
+  gap: var(--hn-around);
+}
+
+.stack {
+  display: grid;
+  gap: var(--hn-around);
+  align-content: start;
+}
+
+.questions > * + * {
+  margin-top: var(--hn-in);
+}
+
+/* The questions list uses the homepage list (blue square markers); here it sits a small step under its label. */
+.questions ul {
+  margin-top: var(--hn-in);
+}
+
+/* ---------- The second way, which holds the four areas of implementation. ----------
+   Its name sits on the left and its lead, line and action beside it; the four areas follow across
+   the full width. Each area is one card: name and opening on the left, its list and one proof on
+   the right. */
+.wide {
+  display: grid;
+  gap: var(--hn-around);
+}
+
+.wideHead {
+  display: grid;
+  gap: var(--hn-around);
+  margin-bottom: var(--hn-around);
+}
+
+.closing {
+  margin-top: var(--hn-around);
+  text-wrap: balance;
+}
+
+.areasList {
+  display: grid;
+  gap: var(--hn-around);
+}
+
+/* The card's look is the homepage card's (paper, soft shadow, no line round it), set here on its
+   own class: this card holds links, so it stays still. It does not rise or lean under the cursor;
+   what responds is each link inside it. Reached from a link, it stops clear of the bar. */
+.areaRow {
+  position: relative;
+  display: grid;
+  gap: var(--hn-around);
+  padding: var(--hn-around);
+  background: var(--hn-paper);
+  box-shadow:
+    0 1px 2px rgba(17, 17, 17, 0.08),
+    0 24px 48px -28px rgba(17, 17, 17, 0.3);
+  scroll-margin-top: calc(var(--hn-bar) + var(--hn-around));
+}
+
+/* Older addresses for an area: an empty mark at the card's top, so those links still land on it. */
+.anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  scroll-margin-top: calc(var(--hn-bar) + var(--hn-around));
+}
+
+.areaLead > * + * {
+  margin-top: var(--hn-in);
+}
+
+.areaLead p {
+  text-wrap: pretty;
+}
+
+.areaDetail {
+  display: grid;
+  gap: var(--hn-in);
+  align-content: start;
+}
+
+/* The six points, in two columns of three on a wide screen, read down each column. */
+.pointsGrid {
+  display: grid;
+  gap: var(--hn-in) var(--hn-title);
+  align-items: start;
+}
+
+.pointsColumn.pointsColumn {
+  margin-top: 0;
+}
+
+/* One proof under the list: a sentence, with the accent on her marked words only, and its link. */
+.proof {
+  display: grid;
+  gap: var(--hn-in);
+  justify-items: start;
+  margin-top: var(--hn-in);
+}
+
+.proof p {
+  text-wrap: pretty;
+}
+
+/* A plain label and its links on one line: the label is ordinary text, so only the links
+   read as links. */
+.proofLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--hn-around);
+}
+
+.proofLinks > span {
+  margin-right: calc(var(--hn-in) - var(--hn-around));
+}
+
+.figure {
+  font-weight: 700;
+  color: var(--hn-blue);
+}
+
+/* The introduction to take away: one line and its two links, under the three steps. */
+.download {
+  display: grid;
+  gap: var(--hn-in);
+  margin-top: var(--hn-title);
+}
+
+.download > p:first-child {
+  max-width: 720px;
+  text-wrap: balance;
+}
+
+/* FAQs: the Details Vault accordion (FAQ Section 1) in this page's colours and type: the title on
+   the left, one list of question cards on the right. Every question is always shown; an answer
+   folds open with the Vault's motion (the height settles, the answer comes into focus, the plus
+   turns to a blue cross). Cards are fill only, square, with no line round them. */
+.faqTitle {
+  align-self: start;
+}
+
+.faqList {
+  display: grid;
+  gap: var(--hn-in);
+  align-content: start;
+}
+
+.faq {
+  --faq-time: 700ms;
+  --faq-settle: linear(
+    0, 0.163 5%, 0.387 10%, 0.564 15%, 0.692 20%, 0.783 25%, 0.847 30%, 0.892 35%, 0.924 40%,
+    0.946 45%, 0.962 50%, 0.973 55%, 0.981 60%, 0.987 65%, 0.991 70%, 0.993 75%, 0.995 80%,
+    0.997 85%, 0.998 90%, 0.999 95%, 1
+  );
+  background: var(--hn-paper);
+}
+
+.faqQuestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hn-around);
+  width: 100%;
+  min-height: 48px;
+  padding: 12px var(--hn-around);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  color: var(--hn-ink);
+  background: none;
+  cursor: pointer;
+  transition:
+    color 200ms var(--hn-ease),
+    padding-block-end var(--faq-time) var(--faq-settle);
+}
+
+.faqQuestion:focus-visible {
+  outline: none;
+  color: var(--hn-blue);
+}
+
+.faqIcon {
+  position: relative;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  transition: transform var(--faq-time) var(--faq-settle);
+}
+
+.faqIcon::before,
+.faqIcon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+
+.faqIcon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.faqAnswer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--faq-time) var(--faq-settle);
+}
+
+.faqAnswer > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.faqAnswer p {
+  max-width: 64ch;
+  padding: 0 var(--hn-around) var(--hn-around);
+  color: var(--hn-grey);
+  text-wrap: pretty;
+  opacity: 0;
+  filter: blur(5px);
+  transition:
+    opacity var(--faq-time) var(--faq-settle),
+    filter var(--faq-time) var(--faq-settle);
+}
+
+.faq[data-open="true"] .faqQuestion {
+  padding-block-end: var(--hn-in);
+}
+
+.faq[data-open="true"] .faqIcon {
+  color: var(--hn-blue);
+  transform: rotate(-45deg);
+}
+
+.faq[data-open="true"] .faqAnswer {
+  grid-template-rows: 1fr;
+}
+
+.faq[data-open="true"] .faqAnswer p {
+  opacity: 1;
+  filter: blur(0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .faqQuestion:hover {
+    color: var(--hn-blue);
+  }
+  .faq:not([data-open="true"]) .faqQuestion:hover .faqIcon {
+    transform: rotate(90deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq {
+    --faq-time: 1ms;
+  }
+  .faqAnswer p {
+    filter: none;
+  }
+}
+
+/* What closes a way: across the full width, under both columns. */
+.foot {
+  display: grid;
+  gap: var(--hn-around);
+}
+
+.foot > p {
+  text-wrap: pretty;
+}
+
+@media (min-width: 900px) {
+  /* The name holds the left third, the detail the right two thirds. */
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+  .parts,
+  .tiles,
+  .advisory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .studies {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* In a row of parts the names share one height and the text under them starts on one line. */
+  @supports (grid-template-rows: subgrid) {
+    .parts > .part.part {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 2;
+      row-gap: var(--hn-in);
+      align-content: start;
+    }
+    .parts > .part.part > * + * {
+      margin-top: 0;
+    }
+  }
+
+  .foot {
+    grid-column: 1 / -1;
+  }
+  .wideHead {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--hn-title);
+    align-items: end;
+  }
+  /* The card's left column is narrower by the card's own inset, so its right column starts on the
+     same line as the heading's line and action above. */
+  .areaRow {
+    grid-template-columns: calc(100% / 3 - var(--hn-around)) minmax(0, 1fr);
+    gap: var(--hn-title);
+  }
+  .pointsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* The two stacked parts share the height of the longer one beside them, so the row ends level. */
+  .stack {
+    grid-auto-rows: 1fr;
+    align-content: stretch;
+  }
+}
+
+.studies {
+  display: grid;
+  gap: var(--hn-around);
+}
+
+@media (max-width: 899px) {
+  /* Stacked, the three names share a left edge and the list sits centred as one block. */
+  .index {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    width: fit-content;
+    margin-inline: auto;
+    text-align: left;
+  }
+  .index a {
+    align-items: flex-start;
+  }
+  .layout {
+    gap: var(--hn-around);
+  }
+  /* A list of links: each keeps its full tap height, its words start at the top of that height and
+     its marker sits beside the first line. The height gives the air, so the rows need no gap. */
+  .linkList.linkList li + li {
+    margin-top: 0;
+  }
+  .linkList + .linkList {
+    margin-top: calc(var(--hn-in) * -1);
+  }
+  .linkList a {
+    align-items: flex-start;
+    padding-block: 10px;
+  }
+  .linkList.linkList li::before {
+    top: calc(10px + (var(--hn-text-line) - 8px) / 2);
+  }
+  /* On a phone the opening sentence of a way steps down to the reading size, as the homepage's do. */
+  .intro .opening {
+    font-size: var(--hn-text);
+    line-height: var(--hn-text-line);
+  }
+}

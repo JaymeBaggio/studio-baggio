@@ -1,0 +1,1243 @@
+/* December 2026 homepage. Values are the approved foundations: three text sizes, four spacings,
+   one filled button, blue as an accent only. The opening keeps its accepted sizes. */
+.page {
+  --hn-paper: #ffffff;
+  --hn-soft: #f4f4f4;
+  --hn-ink: #111111;
+  --hn-grey: #4f4f4f;
+  --hn-rule: #d8d8d8;
+  --hn-blue: #2563eb;
+  --hn-display: 48px;
+  --hn-display-line: 56px;
+  --hn-heading: 24px;
+  --hn-heading-line: 32px;
+  --hn-text: 16px;
+  --hn-text-line: 24px;
+  --hn-in: 8px;
+  --hn-around: 24px;
+  --hn-title: 48px;
+  --hn-section: 96px;
+  --hn-page-x: clamp(24px, 5.6vw, 80px);
+  --hn-frame: 1280px;
+  --hn-bar: 64px;
+  --hn-edge: max(var(--hn-page-x), calc((100% - var(--hn-frame)) / 2));
+  --hn-ease: cubic-bezier(0.16, 0.82, 0.34, 1);
+  position: relative;
+  background: var(--hn-paper);
+  color: var(--hn-ink);
+  font-size: var(--hn-text);
+  line-height: var(--hn-text-line);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.page a,
+.page button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Skip link: first stop for the keyboard, visible only when focused. */
+.skip {
+  position: absolute;
+  left: var(--hn-edge);
+  top: var(--hn-in);
+  z-index: 60;
+  padding: var(--hn-in) var(--hn-around);
+  background: var(--hn-ink);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  transform: translateY(-200%);
+}
+
+.page .skip:focus-visible {
+  transform: none;
+  text-decoration: none;
+}
+
+/* This page carries its own header. */
+:global(body:has([data-home-next])) :global(.site-header-shell),
+:global(body:has([data-home-next])) :global(.site-header-reveal-zone),
+:global(body:has([data-home-next])) :global(.site-shell) > footer {
+  display: none;
+}
+
+:where(.page) :where(p, h1, h2, h3, ul, ol, blockquote, figure) {
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+  font-size: inherit;
+  line-height: inherit;
+  list-style: none;
+}
+
+.page b {
+  font-weight: 700;
+}
+
+.frame {
+  width: min(calc(100% - (var(--hn-page-x) * 2)), var(--hn-frame));
+  margin-inline: auto;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.mark {
+  display: inline-block;
+  width: 0.215em;
+  height: 0.215em;
+  margin-left: 0.05em;
+  background: var(--hn-blue);
+}
+
+/* Wordmark and actions */
+.wordmark {
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-decoration: none;
+  color: inherit;
+}
+
+.wordmark i {
+  display: inline-block;
+  width: 0.32em;
+  height: 0.32em;
+  margin-left: 0.28em;
+  background: var(--hn-blue);
+}
+
+.wordmarkLarge {
+  font-size: clamp(20px, 1.85vw, 28px);
+  line-height: 1.2;
+}
+
+/* The one filled button. It never changes colour. A lit button, as in the reference Jayme saved:
+   a light top edge, a darker bottom edge and a tight contact shadow so it sits on the page. On hover
+   the light lifts a little and the shadow deepens; pressed, it goes down and the light flips inside
+   (Emil Kowalski: scale to 0.97 on press, fast, strong ease-out). No outline buttons anywhere. */
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--hn-in) var(--hn-around);
+  background: var(--hn-ink);
+  color: #fff;
+  font-size: var(--hn-text);
+  line-height: var(--hn-text-line);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    0 1px 2px rgba(17, 17, 17, 0.28),
+    0 6px 14px -6px rgba(17, 17, 17, 0.4);
+  transition:
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 160ms ease;
+}
+
+.buttonLabel {
+  display: block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+      0 2px 3px rgba(17, 17, 17, 0.3),
+      0 14px 24px -10px rgba(17, 17, 17, 0.55);
+  }
+}
+
+/* Keyboard focus: a blue line along the foot of the button. No ring, no change of colour. */
+.button:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 -3px 0 var(--hn-blue),
+    0 1px 2px rgba(17, 17, 17, 0.28),
+    0 6px 14px -6px rgba(17, 17, 17, 0.4);
+}
+
+/* Pressed: goes down a pixel and the light flips to the inside. */
+.button:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button::after,
+  .buttonLabel span,
+  .cardLink,
+  .cardAction,
+  .cardAction svg,
+  .link svg,
+  .rowChoice {
+    transition: none;
+  }
+  .button:hover .buttonLabel span,
+  .cardLink:hover,
+  .cardLink:active,
+  .cardLink:hover .cardAction svg,
+  .link:hover svg,
+  .button:active {
+    transform: none;
+  }
+  .flowStep {
+    animation: none;
+  }
+}
+
+/* Keyboard focus: no ring and no underline, anywhere. The button fills blue; a text link turns blue. */
+.page a:focus-visible {
+  outline: none;
+  text-decoration: none;
+}
+
+.page a:focus-visible:not(.button):not(.cardAction) {
+  color: var(--hn-blue);
+}
+
+.page .button:focus-visible {
+  text-decoration: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+    0 1px 2px rgba(37, 99, 235, 0.3),
+    0 10px 20px -8px rgba(37, 99, 235, 0.55);
+}
+
+/* Bar: appears once the opening has left the screen. Fades; it does not slide over content. */
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: var(--hn-bar);
+  padding-inline: var(--hn-edge);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--hn-paper);
+  box-shadow: inset 0 -1px 0 var(--hn-rule);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 200ms ease,
+    visibility 0s linear 200ms;
+}
+
+.bar[data-on="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 200ms ease,
+    visibility 0s;
+}
+
+/* Opening, as drawn */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(28px, 6.2vh, 50px) var(--hn-page-x) clamp(40px, 9vh, 96px);
+  background: var(--hn-paper);
+}
+
+.heroAction {
+  position: absolute;
+  right: var(--hn-edge);
+  top: clamp(84px, 13vh, 104px);
+}
+
+.heroCopy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-top: clamp(40px, 8vh, 72px);
+}
+
+.heroTitle {
+  font-size: clamp(42px, min(7.45vw, 15.4vh), 124px);
+  line-height: 1.1;
+}
+
+.heroLine {
+  display: block;
+}
+
+.heroLead {
+  max-width: 56em;
+  margin-top: clamp(20px, 3.6vh, 36px);
+  font-size: clamp(17px, 1.6vw, 24px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.heroCaps {
+  margin-top: clamp(22px, 4.6vh, 44px);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.85;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.heroCaps b {
+  font-weight: inherit;
+  color: var(--hn-blue);
+}
+
+/* Opening entrance, as the big letters arrive on last30days.app: the headline comes into focus
+   letter by letter (the motion file does that), and everything else is one calm fade from a blur.
+   Nothing moves. The headline waits unseen for its letters; if the script never runs it fades on
+   by itself. */
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: hn-calm 850ms cubic-bezier(0.215, 0.61, 0.355, 1) both;
+  }
+  .enter3 {
+    animation-delay: 1000ms;
+  }
+  .enter4 {
+    animation-delay: 1150ms;
+  }
+  .heroTitle {
+    animation: hn-fade 600ms ease 3000ms both;
+  }
+}
+
+@keyframes hn-calm {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes hn-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Statement. On desktop it is held, as on the live site's opening argument: the section is taller
+   than the screen and its frame sticks under the bar. Nothing starts until it is held; then each
+   part comes into focus in turn, the part before it falling back, and the closing line ends alone
+   at full strength. Phones and reduced motion get an ordinary section. */
+.statement {
+  background: var(--hn-soft);
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .statement {
+    min-height: 230svh;
+  }
+  .statement > .statementFrame {
+    position: sticky;
+    top: var(--hn-bar);
+    min-height: calc(100svh - var(--hn-bar));
+    padding-block: var(--hn-title);
+  }
+}
+
+.statementFrame {
+  box-sizing: border-box;
+  display: grid;
+  align-content: center;
+  padding-block: var(--hn-section);
+}
+
+.statementText {
+  text-wrap: balance;
+  font-size: var(--hn-display);
+  line-height: var(--hn-display-line);
+}
+
+/* The section's conclusion carries the accent: bold and blue. */
+.statementClose {
+  margin-top: var(--hn-title);
+  transform-origin: left center;
+  font-weight: 700;
+  color: var(--hn-blue);
+  font-size: var(--hn-heading);
+  line-height: var(--hn-heading-line);
+}
+
+.statementSecond {
+  margin-top: var(--hn-title);
+}
+
+/* The live site's opening argument, kept as it is: two statements, three short outcomes in a
+   lighter grey, then the closing line in blue. */
+.statementOutcomes {
+  display: grid;
+  gap: var(--hn-in);
+  margin-top: var(--hn-title);
+}
+
+.statementOutcomes p {
+  font-size: var(--hn-heading);
+  line-height: var(--hn-heading-line);
+  color: #8a8a8a;
+}
+
+.statementCloseLive {
+  margin-top: var(--hn-around);
+  font-weight: 400;
+}
+
+/* The second sentence breaks where the live site breaks it. On a phone it wraps by itself, so no
+   word is left alone on a line. */
+@media (min-width: 900px) {
+  .statementRow {
+    display: block;
+  }
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .statementLive {
+    min-height: 250svh;
+  }
+}
+
+/* Each line is drawn in from the left with a soft edge. */
+.statementLine {
+  display: block;
+  --hn-wipe: 130%;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    #000 calc(var(--hn-wipe) - 30%),
+    transparent var(--hn-wipe)
+  );
+  mask-image: linear-gradient(
+    90deg,
+    #000 calc(var(--hn-wipe) - 30%),
+    transparent var(--hn-wipe)
+  );
+}
+
+/* ---------- Sections: one rhythm for the whole page ---------- */
+.section {
+  padding-block: var(--hn-section);
+  background: var(--hn-paper);
+}
+
+.soft {
+  background: var(--hn-soft);
+}
+
+/* A title is drawn in whole, with its mark, using the same soft edge as the statement lines. */
+.title {
+  --hn-wipe: 130%;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    #000 calc(var(--hn-wipe) - 30%),
+    transparent var(--hn-wipe)
+  );
+  mask-image: linear-gradient(
+    90deg,
+    #000 calc(var(--hn-wipe) - 30%),
+    transparent var(--hn-wipe)
+  );
+  font-size: var(--hn-display);
+  line-height: var(--hn-display-line);
+  text-wrap: balance;
+}
+
+.title .mark {
+  width: 0.17em;
+  height: 0.17em;
+  margin-left: 0.07em;
+}
+
+.heading {
+  font-size: var(--hn-heading);
+  line-height: var(--hn-heading-line);
+  text-wrap: balance;
+}
+
+.heading .mark {
+  width: 0.17em;
+  height: 0.17em;
+  margin-left: 0.07em;
+}
+
+.grey {
+  color: var(--hn-grey);
+}
+
+/* Card: a component with zones. Paper surface and a two-layer neutral shadow: a tight one where it
+   meets the page and a soft one below. No line is drawn round it. Head, body, then a foot that
+   lines up across the row. */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--hn-around);
+  background: var(--hn-paper);
+  box-shadow:
+    0 1px 2px rgba(17, 17, 17, 0.08),
+    0 24px 48px -28px rgba(17, 17, 17, 0.3);
+}
+
+.card > * + * {
+  margin-top: var(--hn-around);
+}
+
+/* Hover: the card rises and its shadow deepens. Movement and shadow only, never a change of colour. */
+.card {
+  transition:
+    transform 240ms var(--hn-ease),
+    box-shadow 240ms var(--hn-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 2px 4px rgba(17, 17, 17, 0.08),
+      0 40px 64px -28px rgba(17, 17, 17, 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: box-shadow 240ms ease;
+  }
+  .card:hover {
+    transform: none;
+  }
+}
+
+.card .heading + p,
+.card .heading + .chunks {
+  margin-top: var(--hn-in);
+}
+
+/* Chunking: a paragraph of several sentences is set as short separate thoughts, a small gap between each. */
+.chunks > p + p {
+  margin-top: var(--hn-in);
+}
+
+.card p {
+  text-wrap: pretty;
+}
+
+/* In a row of cards, each zone shares its height with its neighbours, so heads, bodies and feet line up. */
+
+.card > .cardBody {
+  padding-bottom: var(--hn-around);
+}
+
+/* Titles in a row of offers hold two lines, so the text under them starts level */
+.headingTwo {
+  min-height: calc(var(--hn-heading-line) * 2);
+}
+
+/* The lead offer: a blue edge drawn along the top once the card is on screen. Its shadow is the same neutral one as its neighbours; no coloured glow. */
+
+.cardLead::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--hn-blue);
+  transform-origin: left;
+}
+
+.page[data-hn-ready] .cardLead::before {
+  transform: scaleX(0);
+  transition: transform 900ms var(--hn-ease) 120ms;
+}
+
+.page[data-hn-ready] .cardLead[data-in]::before {
+  transform: scaleX(1);
+}
+
+/* Action strip: the card's foot. The whole card is the link; the strip fills on hover. */
+.cardAction {
+  position: static;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: auto calc(var(--hn-around) * -1) calc(var(--hn-around) * -1);
+  padding: var(--hn-around);
+  font-weight: 700;
+  color: var(--hn-ink);
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 var(--hn-rule);
+  background: linear-gradient(var(--hn-blue), var(--hn-blue)) 0 100% / 100% 0
+    no-repeat;
+  transition:
+    background-size 280ms cubic-bezier(0.165, 0.84, 0.44, 1),
+    color 200ms ease;
+}
+
+.cardAction::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.cardAction svg {
+  transition: transform 240ms var(--hn-ease);
+}
+
+.cardLead .cardAction {
+  color: var(--hn-blue);
+}
+
+.cardLink {
+  transition:
+    transform 240ms var(--hn-ease),
+    box-shadow 240ms var(--hn-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cardLink:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 2px 4px rgba(17, 17, 17, 0.08),
+      0 40px 64px -28px rgba(17, 17, 17, 0.45);
+  }
+  .cardLink:hover .cardAction svg,
+  .link:hover svg {
+    transform: translateX(6px);
+  }
+  .link:hover {
+    color: var(--hn-blue);
+  }
+}
+
+/* Keyboard focus on a card's action: a blue line along its foot. No fill, no change of colour. */
+.page .cardLink .cardAction:focus-visible {
+  outline: none;
+  text-decoration: none;
+  box-shadow:
+    inset 0 1px 0 var(--hn-rule),
+    inset 0 -3px 0 var(--hn-blue);
+}
+
+.cardLink:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hn-in);
+  font-weight: 700;
+  color: var(--hn-ink);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.link svg {
+  transition: transform 240ms var(--hn-ease);
+}
+
+.link:active {
+  transform: scale(0.97);
+}
+
+/* A text link is bold words only: no underline, no arrow. It turns blue under the cursor and on keyboard focus. */
+
+.step p {
+  margin-top: var(--hn-in);
+  max-width: 360px;
+  text-wrap: pretty;
+}
+
+/* The number sits in a filled square; its colours are set with the square (home-sections). */
+.step .stepNumber {
+  margin-top: 0;
+  font-weight: 700;
+}
+
+.page[data-hn-ready] .step {
+  color: var(--hn-grey);
+  transition: color 400ms var(--hn-ease);
+}
+
+.page[data-hn-ready] .step[data-on="true"] {
+  color: var(--hn-ink);
+}
+
+.step .heading {
+  margin-top: var(--hn-in);
+}
+
+/* Founder and press, text-led (her option 03): every line of text on one left edge, in order of
+   weight: the name, the role, the opening sentence a size up, the detail, the action, the press
+   marks on one line. The photo holds the right. */
+.founder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  column-gap: var(--hn-title);
+  align-items: start;
+}
+
+.founderTitle {
+  font-weight: 700;
+}
+
+/* Its top sits on the top of the name's capitals, its foot on the last line of the text beside it. */
+.founderPhoto {
+  display: block;
+  width: 320px;
+  height: 320px;
+  margin-top: 12px;
+  object-fit: cover;
+}
+
+.bio {
+  margin-top: var(--hn-around);
+}
+
+.bioLead {
+  max-width: 720px;
+  text-wrap: pretty;
+}
+
+.bioMore {
+  max-width: 640px;
+  margin-top: var(--hn-around);
+  text-wrap: pretty;
+}
+
+.founderAction {
+  margin-top: var(--hn-around);
+}
+
+.press {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hn-around) 32px;
+  margin-top: var(--hn-title);
+}
+
+/* The marks come on white; multiplied, their white takes the band's own grey, so they need no box. */
+.press img {
+  display: block;
+  width: auto;
+  mix-blend-mode: multiply;
+}
+
+
+/* Foot */
+.foot {
+  padding-block: var(--hn-title);
+  background: var(--hn-paper);
+}
+
+.footRow,
+.footLegal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hn-around);
+}
+
+.footNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hn-in) var(--hn-around);
+}
+
+.footNav a,
+.footLegal a {
+  color: var(--hn-ink);
+  text-decoration: none;
+}
+
+.footLegal {
+  margin-top: var(--hn-around);
+  color: var(--hn-grey);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footNav a:hover,
+  .footLegal a:hover {
+    color: var(--hn-blue);
+  }
+}
+
+/* ---------- Enquiry: one question a screen, tap-to-pick first, contact details last ---------- */
+.enquire {
+  min-height: 100svh;
+  padding-bottom: var(--hn-section);
+  background: var(--hn-soft);
+}
+
+.enquireTop {
+  display: flex;
+  align-items: center;
+  height: var(--hn-bar);
+}
+
+.flow {
+  grid-column: 7 / span 6;
+}
+
+/* The enquiry form alone in the middle of the screen. */
+.enquireStage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding-top: var(--hn-around);
+}
+
+.enquireStage .flow {
+  grid-column: auto;
+  width: min(100%, 560px);
+}
+
+/* Room for the longest question, so the card keeps one height from step to step. */
+.enquireStage .flow {
+  min-height: 568px;
+}
+
+.enquireStage .flow[role="status"] {
+  min-height: 0;
+}
+
+.enquireStage .flowBack {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.enquireTop {
+  justify-content: space-between;
+}
+
+.enquireEmail {
+  min-height: 44px;
+}
+
+/* The form inside the panel that opens from "Enquire now": the panel is the card. */
+/* One height for all three questions, so the panel's top edge never jumps. */
+.flowPanel {
+  display: flex;
+  flex-direction: column;
+  min-height: 572px;
+  padding: var(--hn-around);
+}
+
+.flowPanel[role="status"] {
+  min-height: 0;
+}
+
+.flowPanel > .flowProgress + p {
+  margin-top: var(--hn-in);
+}
+
+.flowPanel > .flowStep {
+  min-height: 368px;
+  margin-top: var(--hn-around);
+}
+
+.flowPanel .flowBack {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Answers are full-width rows: tap one and the next question comes in. */
+.rows {
+  display: grid;
+  gap: var(--hn-in);
+}
+
+.rowChoice {
+  appearance: none;
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  padding: var(--hn-in) calc(var(--hn-around) * 2) var(--hn-in) var(--hn-around);
+  border: 0;
+  background: var(--hn-soft);
+  color: var(--hn-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* No line is drawn round an answer. It is a filled row: under the cursor it darkens, its words go
+   bold and an arrow comes in from the left; the one chosen is filled in ink with the blue mark. */
+.rowChoice::after {
+  content: "\2192";
+  position: absolute;
+  top: 50%;
+  right: var(--hn-around);
+  font-weight: 700;
+  opacity: 0;
+  transform: translate(-8px, -50%);
+  transition:
+    opacity 160ms ease,
+    transform 240ms var(--hn-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rowChoice:hover {
+    background: #e6e6e6;
+    font-weight: 700;
+  }
+  .rowChoice:hover::after {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+.rowChoice:focus-visible {
+  outline: none;
+  background: #e6e6e6;
+  font-weight: 700;
+}
+
+.rowChoice:focus-visible::after {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.rowChoice:active {
+  transform: scale(0.98);
+  background: #dcdcdc;
+}
+
+.rowChoice[aria-checked="true"] {
+  background: var(--hn-ink);
+  color: #fff;
+  font-weight: 700;
+}
+
+.rowChoice[aria-checked="true"]::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--hn-blue);
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.flowProgress {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--hn-in);
+}
+
+.flowProgress i {
+  height: 4px;
+  background: var(--hn-rule);
+  transition: background-color 300ms ease;
+}
+
+.flowProgress i[data-done="true"] {
+  background: var(--hn-blue);
+}
+
+.flow > .flowProgress + p {
+  margin-top: var(--hn-in);
+}
+
+.flowStep {
+  min-height: 248px;
+  padding-bottom: var(--hn-around);
+  animation: hn-fade 160ms var(--hn-ease) both;
+}
+
+.flowStep > * + * {
+  margin-top: var(--hn-around);
+}
+
+.flowStep .heading:focus {
+  outline: none;
+}
+
+.fields {
+  display: grid;
+  gap: var(--hn-around);
+}
+
+.field {
+  display: grid;
+  gap: var(--hn-in);
+}
+
+.field input,
+.field textarea {
+  appearance: none;
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  border-radius: 0;
+  background: var(--hn-soft);
+  color: var(--hn-ink);
+  font: inherit;
+  transition:
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+/* A field is a filled box with no line round it. Under the cursor it darkens; in use, a blue line
+   runs along its foot. */
+@media (hover: hover) and (pointer: fine) {
+  .field input:hover,
+  .field textarea:hover {
+    background: #ececec;
+  }
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  background: #ececec;
+  box-shadow: inset 0 -2px 0 var(--hn-blue);
+}
+
+.field input[aria-invalid="true"] {
+  box-shadow: inset 0 -2px 0 #b42318;
+}
+
+.fieldError {
+  color: #b42318;
+}
+
+.flowFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hn-around);
+  margin: auto calc(var(--hn-around) * -1) calc(var(--hn-around) * -1);
+  padding: var(--hn-around);
+  background: var(--hn-soft);
+}
+
+.flowNext {
+  display: flex;
+  align-items: center;
+  gap: var(--hn-around);
+}
+
+.flowBack {
+  appearance: none;
+  padding: var(--hn-in) 0;
+  border: 0;
+  background: none;
+  color: var(--hn-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .flowBack:hover {
+    color: var(--hn-blue);
+  }
+}
+
+.flowBack:active {
+  transform: scale(0.97);
+}
+
+.flowBack:focus-visible {
+  outline: none;
+  color: var(--hn-blue);
+}
+
+button.button {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button.button:disabled {
+  background: var(--hn-rule);
+  color: var(--hn-grey);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+button.button:disabled::after {
+  display: none;
+}
+
+button.button:disabled .buttonLabel span {
+  transform: none;
+  text-shadow: none;
+}
+
+@media (max-width: 899px) {
+  /* Phone: 16px gutters; the same three roles, display stepped down to 36. */
+  .page {
+    --hn-page-x: 16px;
+    --hn-display: 36px;
+    --hn-display-line: 44px;
+    --hn-section: 72px;
+  }
+  .desktopBreak {
+    display: none;
+  }
+  .hero {
+    padding-bottom: var(--hn-title);
+  }
+  .heroTitle {
+    font-size: var(--hn-display);
+    line-height: var(--hn-display-line);
+    text-wrap: balance;
+  }
+  .heroLine {
+    display: inline;
+  }
+  .heroAction {
+    position: relative;
+    right: auto;
+    top: auto;
+    order: 3;
+    margin-top: var(--hn-around);
+  }
+  .bar .wordmark {
+    font-size: var(--hn-text);
+  }
+  /* Every link and control is at least 44px tall under a thumb. */
+  .wordmark,
+  .link,
+  .footNav a,
+  .footLegal a,
+  .flowBack {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .footNav {
+    gap: 0 var(--hn-around);
+  }
+  .button {
+    min-height: 44px;
+    padding-inline: var(--hn-page-x);
+  }
+  /* The statement steps down one role so the whole thought fits one screen. */
+  .statementText {
+    font-size: var(--hn-heading);
+    line-height: var(--hn-heading-line);
+    text-wrap: pretty;
+  }
+  .statementSecond {
+    margin-top: var(--hn-around);
+  }
+  .flowStep {
+    min-height: 0;
+  }
+  .flow {
+    margin-top: var(--hn-around);
+  }
+  .flowFoot {
+    flex-wrap: wrap;
+  }
+  .flowNext {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  /* Phone: the photo first and small, then the text; the press label on its own line, the marks under it. */
+  .founder {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--hn-around);
+  }
+  .founderPhoto {
+    order: -1;
+    width: 120px;
+    height: 120px;
+    margin-top: 0;
+  }
+  .press {
+    gap: var(--hn-around);
+  }
+  .pressLabel {
+    flex-basis: 100%;
+  }
+  /* As the other sections' opening lines do on a phone, the opening sentence steps down to the reading size. */
+  .bioLead {
+    font-size: var(--hn-text);
+    line-height: var(--hn-text-line);
+  }
+  .statementClose {
+    margin-top: var(--hn-around);
+    font-size: var(--hn-text);
+    line-height: var(--hn-text-line);
+  }
+  /* The live argument's closing line stays the size of the three lines above it. */
+  .statementCloseLive {
+    font-size: var(--hn-heading);
+    line-height: var(--hn-heading-line);
+  }
+}
+
+/* The narrowest phones: the bar's wordmark and button keep clear of each other. */
+@media (max-width: 359px) {
+  .bar .wordmark {
+    font-size: 14px;
+    letter-spacing: 0.02em;
+  }
+  .bar .button {
+    padding-inline: 12px;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* On a phone the action's longer wording takes two lines beside the wordmark, so both stay whole. */
+@media (max-width: 599px) {
+  .bar .button {
+    max-width: calc(100vw - 196px);
+    padding: 6px 10px;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.02em;
+    white-space: normal;
+    text-align: center;
+    text-wrap: balance;
+  }
+}

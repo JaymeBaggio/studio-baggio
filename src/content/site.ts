@@ -1469,7 +1469,7 @@ export const servicesPage = {
       {
         question: "What is the Business Tracker?",
         answer:
-          "The Business Tracker brings together engagement from client resources, diagnostics, email, LinkedIn and other channels, then adds live public professional and company context to show who each person is and why they may matter. Every contact is qualified against the business's agreed commercial priorities, with a clear rationale and recommended next action. It prioritises prospective clients, existing relationships, introducers, journalists or strategic partners depending on the objective of the work."
+          "The Business Tracker brings together engagement from client resources, diagnostics, email, LinkedIn and other channels, then adds live public professional and company context to show who each person is and why they may matter. Every contact is qualified against the business's agreed commercial priorities, with a clear rationale and recommended next action. It prioritises prospective clients, existing relationships, introducers, journalists or strategic partners depending on the objective of the work. Each one is built bespoke for the business, whether or not it has a CRM, and can integrate with an existing one."
       },
       {
         question: `What does the ${seoSearchPlanName} cover?`,

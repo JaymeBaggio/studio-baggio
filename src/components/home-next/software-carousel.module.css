@@ -1,0 +1,331 @@
+/* "Our software": three tiles that morph between the middle and the two sides. The tile in the
+   middle is laid out as the homepage card (paper, shadow, action strip at the foot). Tokens from
+   .page: text 24/32 and 16/24; spacings 8, 24, 48; blue as an accent only; square corners. */
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: var(--hn-title);
+}
+
+.stage > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+/* Every product laid out in full, unseen, in the middle: the stage keeps the height of the longest. */
+.sizer {
+  display: grid;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.sizer > .tile {
+  grid-area: 1 / 1;
+}
+
+/* ---------- A tile ---------- */
+.tile {
+  position: relative;
+  display: grid;
+  background: var(--hn-paper);
+  color: var(--hn-ink);
+}
+
+/* The tile's contents, clipped to it. */
+.inner {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* The deep downward shadow sits on its own layer, so it can come and go as a tile takes the middle. */
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 24px 48px -32px rgba(17, 17, 17, 0.28);
+  transition:
+    opacity 400ms ease,
+    box-shadow 240ms var(--hn-ease);
+}
+
+/* The film: one frame, the same shape whether the tile is small or large, so it only ever scales. */
+.media {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #070d18;
+}
+
+.media img,
+.media video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The film takes over from its opening frame once it has loaded, and gives way to it on leaving. */
+.media video {
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.media video[data-on="true"][data-ready="true"] {
+  opacity: 1;
+}
+
+/* ---------- The product on show: explanation on the left, film on the right, action at the foot ---------- */
+.tile[data-full="true"] .inner {
+  display: grid;
+  grid-template-columns: minmax(0, 320fr) minmax(0, 488fr);
+  grid-template-rows: 1fr auto;
+  grid-template-areas:
+    "copy media"
+    "action action";
+  column-gap: var(--hn-around);
+  align-items: start;
+  padding: var(--hn-around);
+}
+
+.tile[data-full="true"] .shade {
+  opacity: 1;
+}
+
+.tile[data-full="true"] .media {
+  grid-area: media;
+}
+
+.copy {
+  grid-area: copy;
+  min-width: 0;
+}
+
+.name {
+  font-weight: 700;
+}
+
+.name + p {
+  margin-top: var(--hn-in);
+}
+
+.lines {
+  margin-top: var(--hn-around);
+}
+
+/* No line ends on one stranded word. */
+.lines p {
+  text-wrap: pretty;
+}
+
+.tile .action {
+  grid-area: action;
+  align-self: end;
+  margin: var(--hn-around) calc(var(--hn-around) * -1) calc(var(--hn-around) * -1);
+}
+
+.page .tile .action:focus-visible,
+.tile .action:focus-visible {
+  outline: none;
+  text-decoration: none;
+  box-shadow:
+    inset 0 1px 0 var(--hn-rule),
+    inset 0 -3px 0 var(--hn-blue);
+}
+
+/* ---------- The other two products, either side ---------- */
+.tile[data-full="false"] .inner {
+  display: grid;
+  align-content: start;
+  gap: var(--hn-in);
+  padding: var(--hn-in);
+}
+
+/* Room for a name and three lines of category, so the two side tiles are always the same height. */
+.label {
+  display: grid;
+  align-content: start;
+  min-height: calc(var(--hn-text-line) * 4 + var(--hn-in));
+  padding: 0 var(--hn-in) var(--hn-in);
+}
+
+/* Name bold, category grey: the same order of weight as the card in the middle. */
+.labelName {
+  display: block;
+  font-weight: 700;
+  transition: color 160ms ease;
+}
+
+/* The whole small tile is the button that brings its product to the middle. */
+.pick {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.pick:focus-visible {
+  outline: none;
+}
+
+.tile:has(.pick:focus-visible) .labelName {
+  color: var(--hn-blue);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tile[data-full="false"]:hover .shade {
+    opacity: 1;
+  }
+  .tile[data-full="false"]:hover .labelName {
+    color: var(--hn-blue);
+  }
+  .tile[data-full="true"]:hover .shade {
+    box-shadow: 0 36px 60px -28px rgba(17, 17, 17, 0.4);
+  }
+  .tile[data-full="true"]:hover .action svg {
+    transform: translateX(6px);
+  }
+}
+
+/* ---------- Which product, and how far through its film ---------- */
+.dots {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--hn-around);
+}
+
+.dot {
+  appearance: none;
+  display: grid;
+  align-items: center;
+  width: 40px;
+  height: 44px;
+  margin: 0;
+  padding: 0 var(--hn-in);
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: width 300ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dot::before {
+  content: "";
+  grid-area: 1 / 1;
+  height: 2px;
+  background: #9a9a9a;
+  transition:
+    background-color 160ms ease,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Under the cursor a marker thickens and darkens; pressed, it dips. */
+@media (hover: hover) and (pointer: fine) {
+  .dot:hover::before {
+    background: var(--hn-ink);
+    transform: scaleY(3);
+  }
+}
+
+.dot:active {
+  transform: scale(0.94);
+}
+
+.dot i {
+  grid-area: 1 / 1;
+  display: block;
+  height: 2px;
+  background: var(--hn-blue);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.dot[data-on="true"] {
+  width: 96px;
+}
+
+.dot:focus-visible {
+  outline: none;
+}
+
+.dot:focus-visible::before {
+  background: var(--hn-ink);
+}
+
+/* ---------- Wide: the product on show in the middle, the next after it, the last before it ---------- */
+@media (min-width: 1200px) {
+  .stage {
+    grid-template-columns: 176px minmax(0, 1fr) 176px;
+    column-gap: var(--hn-around);
+    align-items: center;
+  }
+  .sizer,
+  .stage > .tile[data-slot="centre"] {
+    grid-area: 1 / 2;
+    align-self: stretch;
+  }
+  .stage > .tile[data-slot="before"] {
+    grid-area: 1 / 1;
+  }
+  .stage > .tile[data-slot="after"] {
+    grid-area: 1 / 3;
+  }
+}
+
+/* ---------- Narrower: one card; the arrows and markers change the product, and the cards cross-fade ---------- */
+@media (max-width: 1199px) {
+  .stage > .tile {
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+  .stage > .tile[data-slot="centre"] {
+    opacity: 1;
+    transition: opacity 500ms cubic-bezier(0.23, 1, 0.32, 1) 150ms;
+  }
+}
+
+/* ---------- Phones: the film, then its explanation, then the action ---------- */
+@media (max-width: 799px) {
+  .tile[data-full="true"] .inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "media"
+      "copy"
+      "action";
+    row-gap: var(--hn-around);
+  }
+  /* The film runs to the card's edges, so there is one frame, not a frame inside a frame. */
+  .tile[data-full="true"] .media {
+    margin: calc(var(--hn-around) * -1) calc(var(--hn-around) * -1) 0;
+  }
+  .tile .action {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage > .tile,
+  .stage > .tile[data-slot="centre"],
+  .shade,
+  .media video,
+  .labelName,
+  .dot {
+    transition: none;
+  }
+  .tile[data-full="true"]:hover .action svg {
+    transform: none;
+  }
+}

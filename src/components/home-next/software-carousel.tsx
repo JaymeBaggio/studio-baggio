@@ -1,0 +1,472 @@
+"use client";
+
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { useCallback, useEffect, useRef, useState } from "react";
+import s from "./home-next.module.css";
+import o from "./software-options.module.css";
+import c from "./software-carousel.module.css";
+import { linkArrow, products, type Product } from "./software-options";
+
+// "Our software": three products, one tile each. The tile in the middle is the product on show: its
+// name, category and lines beside its film, its link as the strip at the foot. The other two wait
+// either side as small tiles. Changing product morphs the tiles between those places (Details Vault
+// "Morphing Carousel": the same card travels and resizes, its text swaps), and the film plays once
+// the tile has landed. Arrangement after Jayme's reference (Calendly's customer stories).
+
+// The Details Vault's arrow, twice in each button for its clipped swap on hover.
+const vaultArrow = (
+  <svg width="18" height="16" viewBox="0 0 18 16" fill="none">
+    <path
+      d="M0 8.88482V6.76069L13.2244 6.78353L12.8362 6.3724L7.94837 1.50745L9.41014 0L17.2672 7.81133L9.43298 15.6455L7.94837 14.1381L13.2473 8.86198L0 8.88482Z"
+      fill="currentColor"
+    />
+  </svg>
+);
+
+// From the Vault: a CSS linear() stop list as an easing function.
+function linearEase(stops: string) {
+  const points = stops.split(",").map((stop) => {
+    const [value, position] = stop.trim().split(/\s+/);
+    return {
+      value: Number(value),
+      position: position ? Number(position.replace("%", "")) / 100 : null,
+    } as {
+      value: number;
+      position: number | null;
+    };
+  });
+  points[0].position ??= 0;
+  points[points.length - 1].position ??= 1;
+  points.forEach((point, i) => {
+    if (point.position !== null) return;
+    let end = i;
+    while (points[end].position === null) end += 1;
+    const start = points[i - 1].position as number;
+    point.position =
+      start + ((points[end].position as number) - start) / (end - i + 1);
+  });
+  return (t: number) => {
+    if (t <= 0) return points[0].value;
+    if (t >= 1) return points[points.length - 1].value;
+    const next = points.findIndex((point) => (point.position as number) >= t);
+    const a = points[next - 1];
+    const b = points[next];
+    return (
+      a.value +
+      ((t - (a.position as number)) /
+        ((b.position as number) - (a.position as number))) *
+        (b.value - a.value)
+    );
+  };
+}
+
+// The Vault's card motion: a quick settle with a long tail, 0.96s.
+const settle = linearEase(
+  "0, 0.005, 0.02 2.1%, 0.081 4.7%, 0.467 15.7%, 0.563, 0.645, 0.717, 0.778 28.5%, 0.829 32%, 0.872 35.8%, 0.909 40.1%, 0.938 44.9%, 0.961 50.3%, 0.977 56.5%, 0.987 63.6%, 0.994 72.3%, 1",
+);
+const morph = {
+  layout: { duration: 0.96, ease: settle },
+  scale: { duration: 0.16 },
+  y: { duration: 0.24, ease: [0.16, 0.82, 0.34, 1] as const },
+};
+// Text never travels in: it fades once the tile is nearly in place, and is gone before the tile moves far.
+const arrive = {
+  opacity: 1,
+  transition: { duration: 0.5, delay: 0.4, ease: [0.23, 1, 0.32, 1] as const },
+};
+const leave = { opacity: 0, transition: { duration: 0.08 } };
+const gone = { opacity: 0, transition: { duration: 0 } };
+// No line is drawn round a tile or its film. Each sits on a tight neutral shadow, set in style so
+// it keeps its size while the tile is resizing.
+const tileEdge =
+  "0px 1px 2px rgba(17, 17, 17, 0.08), 0px 10px 24px -14px rgba(17, 17, 17, 0.2)";
+const filmEdge =
+  "0px 1px 2px rgba(17, 17, 17, 0.12), 0px 12px 24px -14px rgba(17, 17, 17, 0.28)";
+
+// Each product's film, cut for the card (1040 by 650), and its opening frame.
+const film = (product: Product) => ({
+  mp4: `/home-next/cards/${product.id}.mp4`,
+  webm: `/home-next/cards/${product.id}.webm`,
+  poster: `/home-next/cards/${product.id}-poster.webp`,
+});
+const filmAlt: Record<string, string> = {
+  "business-tracker":
+    "Business Tracker: one qualified lead close up, then the whole list, then a second person opened",
+  last30days:
+    "Last30Days: a finished report, then a new question typed, the research running and the report arriving",
+  "calm-authority":
+    "Calm Authority: the website's opening screen, then the results section with LinkedIn figures from early users",
+};
+
+type Slot = "centre" | "after" | "before";
+const order: Slot[] = ["centre", "after", "before"];
+const count = products.length;
+// If a film cannot play, its product still gives way to the next after this long.
+const turn = 8000;
+// The film starts once the tile has landed.
+const landing = 700;
+
+// A hyphenated word stays on one line ("relationship-led"); the wording is unchanged.
+const unbroken = (line: string) => line.replace(/(\p{L})-(\p{L})/gu, "$1‑$2");
+
+function copy(product: Product, heading: boolean) {
+  const Name = heading ? "h3" : "p";
+  return (
+    <>
+      <Name className={`${s.heading} ${c.name}`}>{product.name}</Name>
+      <p className={s.grey}>{product.category}</p>
+      <div className={`${s.chunks} ${c.lines}`}>
+        {product.lines.map((line) => (
+          <p key={line}>{unbroken(line)}</p>
+        ))}
+      </div>
+    </>
+  );
+}
+
+export function SoftwareCarousel() {
+  const stage = useRef<HTMLDivElement>(null);
+  const fill = useRef<Array<HTMLElement | null>>([]);
+  const videos = useRef<Array<HTMLVideoElement | null>>([]);
+  const landAt = useRef(0);
+  const still = useRef(false);
+  const [[active, previous], setShown] = useState<[number, number | null]>([
+    0,
+    null,
+  ]);
+  const [inView, setInView] = useState(false);
+  const [held, setHeld] = useState(false);
+  // It moves on by itself, each film in turn, until the visitor chooses a product; then that film repeats.
+  const [auto, setAuto] = useState(true);
+  // Under 1200px there is one card and no side tiles, so nothing morphs: the cards cross-fade.
+  const [wide, setWide] = useState(true);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const element = stage.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.5 },
+    );
+    observer.observe(element);
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const room = window.matchMedia("(min-width: 1200px)");
+    const sync = () => {
+      still.current = calm.matches;
+      if (calm.matches) setHeld(true);
+      setWide(room.matches);
+    };
+    sync();
+    calm.addEventListener("change", sync);
+    room.addEventListener("change", sync);
+    return () => {
+      observer.disconnect();
+      calm.removeEventListener("change", sync);
+      room.removeEventListener("change", sync);
+    };
+  }, []);
+
+  const playing = inView && !held;
+
+  const go = useCallback((index: number) => {
+    const next = ((index % count) + count) % count;
+    setShown(([current, before]) => {
+      if (next === current) return [current, before];
+      landAt.current = performance.now() + landing;
+      const video = videos.current[next];
+      if (video && video.readyState > 0) video.currentTime = 0;
+      return [next, current];
+    });
+    setFailed(false);
+  }, []);
+
+  // The film of the product on show plays; every other one is stopped.
+  useEffect(() => {
+    videos.current.forEach((video, index) => {
+      if (video && index !== active) video.pause();
+    });
+    const video = videos.current[active];
+    if (!video) return;
+    if (!playing) {
+      video.pause();
+      return;
+    }
+    const wait = window.setTimeout(
+      () => {
+        video.play().catch(() => setFailed(true));
+      },
+      Math.max(0, landAt.current - performance.now()),
+    );
+    return () => window.clearTimeout(wait);
+  }, [active, playing]);
+
+  // The marker under the cards shows how far through its film the product is.
+  useEffect(() => {
+    fill.current.forEach((element, index) => {
+      if (element && index !== active) element.style.transform = "scaleX(0)";
+    });
+    const element = fill.current[active];
+    if (!element) return;
+    if (!auto) {
+      element.style.transform = "scaleX(1)";
+      return;
+    }
+    if (!playing) return;
+    let frame = 0;
+    const tick = () => {
+      const video = videos.current[active];
+      const value =
+        video && video.duration > 0
+          ? Math.min(1, video.currentTime / video.duration)
+          : 0;
+      element.style.transform = `scaleX(${value})`;
+      frame = requestAnimationFrame(tick);
+    };
+    tick();
+    return () => cancelAnimationFrame(frame);
+  }, [active, auto, playing]);
+
+  useEffect(() => {
+    if (!failed || !auto || !playing) return;
+    const wait = window.setTimeout(() => go(active + 1), turn);
+    return () => window.clearTimeout(wait);
+  }, [failed, auto, playing, active, go]);
+
+  const show = (index: number) => {
+    setAuto(false);
+    if (!still.current) setHeld(false);
+    go(index);
+  };
+  const toggle = () => {
+    if (held) {
+      setHeld(false);
+      setAuto(true);
+    } else setHeld(true);
+  };
+
+  return (
+    <section
+      className={`${s.section} ${s.soft}`}
+      id="software"
+      aria-roledescription="carousel"
+      aria-labelledby="software-title"
+    >
+      <div className={s.frame}>
+        <header className={o.head}>
+          <h2 className={s.title} id="software-title" data-hn-wipe>
+            Our software
+            <i className={s.mark} aria-hidden="true" />
+          </h2>
+          <div className={o.controls}>
+            <button
+              type="button"
+              className={o.control}
+              data-paused={held ? "true" : "false"}
+              aria-label={held ? "Play" : "Pause"}
+              title={held ? "Play" : "Pause"}
+              onClick={toggle}
+            >
+              <i className={o.pauseMark} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className={o.control}
+              data-previous
+              aria-label="Previous product"
+              onClick={() => show(active - 1)}
+            >
+              <span className={o.arrow} aria-hidden="true">
+                {vaultArrow}
+                {vaultArrow}
+              </span>
+            </button>
+            <button
+              type="button"
+              className={o.control}
+              aria-label="Next product"
+              onClick={() => show(active + 1)}
+            >
+              <span className={o.arrow} aria-hidden="true">
+                {vaultArrow}
+                {vaultArrow}
+              </span>
+            </button>
+          </div>
+        </header>
+
+        <MotionConfig reducedMotion="user">
+          <div className={c.stage} ref={stage} data-hn-fade>
+            {/* Holds the stage at the height of the longest product, so nothing below moves when the product changes. */}
+            <div className={c.sizer} aria-hidden="true" inert data-nosnippet="">
+              {products.map((product) => (
+                <div key={product.id} className={c.tile} data-full="true">
+                  <div className={c.inner}>
+                    <div className={c.media} />
+                    <div className={c.copy}>{copy(product, false)}</div>
+                    <div className={`${s.cardAction} ${c.action}`}>
+                      <span>{product.link.label}</span>
+                      {linkArrow}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {products.map((product, index) => {
+              const slot = order[(index - active + count) % count];
+              const live = index === active;
+              const full = live || !wide;
+              const { mp4, webm, poster } = film(product);
+              return (
+                <motion.article
+                  key={product.id}
+                  layout={wide}
+                  transition={morph}
+                  className={c.tile}
+                  data-slot={slot}
+                  data-full={full ? "true" : "false"}
+                  // The one arriving in the middle passes over the one leaving it; the third crosses behind both.
+                  style={{
+                    zIndex: live ? 3 : index === previous ? 2 : 1,
+                    boxShadow: tileEdge,
+                  }}
+                  whileHover={live && wide ? { y: -4 } : undefined}
+                  whileTap={!live && wide ? { scale: 0.97 } : undefined}
+                  inert={!wide && !live}
+                  // The press effect would make the card itself a tab stop; its own button already is one.
+                  tabIndex={-1}
+                >
+                  <i className={c.shade} aria-hidden="true" />
+                  {/* Clips to the tile while it resizes: text that has not been scaled never shows past its edge. */}
+                  <div className={c.inner}>
+                    <motion.div
+                      layout={wide}
+                      transition={morph}
+                      className={c.media}
+                      style={{ boxShadow: filmEdge }}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={poster}
+                        alt={live ? filmAlt[product.id] : ""}
+                        width={1040}
+                        height={650}
+                        loading="lazy"
+                      />
+                      {(live || index === previous) && (
+                        <video
+                          ref={(element) => {
+                            videos.current[index] = element;
+                            // Loaded before the page's scripts were listening: the film is already there.
+                            if (element && element.readyState >= 2)
+                              element.dataset.ready = "true";
+                          }}
+                          muted
+                          playsInline
+                          preload="auto"
+                          loop={!auto}
+                          tabIndex={-1}
+                          aria-hidden="true"
+                          data-on={live ? "true" : "false"}
+                          onLoadedData={(event) => {
+                            event.currentTarget.dataset.ready = "true";
+                          }}
+                          onEnded={() => {
+                            if (live && auto) go(index + 1);
+                          }}
+                        >
+                          <source src={mp4} type="video/mp4" />
+                          <source
+                            src={webm}
+                            type="video/webm"
+                            onError={() => {
+                              if (live) setFailed(true);
+                            }}
+                          />
+                        </video>
+                      )}
+                    </motion.div>
+                    <AnimatePresence mode="popLayout" initial={false}>
+                      {full ? (
+                        <motion.div
+                          key="copy"
+                          layout={wide ? "position" : false}
+                          transition={morph}
+                          className={c.copy}
+                          initial={{ opacity: 0 }}
+                          animate={arrive}
+                          exit={leave}
+                        >
+                          {copy(product, true)}
+                        </motion.div>
+                      ) : (
+                        <motion.div
+                          key="label"
+                          layout="position"
+                          transition={morph}
+                          className={c.label}
+                          initial={{ opacity: 0 }}
+                          animate={arrive}
+                          exit={leave}
+                        >
+                          <span className={c.labelName}>{product.name}</span>
+                          <span className={s.grey}>{product.category}</span>
+                        </motion.div>
+                      )}
+                      {full ? (
+                        <motion.a
+                          key="action"
+                          layout={wide ? "position" : false}
+                          transition={morph}
+                          className={`${s.cardAction} ${c.action}`}
+                          href={product.link.href}
+                          initial={{ opacity: 0 }}
+                          animate={arrive}
+                          exit={gone}
+                        >
+                          <span>{product.link.label}</span>
+                          {linkArrow}
+                        </motion.a>
+                      ) : (
+                        <motion.button
+                          key="pick"
+                          type="button"
+                          className={c.pick}
+                          aria-label={`Show ${product.name}`}
+                          onClick={() => show(index)}
+                          exit={gone}
+                        />
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </div>
+        </MotionConfig>
+
+        <div className={c.dots}>
+          {products.map((product, index) => (
+            <button
+              key={product.id}
+              type="button"
+              className={c.dot}
+              data-on={index === active ? "true" : "false"}
+              aria-label={`Show ${product.name}`}
+              aria-current={index === active}
+              onClick={() => show(index)}
+            >
+              <i
+                aria-hidden="true"
+                ref={(element) => {
+                  fill.current[index] = element;
+                }}
+              />
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

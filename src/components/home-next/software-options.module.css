@@ -1,0 +1,277 @@
+/* "Our software", on the Details Vault "Morphing Carousel". The strip, its cards and their media are
+   the Vault's structure; sizes and colours come from the homepage tokens set on .page (three text
+   sizes; spacings 8, 24, 48, 96; blue as an accent only; square corners). */
+.top {
+  display: flex;
+  align-items: center;
+  min-height: var(--hn-bar);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--hn-around);
+}
+
+/* ---------- Controls: pause, previous, next (the Vault's arrow buttons) ---------- */
+.controls {
+  display: flex;
+  gap: var(--hn-in);
+}
+
+.control {
+  appearance: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--hn-paper);
+  color: var(--hn-ink);
+  font: inherit;
+  cursor: pointer;
+  box-shadow:
+    0 1px 2px rgba(17, 17, 17, 0.12),
+    0 8px 16px -8px rgba(17, 17, 17, 0.28);
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.control:active {
+  transform: scale(0.97);
+}
+
+.control:focus-visible {
+  outline: none;
+  background: var(--hn-blue);
+  color: #fff;
+}
+
+.arrow {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: clip;
+}
+
+.arrow svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 14px;
+  height: 12px;
+  margin: -6px 0 0 -7px;
+  transition: transform 300ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.arrow svg:last-child {
+  transform: translateX(-48px);
+}
+
+.control[data-previous] .arrow {
+  transform: rotate(180deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .control:hover {
+    background: var(--hn-ink);
+    color: #fff;
+    box-shadow:
+      0 2px 3px rgba(17, 17, 17, 0.2),
+      0 14px 22px -10px rgba(17, 17, 17, 0.5);
+  }
+  .control:hover .arrow svg:first-child {
+    transform: translateX(48px);
+  }
+  .control:hover .arrow svg:last-child {
+    transform: translateX(0);
+  }
+}
+
+/* Pause: two bars. Play: a triangle. */
+.pauseMark {
+  display: block;
+  width: 12px;
+  height: 14px;
+  border-inline: 4px solid currentColor;
+}
+
+.control[data-paused="true"] .pauseMark {
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border-inline: 0;
+  border-left: 12px solid currentColor;
+  border-block: 8px solid transparent;
+}
+
+/* ---------- The strip (Vault) ---------- */
+.strip {
+  position: relative;
+  width: 100%;
+  margin-top: var(--hn-title);
+  overflow: hidden;
+  user-select: none;
+  /* Before the script sizes it: the same proportion, so nothing jumps. */
+  aspect-ratio: 4.15;
+}
+
+.card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #070d18;
+  will-change: transform, width;
+}
+
+.media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: #070d18;
+  will-change: transform;
+}
+
+.media img,
+.media video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* A waiting product: its opening screen, held back, with its name. */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 13, 24, 0.6) 0%, rgba(7, 13, 24, 0.6) 50%, rgba(7, 13, 24, 0.96) 100%);
+  opacity: 1;
+  transition: opacity 400ms ease;
+  pointer-events: none;
+}
+
+.cardLabel {
+  position: absolute;
+  left: var(--hn-around);
+  right: var(--hn-around);
+  bottom: var(--hn-around);
+  z-index: 1;
+  color: #fff;
+  font-size: var(--hn-heading);
+  line-height: var(--hn-heading-line);
+  opacity: 1;
+  transition: opacity 400ms ease;
+  pointer-events: none;
+}
+
+.card[data-featured="true"]::after,
+.card[data-featured="true"] .cardLabel {
+  opacity: 0;
+}
+
+/* How far through the featured product's video. */
+.progress {
+  display: block;
+  height: 2px;
+  margin-top: var(--hn-in);
+  background: var(--hn-rule);
+}
+
+.progress i {
+  display: block;
+  height: 100%;
+  background: var(--hn-blue);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* ---------- The featured product's card: name, category, lines, then the action at the foot ----------
+   This is the homepage card (.card, .cardBody, .cardAction from home-next.module.css); only the
+   arrangement of its body is set here. */
+.captions {
+  display: grid;
+  margin-top: var(--hn-around);
+}
+
+.captions .caption {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition:
+    opacity 200ms ease,
+    transform 240ms var(--hn-ease),
+    box-shadow 240ms var(--hn-ease);
+}
+
+.captions .caption[data-on="true"] {
+  opacity: 1;
+  transition:
+    opacity 500ms cubic-bezier(0.23, 1, 0.32, 1) 250ms,
+    transform 240ms var(--hn-ease),
+    box-shadow 240ms var(--hn-ease);
+}
+
+/* The name sits under the featured card; the lines start level with the first preview. */
+.captionBody {
+  display: grid;
+  grid-template-columns: calc(var(--so-featured, 50%) - var(--hn-around)) minmax(0, 1fr);
+  column-gap: var(--hn-around);
+  align-items: start;
+}
+
+.captionHead {
+  min-width: 0;
+}
+
+.captionLines {
+  max-width: 560px;
+}
+
+/* ---------- Narrower: one column, in the same order ---------- */
+@media (max-width: 999px) {
+  .captionBody {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--hn-around);
+  }
+}
+
+@media (max-width: 699px) {
+  .strip {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control,
+  .arrow svg,
+  .card::after,
+  .cardLabel {
+    transition: none;
+  }
+  .control:hover .arrow svg:first-child {
+    transform: none;
+  }
+  .control:hover .arrow svg:last-child {
+    transform: translateX(-48px);
+  }
+  .captions .caption,
+  .captions .caption[data-on="true"] {
+    transition: opacity 200ms ease;
+  }
+}

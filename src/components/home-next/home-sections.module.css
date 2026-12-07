@@ -1,0 +1,476 @@
+/* Section components for the homepage. Tokens come from .page in home-next.module.css.
+   Hierarchy follows the introduction PDF: a bold name, grey explanation, then the concrete line in ink.
+   A card is a paper surface on a neutral shadow; no line is drawn round any box. Quotes and cases
+   sit in soft cards. No box inside a box. */
+
+.bold {
+  font-weight: 700;
+}
+
+/* A section's opening line, one role up from the text. */
+.lead {
+  max-width: 920px;
+  margin-top: var(--hn-around);
+  font-size: var(--hn-heading);
+  line-height: var(--hn-heading-line);
+  text-wrap: balance;
+}
+
+/* A section's concluding line: bold and blue. */
+.conclude {
+  margin-top: var(--hn-title);
+  font-weight: 700;
+  color: var(--hn-blue);
+}
+
+/* ---------- Where we add value: three cards, each brought into focus in turn ---------- */
+.areas {
+  display: grid;
+  gap: var(--hn-around);
+  margin-top: var(--hn-title);
+}
+
+/* A real card: paper on a two-layer neutral shadow, so it stands off the page with no line round it. */
+.area {
+  position: relative;
+  padding: var(--hn-around);
+  background: var(--hn-paper);
+  box-shadow:
+    0 1px 2px rgba(17, 17, 17, 0.1),
+    0 6px 20px rgba(17, 17, 17, 0.06),
+    0 28px 48px -28px rgba(17, 17, 17, 0.3);
+}
+
+/* The areas are numbered in the introduction PDF. */
+.number {
+  font-weight: 700;
+  color: var(--hn-grey);
+  font-variant-numeric: tabular-nums;
+}
+
+.areaBody > * + * {
+  margin-top: var(--hn-in);
+}
+
+.areaBody p {
+  text-wrap: pretty;
+}
+
+/* What the area covers: a list directly under the text it supports. Its markers are the blue square
+   that closes every title, so a list reads as part of the same system. */
+.points {
+  margin-top: var(--hn-around);
+}
+
+.points li {
+  position: relative;
+  padding-left: var(--hn-around);
+}
+
+.points li + li {
+  margin-top: var(--hn-in);
+}
+
+.points li::before {
+  content: "";
+  position: absolute;
+  top: calc((var(--hn-text-line) - 8px) / 2);
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--hn-blue);
+}
+
+@media (min-width: 900px) {
+  .areas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  /* The three lists start on one line, whatever the length of the text above them. */
+  @supports (grid-template-rows: subgrid) {
+    .area {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 2;
+    }
+    .points {
+      margin-top: 0;
+    }
+  }
+}
+
+/* The lead offer stands forward of the other two: taller by a step above and below, its text level with theirs. */
+@media (min-width: 900px) {
+  .offerLead {
+    margin-block: calc(var(--hn-around) * -0.5);
+    padding-block: calc(var(--hn-around) * 1.5);
+  }
+}
+
+/* ---------- Adoption and return: the live homepage's three stats, as three stat cards side by side.
+   The figure leads and counts up once, its sentence follows, and the source sits at the foot so
+   the three line up. ---------- */
+.stats {
+  display: grid;
+  gap: var(--hn-around);
+  margin: var(--hn-title) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--hn-around);
+  background: var(--hn-paper);
+  box-shadow:
+    0 1px 2px rgba(17, 17, 17, 0.1),
+    0 6px 20px rgba(17, 17, 17, 0.06),
+    0 28px 48px -28px rgba(17, 17, 17, 0.3);
+  transition:
+    transform 240ms var(--hn-ease),
+    box-shadow 240ms var(--hn-ease);
+}
+
+.statFigure {
+  font-size: 64px;
+  line-height: 64px;
+  font-variant-numeric: tabular-nums;
+}
+
+.statText {
+  margin-top: calc(var(--hn-in) * 2);
+  text-wrap: pretty;
+}
+
+.statSource {
+  margin-top: auto;
+  padding-top: var(--hn-around);
+  color: var(--hn-grey);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+@media (min-width: 900px) {
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .statFigure {
+    font-size: 80px;
+    line-height: 80px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stat:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 2px 4px rgba(17, 17, 17, 0.1),
+      0 10px 28px rgba(17, 17, 17, 0.08),
+      0 44px 64px -28px rgba(17, 17, 17, 0.42);
+  }
+  .statSource:hover {
+    color: var(--hn-blue);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat {
+    transition: box-shadow 240ms ease;
+  }
+  .stat:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Working with Studio Baggio: three offers, the lead one first ---------- */
+.offers {
+  display: grid;
+  gap: var(--hn-around);
+  margin-top: var(--hn-title);
+}
+
+@media (min-width: 900px) {
+  .offers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Selected work: six boxes, three across: the two cases, then four clients ---------- */
+.proof {
+  display: grid;
+  gap: var(--hn-around);
+  margin-top: var(--hn-title);
+}
+
+@media (min-width: 900px) {
+  .proof {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .proof {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* A section's foot: its concluding line, if it has one, and the link to the page with the detail. */
+.sectionFoot {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: var(--hn-around) var(--hn-title);
+  margin-top: var(--hn-title);
+}
+
+.sectionFoot .conclude {
+  margin-top: 0;
+  margin-right: auto;
+}
+
+/* With no concluding line the link sits a step under the cards. */
+.sectionFoot:not(:has(.conclude)) {
+  margin-top: var(--hn-around);
+}
+
+@media (max-width: 899px) {
+  .sectionFoot {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: var(--hn-around);
+  }
+}
+
+/* Cases and quotes share one plain card (Details reference "Mosaic": a grid of four, each lifting on hover). */
+.quoteCard {
+  padding: var(--hn-around);
+  background: var(--hn-soft);
+}
+
+.quoteCard p {
+  text-wrap: pretty;
+}
+
+/* A case, as in the introduction PDF: bold name, grey explanation, then its result as the card's
+   concluding line, whole, in bold blue. The link to the full story sits at the card's foot. */
+.case {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.case > * + * {
+  margin-top: var(--hn-in);
+}
+
+.case .result {
+  font-weight: 700;
+  color: var(--hn-blue);
+}
+
+/* Where she marks a phrase inside a result, only that phrase carries the accent. */
+.case .figure {
+  font-weight: 700;
+  color: var(--hn-blue);
+}
+
+.case .caseMore {
+  margin-top: auto;
+  padding-top: var(--hn-around);
+}
+
+/* A quote's attribution sits at the foot of its card, so a row of cards lines up. */
+.voice {
+  display: flex;
+  flex-direction: column;
+}
+
+.voice footer {
+  margin-top: auto;
+  padding-top: var(--hn-in);
+}
+
+.voice p {
+  font-style: italic;
+  color: var(--hn-blue);
+}
+
+.voice footer {
+  color: var(--hn-grey);
+}
+
+.voice footer b {
+  font-weight: 700;
+  color: var(--hn-ink);
+}
+
+/* Hover: a card under the cursor rises and its shadow deepens. Movement and shadow only, never a change of colour. */
+.area,
+.quoteCard {
+  transition:
+    transform 240ms var(--hn-ease),
+    box-shadow 240ms var(--hn-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .quoteCard:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 2px 4px rgba(17, 17, 17, 0.06),
+      0 28px 44px -24px rgba(17, 17, 17, 0.36);
+  }
+  .area:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 2px 4px rgba(17, 17, 17, 0.1),
+      0 10px 28px rgba(17, 17, 17, 0.08),
+      0 44px 64px -28px rgba(17, 17, 17, 0.42);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .area,
+  .quoteCard {
+    transition: box-shadow 240ms ease;
+  }
+  .area:hover,
+  .quoteCard:hover {
+    transform: none;
+  }
+}
+
+.wideBreak {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .wideBreak {
+    display: inline;
+  }
+}
+
+@media (max-width: 899px) {
+  /* Stacked, a title takes only the lines it needs. */
+  .offers h3 {
+    min-height: 0;
+  }
+}
+
+/* ---------- How we work: three numbered points on one line, the line filling through them in order ---------- */
+.stepper {
+  position: relative;
+  margin-top: var(--hn-title);
+}
+
+/* Phone: the line runs down the left, through the three numbers. */
+.track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 15px;
+  width: 2px;
+  background: var(--hn-rule);
+}
+
+.track i {
+  position: absolute;
+  inset: 0;
+  background: var(--hn-blue);
+  transform: scaleY(var(--p, 1));
+  transform-origin: top;
+}
+
+.stepList {
+  display: grid;
+  gap: var(--hn-around);
+}
+
+.stepItem {
+  position: relative;
+  padding-left: calc(32px + var(--hn-around));
+}
+
+.stepItem:last-child::before {
+  content: "";
+  position: absolute;
+  top: 32px;
+  bottom: 0;
+  left: 15px;
+  width: 2px;
+  background: var(--hn-paper);
+}
+
+.stepItem .node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: var(--hn-blue);
+  color: #fff;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color 400ms var(--hn-ease),
+    color 400ms var(--hn-ease),
+    transform 240ms var(--hn-ease);
+}
+
+/* A step is a filled square, never an outlined one: grey until the line reaches it, then blue. */
+[data-hn-ready] .stepItem .node {
+  background: var(--hn-rule);
+  color: var(--hn-ink);
+}
+
+[data-hn-ready] .stepItem[data-on="true"] .node {
+  background: var(--hn-blue);
+  color: #fff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stepItem:hover .node {
+    transform: scale(1.12);
+  }
+}
+
+.stepList .stepItem h3 {
+  margin-top: 0;
+}
+
+@media (min-width: 900px) {
+  .track {
+    top: 15px;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: auto;
+    height: 2px;
+  }
+  .track i {
+    transform: scaleX(var(--p, 1));
+    transform-origin: left;
+  }
+  .stepList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .stepItem {
+    padding-top: calc(32px + var(--hn-around));
+    padding-left: 0;
+  }
+  .stepItem:last-child::before {
+    content: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .lead {
+    font-size: var(--hn-text);
+    line-height: var(--hn-text-line);
+  }
+  .conclude {
+    margin-top: var(--hn-around);
+  }
+}
