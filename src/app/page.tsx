@@ -116,10 +116,10 @@ const hire = [
 
 const press = [
   {
-    src: "/home-next/financial-times.png",
-    alt: "Financial Times",
+    src: "/assets/logos/ft-adviser.png",
+    alt: "FT Adviser",
     h: 28,
-    w: 118,
+    w: 107,
   },
   {
     src: "/home-next/professional-adviser-print.png",
