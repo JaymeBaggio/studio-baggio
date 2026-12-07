@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { aiStrategyFeaturedEvents, frontDoorOffer, servicesPage } from "@/content/site";
+import { frontDoorOffer } from "@/content/site";
 import { EventLogoChip, type EventLogo } from "@/components/event-logo-chip";
 
 type OfferLogo = { name: string; src: string; width: number };
@@ -19,25 +19,6 @@ type HeroOffer = {
   // Longer list lines: set slightly tighter so the card keeps the same height.
   compact?: boolean;
 };
-
-// The second hero card uses the services page's own wording for this offer:
-// its name, its "What's included" list and its featured-at row. No new copy.
-const operatingSystemsService = servicesPage.offers.find((offer) => offer.id === "ai-operating-system-audit");
-const operatingSystemsOffer: HeroOffer | null =
-  operatingSystemsService && "includes" in operatingSystemsService && operatingSystemsService.includes
-    ? {
-        title: operatingSystemsService.name,
-        listTitle: operatingSystemsService.includesLabel ?? "What's included",
-        points: operatingSystemsService.includes,
-        cta: frontDoorOffer.cta,
-        more: { label: frontDoorOffer.more.label, href: `/services#${operatingSystemsService.id}` },
-        featured: aiStrategyFeaturedEvents,
-        compact: true
-      }
-    : null;
-
-const heroOffers: HeroOffer[] = operatingSystemsOffer ? [frontDoorOffer, operatingSystemsOffer] : [frontDoorOffer];
-const ROTATE_MS = 5000;
 
 const DISMISS_KEY = "sb-front-door";
 
@@ -140,119 +121,25 @@ function OfferBody({
   );
 }
 
-// Mobile: the offer is a static section on the homepage, right after the hero.
-// No floating pill, nothing following the scroll on small screens.
-export function FrontDoorOfferInline() {
-  return (
-    <section className="editorial-container pb-4 pt-10 lg:hidden">
-      <aside
-        className="relative border border-ink/15 bg-white shadow-[0_2px_6px_rgba(20,20,20,0.06),0_18px_44px_rgba(20,20,20,0.14)]"
-        aria-label={frontDoorOffer.title}
-      >
-        <OfferBody />
-      </aside>
-    </section>
-  );
-}
-
-// The homepage hero card: the offers take turns every five seconds. Both are
-// laid out in the same grid cell, so the card keeps one height and the change
-// is a cross-fade with nothing else on the page moving. It holds still while
-// the pointer or keyboard focus is on it, and while the tab is in the background.
-function RotatingOffers({ onClose, reduceMotion }: { onClose: () => void; reduceMotion: boolean }) {
-  const [active, setActive] = useState(0);
-  const [held, setHeld] = useState(false);
-
-  useEffect(() => {
-    if (held || heroOffers.length < 2) return;
-    const timer = window.setInterval(() => {
-      if (!document.hidden) setActive((current) => (current + 1) % heroOffers.length);
-    }, ROTATE_MS);
-    return () => window.clearInterval(timer);
-  }, [held, active]);
-
-  const switcher =
-    heroOffers.length > 1 ? (
-      <div className="mt-2.5 flex flex-none items-center gap-1.5" role="group" aria-label="Offers">
-        {heroOffers.map((offer, index) => (
-          <button
-            key={offer.title}
-            type="button"
-            onClick={() => setActive(index)}
-            aria-label={offer.title}
-            aria-pressed={index === active}
-            className="focus-ring flex h-6 w-5 items-center"
-          >
-            <span
-              className="block h-0.5 w-full transition-colors duration-300"
-              style={{ background: index === active ? "var(--sb-accent-blue)" : "rgba(20,20,20,0.18)" }}
-            />
-          </button>
-        ))}
-      </div>
-    ) : null;
-
-  return (
-    <div
-      className="grid"
-      onMouseEnter={() => setHeld(true)}
-      onMouseLeave={() => setHeld(false)}
-      onFocusCapture={() => setHeld(true)}
-      onBlurCapture={() => setHeld(false)}
-    >
-      {heroOffers.map((offer, index) => {
-        const shown = index === active;
-        return (
-          <div
-            key={offer.title}
-            className="hero-offer-face"
-            style={{
-              gridArea: "1 / 1",
-              opacity: shown ? 1 : 0,
-              transform: shown || reduceMotion ? "none" : "translateY(10px)",
-              pointerEvents: shown ? "auto" : "none",
-              transition: reduceMotion
-                ? "opacity 200ms ease"
-                : shown
-                  ? "opacity 520ms cubic-bezier(0.23, 1, 0.32, 1) 140ms, transform 620ms cubic-bezier(0.23, 1, 0.32, 1) 140ms"
-                  : "opacity 280ms ease, transform 280ms ease"
-            }}
-            aria-hidden={!shown}
-            inert={!shown}
-          >
-            <OfferBody offer={offer} large onClose={onClose} switcher={switcher} />
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
 export function FrontDoorOffer() {
   const pathname = usePathname();
   const prefersReducedMotion = useReducedMotion();
   const [mounted, setMounted] = useState(false);
-  const [dismissed, setDismissed] = useState(false);
   const [pillDismissed, setPillDismissed] = useState(false);
   const [cardOpen, setCardOpen] = useState(false);
-  const [pastOffers, setPastOffers] = useState(false);
   const [atClose, setAtClose] = useState(false);
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
-      setDismissed(window.sessionStorage.getItem(DISMISS_KEY) === "closed");
       setPillDismissed(window.sessionStorage.getItem(`${DISMISS_KEY}-pill`) === "closed");
       setMounted(true);
     });
     return () => window.cancelAnimationFrame(frame);
   }, []);
 
-  // The pill waits until the four ways to hire have scrolled past (homepage)
-  // and steps aside over the closing band and the footer.
+  // The pill steps aside over the closing band and the footer.
   useEffect(() => {
     const check = () => {
-      const offers = document.querySelector(".commercial-sprint-section");
-      setPastOffers(offers ? offers.getBoundingClientRect().bottom < window.innerHeight * 0.35 : true);
       const closers = Array.from(document.querySelectorAll(".home-cta-section, footer"));
       setAtClose(
         closers.some((el) => {
@@ -270,52 +157,24 @@ export function FrontDoorOffer() {
     };
   }, [pathname]);
 
-  // Where the offer appears (Jayme, 11 Oct 2026): the homepage hero card,
-  // which scrolls away with the hero, then the pill once the four ways to
-  // hire are behind the visitor; and the floating offer on /research. The studies carry the HNW dataset card instead; every other page
-  // has nothing floating, so nothing sits over cards, buttons or sidebars.
-  const isHome = pathname === "/";
+  // Where the offer appears: floating on /research only. The December 2026 homepage carries one
+  // action of its own; the studies carry the HNW dataset card; every other page has nothing floating.
   const isResearchIndex = pathname === "/research";
-  if (!mounted || (!isHome && !isResearchIndex)) return null;
-
-  const dismiss = () => {
-    setDismissed(true);
-    window.sessionStorage.setItem(DISMISS_KEY, "closed");
-  };
+  if (!mounted || !isResearchIndex) return null;
 
   const transition = prefersReducedMotion
     ? { duration: 0.15 }
     : { type: "spring" as const, stiffness: 320, damping: 30 };
 
-  // The landing card: top-left in the hero white space, homepage only.
-  // Positioned absolute so it leaves with the hero as you scroll.
-  const heroCard = pathname === "/" && !dismissed;
   const dismissPill = () => {
     setPillDismissed(true);
     window.sessionStorage.setItem(`${DISMISS_KEY}-pill`, "closed");
   };
 
-  const pillVisible = (isResearchIndex || (isHome && pastOffers)) && !atClose && !cardOpen && !pillDismissed;
+  const pillVisible = !atClose && !cardOpen && !pillDismissed;
 
   return (
     <>
-      {heroCard ? (
-        <motion.aside
-          initial={{
-            opacity: 0,
-            y: prefersReducedMotion ? 0 : 26,
-            scale: prefersReducedMotion ? 1 : 0.97
-          }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ ...transition, delay: 0.35 }}
-          whileHover={prefersReducedMotion ? undefined : { y: -4 }}
-          className="absolute top-[208px] z-30 hidden w-[400px] border border-ink/15 bg-white shadow-[0_2px_6px_rgba(20,20,20,0.06),0_26px_60px_rgba(20,20,20,0.18)] lg:block"
-          style={{ left: "max(40px, calc((100vw - 1680px) / 2))" }}
-          aria-label="What you can hire us for"
-        >
-          <RotatingOffers onClose={dismiss} reduceMotion={Boolean(prefersReducedMotion)} />
-        </motion.aside>
-      ) : null}
 
       <div className="pointer-events-none fixed bottom-6 right-6 z-40 hidden justify-end lg:flex">
         <AnimatePresence mode="wait" initial={false}>

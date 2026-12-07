@@ -11,7 +11,7 @@ import { RuleDraw } from "@/components/rule-draw";
 import { ScrollReset } from "@/components/scroll-reset";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
+import { SiteBar } from "@/components/site-bar";
 import { metadata as siteMetadata } from "@/content/site";
 import { defaultTwitterImage, shareImageUrls, shareImages } from "@/lib/metadata";
 import { siteUrl } from "@/lib/utils";
@@ -130,7 +130,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <div className="site-shell">
           <ScrollReset />
           <SmoothScroll />
-          <SiteHeader />
+          <SiteBar />
           <main id="main">{children}</main>
           <SiteFooter />
         </div>

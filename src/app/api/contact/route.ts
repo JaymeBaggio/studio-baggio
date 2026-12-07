@@ -67,10 +67,10 @@ export async function POST(request: NextRequest) {
   }
 
   const resend = new Resend(apiKey);
-  const { name, email, business, website, workTypes, brief, timing } = parsed.data;
+  const { name, email, business, website, workTypes, need, brief, timing } = parsed.data;
   const workTypeLabels = (workTypes ?? [])
     .map((type) => enquiryTypes.find((option) => option.type === type)?.label ?? type)
-    .join(", ");
+    .join(", ") || need || "";
 
   try {
     const result = await resend.emails.send({

@@ -33,7 +33,7 @@ export function ServiceNextStep({ type, compact = false }: { type: ServiceStepTy
       <p className="service-next-step-line">{service.line}</p>
       <div className="service-next-step-actions">
         <Link className="service-next-step-button" href={enquiryHref(type)}>
-          Enquire now
+          Book an introductory call
         </Link>
         <Link className="service-next-step-link" href={service.href}>
           {moreLabel}

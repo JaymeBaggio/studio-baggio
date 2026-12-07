@@ -22,7 +22,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/fire-source", destination: "/work", permanent: true },
-      { source: "/work/last30days", destination: "/last30days", permanent: true }
+      { source: "/work/last30days", destination: "/last30days", permanent: true },
+      // The December 2026 preview addresses, now at their real ones.
+      { source: "/home-next", destination: "/", permanent: false },
+      { source: "/home-next/enquire", destination: "/enquire", permanent: false },
+      { source: "/services-next", destination: "/services", permanent: false }
     ];
   }
 };

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { enquiryTimings } from "@/content/site";
+import { enquiryNeeds, enquiryTimings } from "@/content/site";
 import { contactSchema } from "@/lib/contact-schema";
 import { identifyVisitor, postHogDistinctId } from "@/lib/posthog";
 import s from "./home-next.module.css";
@@ -11,13 +11,7 @@ import s from "./home-next.module.css";
 // It sends to the same endpoint as the live enquiry form; the two answers travel in its brief field.
 
 // What a visitor can ask for: the three ways of working and the direct commission, named as on the homepage.
-export const needs = [
-  { id: "embedded", label: "Embedded AI Partner" },
-  { id: "leadership", label: "AI Strategy & Implementation Leadership" },
-  { id: "advisory", label: "Independent AI Advisory & Oversight" },
-  { id: "specific", label: "Specific systems, software and research" },
-  { id: "not-sure", label: "Not sure yet" }
-] as const;
+export const needs = enquiryNeeds;
 
 const questions = ["How can we help?", "When would you like to start?", "Where should we reply?"] as const;
 
@@ -87,7 +81,7 @@ export function EnquireFlow({ inPanel = false, initialNeed }: { inPanel?: boolea
 
   async function send() {
     const brief = [need ? `Needs: ${need}.` : "", timing ? `Start: ${timing}.` : ""].filter(Boolean).join(" ");
-    const parsed = contactSchema.safeParse({ name, email, business, website: "", workTypes: [], brief, timing, companyUrl: "" });
+    const parsed = contactSchema.safeParse({ name, email, business, website: "", workTypes: [], need, brief, timing, companyUrl: "" });
     if (!parsed.success) {
       const found: Record<string, string> = {};
       parsed.error.issues.forEach((issue) => {

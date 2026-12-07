@@ -1,429 +1,573 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { ButtonLink } from "@/components/ui/button";
-import { FaqAccordion } from "@/components/faq-accordion";
-import { FrontDoorOfferInline } from "@/components/front-door-offer";
-import { FaqSchema } from "@/components/faq-schema";
-import { OpeningOutcomeStack } from "@/components/opening-outcome-stack";
-import { PageReveals } from "@/components/page-reveals";
-import { ProductShowcase } from "@/components/product-showcase";
-import { LatestInsights } from "@/components/latest-insights";
-import { getInsightPath, insightArticles } from "@/content/insights";
-import { featuredPressStrip, hero, home, introDownload, metadata as siteMetadata, primaryCta } from "@/content/site";
+import { footer, metadata as siteMetadata } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
-import { LastWordMark } from "@/components/last-word-mark";
+import { HomeNextMotion } from "@/components/home-next/home-next-motion";
+import { HowWeWork } from "@/components/home-next/how-we-work";
+import { SoftwareCarousel } from "@/components/home-next/software-carousel";
+import { EnquireDrawer } from "@/components/home-next/enquire-drawer";
+import s from "@/components/home-next/home-next.module.css";
+import v from "@/components/home-next/home-sections.module.css";
 
 export const metadata: Metadata = pageMetadata({ ...siteMetadata.home, path: "/" });
 
-const insightMonths = ["Jan", "Feb", "Mar", "Apr", "May", "June", "July", "Aug", "Sept", "Oct", "Nov", "Dec"];
-const latestInsights = [...insightArticles]
-  .sort((a, b) => b.date.localeCompare(a.date))
-  .slice(0, 6)
-  .map((article) => {
-    const [year, month] = article.date.split("-");
-    return {
-      href: getInsightPath(article),
-      title: article.title,
-      category: article.category,
-      dateLabel: `${insightMonths[Number(month) - 1]} ${year}`,
-      readTime: article.readTime
-    };
-  });
+// Where the one action goes when the panel cannot open in place.
+const enquireHref = "/enquire";
+// The one action, everywhere on the page.
+const actionLabel = "Book an introductory call";
 
-function renderHeroMetaLine(line: string) {
-  const phrase = "DELIVER MORE VALUE.";
+// The live homepage's three stats, word for word, each with the source it links to.
+const stats = [
+  {
+    value: 66,
+    label:
+      "of organisations report productivity and efficiency gains from AI. Revenue growth is much rarer.",
+    source: "Source: Deloitte, State of AI in the Enterprise 2026",
+    href: "https://www.deloitte.com/us/en/what-we-do/capabilities/applied-artificial-intelligence/content/state-of-ai-in-the-enterprise.html",
+  },
+  {
+    value: 20,
+    label:
+      "of organisations are already growing revenue through AI. 74% hope to.",
+    source: "Source: Deloitte, State of AI in the Enterprise 2026",
+    href: "https://www.deloitte.com/us/en/what-we-do/capabilities/applied-artificial-intelligence/content/state-of-ai-in-the-enterprise.html",
+  },
+  {
+    value: 79,
+    label:
+      "of ultra-wealthy investors ($10m+) say firms that use AI are more attractive to them as clients.",
+    source: "Source: BNY Wealth, The Intelligent Investor, 2026",
+    href: "https://www.bny.com/assets/wealth/pdf-library/reports/the-intelligent-investor-insights-on-ai-forward-investing.pdf",
+  },
+];
 
-  if (!line.includes(phrase)) {
-    return line;
-  }
+const value = [
+  {
+    n: "01",
+    title: "Commercial Growth",
+    text: [
+      "Identify commercial opportunities ahead of the market, win more of the right clients, realise greater value from existing relationships and develop new sources of revenue.",
+    ],
+    points: [
+      "Commercial intelligence",
+      "Client acquisition",
+      "Business development",
+      "SEO & AI search",
+    ],
+  },
+  {
+    n: "02",
+    title: "Client Experience",
+    text: [
+      "Use AI to extend what your business can offer its clients.",
+      "Develop new services, improve existing ones and create more valuable client relationships.",
+    ],
+    points: [
+      "Client-facing tools",
+      "Digital products",
+      "Personalised services",
+      "Bespoke software",
+    ],
+  },
+  {
+    n: "03",
+    title: "People & Operations",
+    text: [
+      "Build AI systems around the expertise of your best people, making that expertise accessible across the business and extending what teams are capable of delivering without compromising the quality of their work.",
+    ],
+    points: [
+      "Shared company knowledge",
+      "AI operating systems",
+      "Bespoke skills",
+      "Internal workflows",
+    ],
+  },
+];
 
-  const [before, after] = line.split(phrase);
+const hire = [
+  {
+    title: "Embedded AI Partner",
+    // Set over two lines beside the other two-line titles; the words are unchanged.
+    lines: ["Embedded", "AI Partner"],
+    need: "embedded",
+    text: [
+      "Access the expertise of an AI Strategy Director on a retained basis.",
+      "We work alongside leadership and existing teams to identify new opportunities, shape strategy and lead implementation, without the commitment of a full\u2011time hire.",
+    ],
+    lead: true,
+  },
+  {
+    title: "AI Strategy & Implementation Leadership",
+    need: "leadership",
+    text: [
+      "Appoint us to take responsibility for a defined AI initiative, from strategy through to delivery.",
+      "Alternatively, start with a 90\u2011day programme to identify and prioritise opportunities, implement an agreed solution and measure its effectiveness.",
+    ],
+    lead: false,
+  },
+  {
+    title: "Independent AI Advisory & Oversight",
+    need: "advisory",
+    text: [
+      "Independent strategic expertise to challenge existing plans, guide investment decisions and oversee AI initiatives delivered by your own teams or suppliers.",
+    ],
+    lead: false,
+  },
+];
 
+const press = [
+  {
+    src: "/home-next/financial-times.png",
+    alt: "Financial Times",
+    h: 28,
+    w: 118,
+  },
+  {
+    src: "/home-next/professional-adviser-print.png",
+    alt: "Professional Adviser",
+    h: 15,
+    w: 229,
+  },
+  { src: "/home-next/the-lawyer.svg", alt: "The Lawyer", h: 14, w: 120 },
+  {
+    src: "/home-next/money-marketing-clean.png",
+    alt: "Money Marketing",
+    h: 26,
+    w: 120,
+  },
+];
+
+const footerLinks = [
+  { label: "Services", href: "/services" },
+  { label: "Products", href: "#software" },
+  { label: "Insights", href: "/insights" },
+  { label: "Research", href: "/research" },
+  { label: "Press", href: "/press" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
+
+// Client quotes, in the words approved on the live site. Joe Churchill's is the shortened form already agreed for this page.
+const voices = [
+  {
+    quote:
+      "“Jayme spent time with people across the team individually to understand how we work, then built and implemented the system for us … with each person’s setup tailored to their role. Several of the team have since developed their own tools with it, including a live client-facing reporting platform and a deal-tracking tool.”",
+    name: "Joe Churchill",
+    role: "Founder & CEO",
+  },
+  {
+    quote:
+      "“There’s a lot of noise around AI, and most of it has nothing to do with how a business like mine actually wins clients. Jayme cut straight through it: she understood how our clients find and choose us, and built around that. It’s the first time AI has felt like an advantage rather than a distraction.”",
+    name: "Charlotte Evans MBE",
+    role: "Financial Planner",
+  },
+  {
+    quote:
+      "“The biggest difference was that it never felt like AI. What Jayme helped me build wasn’t a content strategy; it was an operating system: a way to turn my expertise into visibility, useful conversations and measurable commercial opportunity.”",
+    name: "Harry Sims APFS",
+    role: "Chartered Financial Planner, Fairstone Wealth Management Ltd",
+  },
+  {
+    quote:
+      "“Jayme was fantastic. The positioning strategy and business model she put together were first class. Her expertise really shone through, and it was clear why she is leading the way in this space. Strongly recommend.”",
+    name: "Luke",
+    role: "Head of Growth, independent financial advisory firm",
+  },
+];
+
+function Title({ children }: { children: string }) {
   return (
-    <>
-      {before}
-      <span className="home-reference-nowrap home-reference-meta-accent">{phrase}</span>
-      {after}
-    </>
+    <h2 className={s.title} data-hn-wipe>
+      {children}
+      <i className={s.mark} aria-hidden="true" />
+    </h2>
   );
 }
 
-function renderProblemTitle(title: string) {
-  const lockedSecondLine = "meaningful ROI.";
-
-  if (!title.endsWith(lockedSecondLine)) {
-    return title;
-  }
-
+export default function HomeNextPage() {
   return (
-    <>
-      <span className="problem-title-line">{title.slice(0, -lockedSecondLine.length).trim()}</span>
-      <span className="problem-title-line">{lockedSecondLine}</span>
-    </>
-  );
-}
+    <div className={s.page} data-home-next>
+      <HomeNextMotion />
+      <EnquireDrawer />
+      <a className={s.skip} href="#value">
+        Skip to content
+      </a>
 
-export default function HomePage() {
-  const openingHeadlineParts = home.opening.headline.split(". ");
-  const openingHeadlineLines = openingHeadlineParts.map((line, index) =>
-    index < openingHeadlineParts.length - 1 ? `${line}.` : line
-  );
-  const openingSetupLines = home.opening.setup;
-  const openingOutcomeLead = home.opening.outcomes.slice(0, -1);
-  const openingOutcomeFinal = home.opening.outcomes[home.opening.outcomes.length - 1];
-  const problemStats = [
-    {
-      value: "66%",
-      label: "of organisations report productivity and efficiency gains from AI. Revenue growth is much rarer.",
-      source: "Source: Deloitte, State of AI in the Enterprise 2026",
-      href: "https://www.deloitte.com/us/en/what-we-do/capabilities/applied-artificial-intelligence/content/state-of-ai-in-the-enterprise.html"
-    },
-    {
-      value: "20%",
-      label: "of organisations are already growing revenue through AI. 74% hope to.",
-      source: "Source: Deloitte, State of AI in the Enterprise 2026",
-      href: "https://www.deloitte.com/us/en/what-we-do/capabilities/applied-artificial-intelligence/content/state-of-ai-in-the-enterprise.html"
-    },
-    {
-      value: "79%",
-      label: "of ultra-wealthy investors ($10m+) say firms that use AI are more attractive to them as clients.",
-      source: "Source: BNY Wealth, The Intelligent Investor, 2026",
-      href: "https://www.bny.com/assets/wealth/pdf-library/reports/the-intelligent-investor-insights-on-ai-forward-investing.pdf"
-    }
-  ];
-  const heroPromiseLines = [
-    hero.promiseTitle,
-    ...hero.promise.replace(" TO BUILD", " TO\nBUILD").split("\n")
-  ];
+      <div className={s.bar} data-hn-bar>
+        <a
+          className={s.wordmark}
+          href="#top"
+          aria-label="Studio Baggio, top of page"
+        >
+          STUDIO BAGGIO
+          <i aria-hidden="true" />
+        </a>
+        <a className={s.button} href={enquireHref}>
+          <span className={s.buttonLabel}>
+            <span>{actionLabel}</span>
+          </span>
+        </a>
+      </div>
 
-  return (
-    <>
-      <FaqSchema items={home.faq.items} />
-      <PageReveals />
-      <section className="home-reference-hero">
-        <div className="editorial-container home-reference-frame">
-          <div className="home-reference-meta">
-            <div className="home-reference-meta-lines">
-              {hero.meta.map((line) => (
-                <p
-                  key={line}
-                  data-hero-meta
-                >
-                  {renderHeroMetaLine(line)}
-                </p>
-              ))}
-            </div>
+      <header className={s.hero} id="top" data-hn-hero>
+        <a
+          className={`${s.wordmark} ${s.wordmarkLarge} ${s.enter}`}
+          href="#top"
+          aria-label="Studio Baggio"
+        >
+          STUDIO BAGGIO
+          <i aria-hidden="true" />
+        </a>
+        <a
+          className={`${s.button} ${s.heroAction} ${s.enter}`}
+          href={enquireHref}
+        >
+          <span className={s.buttonLabel}>
+            <span>{actionLabel}</span>
+          </span>
+        </a>
+        <div className={s.heroCopy}>
+          <h1 className={s.heroTitle} data-hn-hero-title>
+            <span className={s.heroLine}>
+              Your AI strategy and
+            </span>{" "}
+            <span className={s.heroLine}>
+              implementation{" "}
+              <span className={s.nowrap}>
+                partner
+                <i className={s.mark} aria-hidden="true" />
+              </span>
+            </span>
+          </h1>
+          <p className={`${s.heroLead} ${s.enter} ${s.enter3}`}>
+            We work with leadership teams to identify where AI can create
+            measurable commercial value,
+            <br className={s.desktopBreak} /> then develop the strategy and lead
+            implementation within your business.
+          </p>
+          <p className={`${s.heroCaps} ${s.enter} ${s.enter4}`}>
+            AI to win more business.
+            <br />
+            And <b>deliver more value.</b>
+          </p>
+        </div>
+      </header>
+
+      <section className={s.statement} data-hn-statement>
+        <div className={s.statementFrame}>
+          <div className={s.frame}>
+            <p className={s.statementText} data-hn-statement-text>
+              We build on the expertise, reputation and relationships that
+              differentiate your business,
+            </p>
+            <p
+              className={`${s.statementText} ${s.statementSecond}`}
+              data-hn-statement-text
+            >
+              while developing the capabilities it needs to compete as markets
+              evolve.
+            </p>
+            <p className={s.statementClose} data-hn-statement-close>
+              Start with your business strategy. Build the AI systems to
+              accelerate it.
+            </p>
           </div>
-          <h1 className="home-reference-wordmark uppercase" aria-label="Studio Baggio">
-            {hero.wordmark.map((line, index) => (
-              <span key={line} className="mask-line block">
-                {/* A real space between the lines, so crawlers read "Studio Baggio", not "STUDIOBAGGIO". */}
-                {index > 0 ? " " : null}
-                <span data-hero-line className="block">
-                  {line === "BAGGIO" ? (
+        </div>
+      </section>
+
+      <section className={s.section} id="value">
+        <div className={s.frame}>
+          <Title>Where we add value</Title>
+          <div className={v.areas} data-hn-group>
+            {value.map((item) => (
+              <article key={item.n} className={v.area} data-hn-item>
+                <div className={v.areaBody}>
+                  <p className={v.number}>{item.n}</p>
+                  <h3 className={`${s.heading} ${v.bold}`}>
+                    {item.title}
+                    <i className={s.mark} aria-hidden="true" />
+                  </h3>
+                  <div className={`${s.chunks} ${s.grey}`}>
+                    {item.text.map((line) => (
+                      <p key={line}>{line}</p>
+                    ))}
+                  </div>
+                </div>
+                <ul className={v.points}>
+                  {item.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+          <div className={v.sectionFoot}>
+            <a className={s.link} href="/services" data-hn-fade>
+              <span>See more</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className={`${s.section} ${s.soft}`} id="work">
+        <div className={s.frame}>
+          <Title>Working with Studio Baggio</Title>
+          <p className={v.lead} data-hn-fade>
+            We work as a strategic business partner, combining commercial
+            judgement, original research, AI expertise and hands-on software
+            development.
+          </p>
+          <div className={v.offers} data-hn-group>
+            {hire.map((item) => (
+              <article
+                key={item.title}
+                className={`${s.card} ${item.lead ? `${s.cardLead} ${v.offerLead}` : ""}`}
+                data-hn-item
+              >
+                <h3 className={`${s.heading} ${s.headingTwo} ${v.bold}`}>
+                  {"lines" in item && item.lines ? (
                     <>
-                      <LastWordMark text="BAGGIO" />
+                      {item.lines[0]} <br className={v.wideBreak} />
+                      {item.lines[1]}
                     </>
                   ) : (
-                    line
+                    item.title
                   )}
-                </span>
-              </span>
+                  <i className={s.mark} aria-hidden="true" />
+                </h3>
+                <div className={`${s.chunks} ${s.grey}`}>
+                  {item.text.map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
+                </div>
+              </article>
             ))}
-          </h1>
-          <div className="home-reference-promise">
-            {heroPromiseLines.map((line, index) => (
-              <p
-                key={line}
-                className={index === heroPromiseLines.length - 1 ? "is-emphasis" : undefined}
-                data-hero-promise
-              >
-                {line}
+          </div>
+          <div className={v.sectionFoot}>
+            <p className={v.conclude} data-hn-draw>
+              Specific systems, software and research can also be commissioned
+              directly.
+            </p>
+            <a className={s.link} href="/services#embedded" data-hn-fade>
+              <span>See more</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className={s.section} id="proof">
+        <div className={s.frame}>
+          <Title>{"Selected work & recent results"}</Title>
+          <div className={v.proof} data-hn-group>
+            <article className={`${v.quoteCard} ${v.case}`} data-hn-item>
+              <h3 className={v.bold}>
+                Client acquisition system for a chartered financial planner
+              </h3>
+              <p className={s.grey}>
+                Built for a planner who had relied entirely on referrals.
               </p>
+              <p>
+                Nine new clients won in eight months, adding{" "}
+                <span className={v.figure}>
+                  <span className={s.nowrap}>£5.3 million</span> in assets under
+                  management
+                </span>{" "}
+                and £103,400 in{" "}
+                <span className={s.nowrap}>first&#8209;year revenue</span>.
+              </p>
+              <a className={`${s.link} ${v.caseMore}`} href="/work">
+                <span>See more</span>
+              </a>
+            </article>
+            <article className={`${v.quoteCard} ${v.case}`} data-hn-item>
+              <h3 className={v.bold}>
+                Company-wide AI operating system for a London creative agency
+              </h3>
+              <p className={s.grey}>
+                Built around the agency’s strategy and set up so the whole team
+                can win from the outset. Brings shared company, department and
+                role context together with each person’s specific knowledge and
+                templates, on the agency’s existing infrastructure.
+              </p>
+              <p className={v.result}>
+                Saves an estimated{" "}
+                <span className={s.nowrap}>10–15 hours a week</span>.
+              </p>
+              <a className={`${s.link} ${v.caseMore}`} href="/work">
+                <span>See more</span>
+              </a>
+            </article>
+            {voices.map((voice) => (
+              <blockquote
+                key={voice.name}
+                className={`${v.quoteCard} ${v.voice}`}
+                data-hn-item
+              >
+                <p>{voice.quote}</p>
+                <footer>
+                  <b>{voice.name}</b>
+                  {` · ${voice.role}`}
+                </footer>
+              </blockquote>
             ))}
           </div>
         </div>
       </section>
 
-      <FrontDoorOfferInline />
+      <SoftwareCarousel />
 
-      <div className="home-4b">
-        <section className="home-section commercial-sprint-section" data-home-section data-motion-section="offer">
-          <div className="editorial-container commercial-sprint-frame">
-            {home.commercialSprint.eyebrow ? (
-              <p className="eyebrow" data-reveal data-motion="label">{home.commercialSprint.eyebrow}</p>
-            ) : null}
-            <div className="hire-head">
-              <div className="hire-head-copy">
-                <h2 className="commercial-sprint-title" data-split>
-                  {home.commercialSprint.title}
-                </h2>
-                <ul className="hire-help-list" data-reveal>
-                  {home.helpList.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-              <div className="hire-insights" data-reveal>
-                <LatestInsights items={latestInsights} allHref="/insights" />
-              </div>
-            </div>
-            {home.commercialSprint.subline ? (
-              <p className="commercial-sprint-subline" data-reveal>
-                {home.commercialSprint.subline}
+      <HowWeWork />
+
+      <section
+        className={`${s.statement} ${s.statementLive}`}
+        id="advantage"
+        data-hn-statement
+      >
+        <div className={s.statementFrame}>
+          <div className={s.frame}>
+            <h2 className={s.statementText} data-hn-statement-text>
+              Most businesses are using AI.
+              <br />
+              Few are using it to create commercial advantage.
+            </h2>
+            <p
+              className={`${s.statementText} ${s.statementSecond}`}
+              data-hn-statement-text
+            >
+              Studio Baggio designs and builds{" "}
+              <span className={s.statementRow}>
+                practical AI systems that make businesses:
+              </span>
+            </p>
+            <div className={s.statementOutcomes}>
+              <p className={s.statementLine} data-hn-statement-support>
+                Easier to find.
               </p>
-            ) : null}
-            {home.commercialSprint.body ? (
-              <p className="commercial-sprint-body" data-reveal>
-                {home.commercialSprint.body}
+              <p className={s.statementLine} data-hn-statement-support>
+                Faster to act.
               </p>
-            ) : null}
-            <div className="hire-card-grid">
-              {home.commercialSprint.cards.map((card) => (
-                <div key={card.title} className="hire-card-slot" data-reveal>
-                <article className="hire-card">
-                  <div className="hire-card-bar" aria-hidden="true" />
-                  <div className="hire-card-body">
-                    <h3 className="hire-card-title">{card.title}</h3>
-                    <p className="hire-card-summary">{card.summary}</p>
-                    <p className="hire-card-example">{card.proof}</p>
-                    {card.type === "seo-ai-search" ? (
-                      <div className="hire-card-press" aria-label={featuredPressStrip.label}>
-                        <span>{featuredPressStrip.label}</span>
-                        {featuredPressStrip.logos.map((logo) => (
-                          <Image
-                            key={logo.name}
-                            src={logo.src}
-                            alt={logo.name}
-                            width={logo.width}
-                            height={logo.height}
-                            style={{ height: logo.displayHeight, width: "auto" }}
-                          />
-                        ))}
-                      </div>
-                    ) : null}
-                    <div className="hire-card-actions">
-                      <a className="hire-card-button focus-ring" href={`/contact?type=${card.type}`}>
-                        Enquire now
-                      </a>
-                      <a className="hire-card-link focus-ring" href={card.href}>
-                        See what&apos;s included
-                      </a>
-                    </div>
-                  </div>
-                </article>
-                </div>
-              ))}
+              <p className={s.statementLine} data-hn-statement-support>
+                Better informed.
+              </p>
             </div>
-            <div className="commercial-sprint-cta-wrap" data-reveal>
-              <ButtonLink href={primaryCta.href} className="commercial-sprint-cta">
-                {primaryCta.label}
-              </ButtonLink>
-              <a
-                className="focus-ring text-sm text-ink/60 underline underline-offset-4 hover:text-ink"
-                href={home.commercialSprint.moreLink.href}
-              >
-                {home.commercialSprint.moreLink.label}
-              </a>
-              <a
-                className="focus-ring text-sm text-ink/60 underline underline-offset-4 hover:text-ink"
-                href={introDownload.href}
-                download
-              >
-                {introDownload.label}
-              </a>
-            </div>
+            <p
+              className={`${s.statementClose} ${s.statementCloseLive}`}
+              data-hn-statement-close
+            >
+              Harder to compete with.
+            </p>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="home-section opening-argument-section" data-home-section data-motion-section="opening">
-          <div className="editorial-container opening-argument-grid">
-            <div className="opening-argument-top">
-              {home.opening.qualifier ? (
-                <p className="opening-argument-qualifier" data-reveal>
-                  {home.opening.qualifier}
+      <section className={s.section} id="gap">
+        <div className={s.frame}>
+          <Title>Adoption has run ahead of meaningful ROI</Title>
+          <ul className={v.stats}>
+            {stats.map((stat) => (
+              <li key={stat.value} className={v.stat} data-hn-item>
+                <p className={v.statFigure} data-hn-count={stat.value}>
+                  {stat.value}%
                 </p>
-              ) : null}
-              <h2 className="opening-argument-headline" data-split>
-                {openingHeadlineLines.map((line) => (
-                  <span data-split-hard-line key={line}>
-                    {line}
-                  </span>
-                ))}
-              </h2>
-            </div>
-            <div className="opening-outcome-block">
-              <p className="opening-outcome-setup" data-reveal data-split>
-                {openingSetupLines.map((line) => (
-                  <span data-split-hard-line key={line}>
-                    {line}
-                  </span>
-                ))}
+                <p className={v.statText}>{stat.label}</p>
+                <a
+                  className={v.statSource}
+                  href={stat.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {stat.source}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className={`${s.section} ${s.soft}`} id="founder">
+        <div className={`${s.frame} ${s.founder}`}>
+          <div className={s.founderText}>
+            <h2 className={`${s.title} ${s.founderTitle}`} data-hn-wipe>
+              Jayme Baggio
+            </h2>
+            <p className={`${s.heading} ${s.grey}`} data-hn-fade>
+              Founder &amp; CEO
+            </p>
+            <div className={s.bio} data-hn-fade>
+              <p className={`${s.heading} ${s.bioLead}`}>
+                Jayme founded Studio Baggio to bring commercial strategy,
+                original research and AI implementation together, with work
+                spanning law, financial services, insurance and media.
               </p>
-              <OpeningOutcomeStack
-                lead={openingOutcomeLead}
-                final={openingOutcomeFinal}
-                label={home.opening.outcomes.join(" ")}
-                controlled
-              />
-            </div>
-          </div>
-        </section>
-
-        <section
-          id="ai-gap"
-          className="home-section problem-clarifier-section"
-          data-home-section
-          data-motion-section="gap"
-        >
-          <div className="editorial-container problem-clarifier-frame">
-            <div className="problem-clarifier-copy">
-              <div className="problem-clarifier-opening">
-                {home.problem.eyebrow ? (
-                  <p className="eyebrow" data-reveal data-motion="label">{home.problem.eyebrow}</p>
-                ) : null}
-                <h2 className="problem-clarifier-title problem-clarifier-title-manual" aria-label={home.problem.title}>
-                  {renderProblemTitle(home.problem.title)}
-                </h2>
-              </div>
-              <div className="problem-clarifier-evidence">
-                <div className="problem-stat-grid" data-reveal data-motion="evidence">
-                  {problemStats.map((stat) => (
-                    <div className="problem-stat-card" key={stat.value} data-gap-stat-card>
-                      <p className="problem-stat-value" data-gap-stat-value data-count-target={stat.value.replace("%", "")}>
-                        {stat.value}
-                      </p>
-                      <p className="problem-stat-label">{stat.label}</p>
-                      <p className="problem-stat-source">
-                        <a className="underline-offset-4 hover:underline" href={stat.href} target="_blank" rel="noreferrer">
-                          {stat.source}
-                        </a>
-                      </p>
-                    </div>
-                  ))}
-                </div>
+              <div className={`${s.chunks} ${s.grey} ${s.bioMore}`}>
+                <p>
+                  Before founding Studio Baggio, Jayme spent over 12 years in
+                  media and production, most recently as Production Lead at
+                  Channel&nbsp;4, working with organisations including BBC
+                  Studios, ITV, Google and HSBC.
+                </p>
+                <p>She has spoken at Ideas Fest and the AI Creative Summit.</p>
               </div>
             </div>
-          </div>
-        </section>
-
-        <section className="home-section working-promise-section" data-home-section data-motion-section="promise">
-          <div className="editorial-container working-promise-frame">
-            <h2 className="working-promise-title" data-split>
-              {home.problem.close}
-            </h2>
-            <ol className="promise-steps" aria-label={home.workingPromise.title}>
-              {home.workingPromise.negativeLines.map((line, index) => (
-                <li key={line} className="promise-step" data-reveal>
-                  <span className="promise-step-number">{String(index + 1).padStart(2, "0")}</span>
-                  <h3 className="promise-step-title">{line}</h3>
-                  {home.workingPromise.body[index] ? (
-                    <p className="promise-step-body">{home.workingPromise.body[index]}</p>
-                  ) : null}
-                </li>
+            <a
+              className={`${s.link} ${s.founderAction}`}
+              href="/about"
+              data-hn-fade
+            >
+              <span>See more</span>
+            </a>
+            <div className={s.press} data-hn-group>
+              <p className={`${s.grey} ${s.pressLabel}`} data-hn-item>
+                Our research featured in:
+              </p>
+              {press.map((logo) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={logo.alt}
+                  src={logo.src}
+                  alt={logo.alt}
+                  style={{ height: logo.h }}
+                  data-hn-item
+                />
               ))}
-            </ol>
-          </div>
-        </section>
-
-        <section className="home-section proof-section" data-home-section data-motion-section="proof">
-          <div className="editorial-container proof-section-frame">
-            {home.proof.eyebrow ? (
-              <p className="eyebrow" data-reveal data-motion="label">{home.proof.eyebrow}</p>
-            ) : null}
-            <h2 className="proof-section-title" data-split>
-              {home.proof.title}
-            </h2>
-            {home.proof.subline ? (
-              <p className="proof-section-subline" data-reveal>{home.proof.subline}</p>
-            ) : null}
-            <ProductShowcase />
-          </div>
-        </section>
-
-        <section className="home-section fit-section" data-home-section data-motion-section="fit">
-          <div className="editorial-container fit-section-frame">
-            {home.fit.eyebrow ? (
-              <p className="eyebrow" data-reveal data-motion="label">{home.fit.eyebrow}</p>
-            ) : null}
-            <h2 className="fit-section-title" data-split>
-              {home.fit.title}
-            </h2>
-            <div className="fit-list-grid" data-reveal>
-              <FitList title={home.fit.goodLabel} items={home.fit.good} />
-              <FitList title={home.fit.badLabel} items={home.fit.bad} variant="not" />
             </div>
           </div>
-        </section>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className={s.founderPhoto}
+            src="/home-next/jayme-founder.jpg"
+            width={320}
+            height={320}
+            alt="Jayme Baggio"
+            data-hn-fade
+          />
+        </div>
+      </section>
 
-        <section className="home-section faq-section" data-home-section data-motion-section="faq">
-          <div className="editorial-container faq-section-frame">
-            {home.faq.eyebrow ? (
-              <p className="eyebrow" data-reveal data-motion="label">{home.faq.eyebrow}</p>
-            ) : null}
-            {home.faq.title ? <h2 className="faq-section-title">{home.faq.title}</h2> : null}
-            <FaqAccordion items={home.faq.items} />
-          </div>
-        </section>
-
-        <section className="home-section home-cta-section" data-home-section data-motion-section="cta" data-header-theme="dark">
-          <div className="editorial-container home-cta-frame">
-            <div className="home-cta-layout">
-              <div className="home-cta-main">
-                {home.cta.eyebrow ? (
-                  <p className="eyebrow home-cta-eyebrow" data-reveal data-motion="label">{home.cta.eyebrow}</p>
-                ) : null}
-                {home.cta.title ? (
-                  <h2 className="home-cta-title" data-split>
-                    {home.cta.title}
-                  </h2>
-                ) : null}
-                {home.cta.body ? (
-                  <p className="home-cta-body" data-reveal>
-                    {home.cta.body}
-                  </p>
-                ) : null}
-                <div data-cta-button>
-                  <ButtonLink href={primaryCta.href} className="border-paper text-paper hover:bg-paper hover:text-ink">
-                    {primaryCta.label}
-                  </ButtonLink>
-                </div>
-                {home.cta.brand ? (
-                  <p className="home-cta-brand" data-reveal>{home.cta.brand}</p>
-                ) : null}
-              </div>
-              {/* Founder presence beside the final Enquire now. Shown on preview
-                  builds only until Jayme chooses a photo; never on production. */}
-              {process.env.VERCEL_ENV !== "production" ? (
-                <aside className="home-cta-founder" aria-label="Founder" data-reveal>
-                  <span className="home-cta-founder-photo" aria-hidden="true">
-                    Photo
-                  </span>
-                  <span className="home-cta-founder-text">
-                    <strong>Jayme Baggio</strong>
-                    <span>Founder &amp; CEO, Studio Baggio</span>
-                  </span>
-                </aside>
-              ) : null}
-            </div>
-          </div>
-        </section>
+      <div className={s.foot} role="contentinfo">
+        <div className={`${s.frame} ${s.footRow}`}>
+          <a
+            className={s.wordmark}
+            href="#top"
+            aria-label="Studio Baggio, top of page"
+          >
+            STUDIO BAGGIO
+            <i aria-hidden="true" />
+          </a>
+          <nav className={s.footNav} aria-label="Site">
+            {footerLinks.map((link) => (
+              <a key={link.label} href={link.href}>
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+        <div className={`${s.frame} ${s.footLegal}`}>
+          <p>
+            © {new Date().getFullYear()} {footer.company}. {footer.registration}
+          </p>
+          <a href="/privacy">{footer.privacyLabel}</a>
+        </div>
       </div>
-    </>
-  );
-}
-
-function FitList({ title, items, variant = "best" }: { title: string; items: string[]; variant?: "best" | "not" }) {
-  return (
-    <div className={`fit-list-column is-${variant}`}>
-      <h3>{title}</h3>
-      <ul className="fit-ruled-list">
-        {items.map((item) => (
-          <li key={item}>
-            <p>{item}</p>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

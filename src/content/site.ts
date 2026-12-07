@@ -12,14 +12,14 @@ export const navItems = [
 ];
 
 export const primaryCta = {
-  label: "Enquire now",
+  label: "Book an introductory call",
   href: "/contact"
 };
 
 export const introDownload = {
   label: "Or download the Studio Baggio introduction",
   footerLabel: "Studio Baggio introduction (PDF)",
-  href: "/downloads/studio-baggio-introduction-2026-10-26.pdf"
+  href: "/downloads/studio-baggio-introduction-2026-12.pdf"
 };
 
 export const metadata = {
@@ -807,7 +807,7 @@ export const about = {
       "Businesses can start with a focused strategy and implementation plan, appoint us to deliver the full system, or work with us as an ongoing AI partner."
     ],
     engageLine: "Enquire below and we will arrange an introductory conversation.",
-    ctaLabel: "Enquire now →"
+    ctaLabel: "Book an introductory call →"
   },
   testimonials: [
     {
@@ -1017,6 +1017,15 @@ export const enquiryTypes = [
 
 export type EnquiryType = (typeof enquiryTypes)[number]["type"];
 
+// The enquiry panel's first question: the three ways of working and the direct commission.
+export const enquiryNeeds = [
+  { id: "embedded", label: "Embedded AI Partner" },
+  { id: "leadership", label: "AI Strategy & Implementation Leadership" },
+  { id: "advisory", label: "Independent AI Advisory & Oversight" },
+  { id: "specific", label: "Specific systems, software and research" },
+  { id: "not-sure", label: "Not sure yet" }
+] as const;
+
 export const enquiryTimings = ["As soon as possible", "Within three months", "Three to six months", "Just exploring"] as const;
 
 export const serviceNextSteps: Record<Exclude<EnquiryType, "not-sure">, { name: string; line: string; href: string }> = {
@@ -1168,7 +1177,7 @@ export const frontDoorOffer = {
     "What authority, pages and evidence are missing",
     "What to implement first"
   ],
-  cta: { label: "Enquire now", href: "/contact" },
+  cta: { label: "Book an introductory call", href: "/contact" },
   more: { label: "See what's included", href: "/services#seo-and-ai-search-opportunity-audit" },
   featured: aiSearchFeaturedPress
 };
@@ -1227,7 +1236,7 @@ export const researchWhyNow = {
 export const researchCommission = {
   title: "Commission a study",
   body: "Bring us the question you need answered and we will research it for you.",
-  cta: { label: "Enquire now", href: "/contact?type=commissioned-research" }
+  cta: { label: "Book an introductory call", href: "/contact?type=commissioned-research" }
 };
 
 export const servicesPage = {

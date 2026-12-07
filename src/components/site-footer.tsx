@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { PreferredSourceLink } from "@/components/preferred-source-link";
-import { footer, introDownload, primaryCta } from "@/content/site";
+import { footer, introDownload, navItems, primaryCta } from "@/content/site";
+
+// The top bar carries no menu, so the pages are listed here, as in the homepage's footer.
+const pageLinks = navItems.filter((item) => item.href !== "/");
+const otherLinks = footer.productLinks.filter((link) => !pageLinks.some((item) => item.href === link.href));
 
 export function SiteFooter() {
   return (
@@ -14,7 +18,12 @@ export function SiteFooter() {
         </div>
         <div className="text-sm leading-relaxed text-ink/60">
           <p>{footer.email}</p>
-          {footer.productLinks?.map((link) =>
+          {pageLinks.map((link) => (
+            <Link key={link.href} className="focus-ring mt-2 block underline-offset-4 hover:underline" href={link.href}>
+              {link.label}
+            </Link>
+          ))}
+          {otherLinks.map((link) =>
             link.href.startsWith("http") ? (
               <a
                 key={link.href}

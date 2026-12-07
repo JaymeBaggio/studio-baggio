@@ -7,7 +7,7 @@ import { EnquireFlow } from "./enquire-flow";
 import s from "./home-next.module.css";
 import d from "./enquire-drawer.module.css";
 
-// "Enquire now" opens the enquiry form as a small panel that grows out of the button that was
+// "Book an introductory call" opens the enquiry form as a small panel that grows out of the button that was
 // clicked, over the page the visitor is on. The page stays visible and usable behind it. On a phone
 // it is a sheet from the bottom edge. Built on Base UI: its Popover (anchored to the clicked button,
 // so the panel's origin is the button) and its Drawer for the phone sheet. Both handle focus, Escape
@@ -51,7 +51,7 @@ export function EnquireDrawer() {
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const link = (event.target as Element | null)?.closest?.('a[href^="/home-next/enquire"]') as HTMLAnchorElement | null;
+      const link = (event.target as Element | null)?.closest?.('a[href^="/enquire"]') as HTMLAnchorElement | null;
       if (!link) return;
       event.preventDefault();
       setNeed(new URL(link.href).searchParams.get("need") ?? undefined);

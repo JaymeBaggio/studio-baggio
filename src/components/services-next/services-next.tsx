@@ -1,3 +1,5 @@
+// Plain links to the homepage on purpose: a full page load restarts the opening and the scroll motion cleanly.
+/* eslint-disable @next/next/no-html-link-for-pages */
 import type { ReactNode } from "react";
 import { footer, servicesPage } from "@/content/site";
 import { FaqSchema } from "@/components/faq-schema";
@@ -9,13 +11,12 @@ import v from "@/components/home-next/home-sections.module.css";
 import { Faqs, type Faq } from "./faqs";
 import w from "./services-next.module.css";
 
-// Preview of the rewritten Services page: the opening and the three ways of working.
+// The Services page: the opening, the three ways of working, How we work and the FAQs.
 // Wording: the December introduction for each way's opening paragraph, then the agreed draft.
-// Not linked, not indexed.
 
 // The one action, everywhere. Each way's link opens the enquiry with that way already chosen.
 const actionLabel = "Book an introductory call";
-const enquireHref = "/home-next/enquire";
+const enquireHref = "/enquire";
 const enquire = (need: string) => `${enquireHref}?need=${need}`;
 
 const index = [
@@ -98,7 +99,7 @@ const studies = [
 
 const footerLinks = [
   { label: "Services", href: "/services" },
-  { label: "Products", href: "/home-next#software" },
+  { label: "Products", href: "/#software" },
   { label: "Insights", href: "/insights" },
   { label: "Research", href: "/research" },
   { label: "Press", href: "/press" },
@@ -286,7 +287,7 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
       </a>
 
       <div className={s.bar} data-hn-bar>
-        <a className={s.wordmark} href="/home-next" aria-label="Studio Baggio, home">
+        <a className={s.wordmark} href="/" aria-label="Studio Baggio, home">
           STUDIO BAGGIO
           <i aria-hidden="true" />
         </a>
@@ -298,7 +299,7 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
       </div>
 
       <header className={s.hero} id="top" data-hn-hero>
-        <a className={`${s.wordmark} ${s.wordmarkLarge} ${s.enter}`} href="/home-next" aria-label="Studio Baggio, home">
+        <a className={`${s.wordmark} ${s.wordmarkLarge} ${s.enter}`} href="/" aria-label="Studio Baggio, home">
           STUDIO BAGGIO
           <i aria-hidden="true" />
         </a>
@@ -400,7 +401,7 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
               <div className={w.proof}>
                 <p className={w.proofLinks}>
                   <span>Our software:</span>
-                  <a className={s.link} href="/home-next#software">
+                  <a className={s.link} href="/#software">
                     <span>Business Tracker</span>
                   </a>
                   <a className={s.link} href="/last30days">
@@ -581,7 +582,7 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
 
       <div className={s.foot} role="contentinfo">
         <div className={`${s.frame} ${s.footRow}`}>
-          <a className={s.wordmark} href="/home-next" aria-label="Studio Baggio, home">
+          <a className={s.wordmark} href="/" aria-label="Studio Baggio, home">
             STUDIO BAGGIO
             <i aria-hidden="true" />
           </a>
