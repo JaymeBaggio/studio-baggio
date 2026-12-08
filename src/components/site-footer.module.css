@@ -1,0 +1,159 @@
+/* The foot of every page: the wordmark and contact on the left, the pages in two headed columns,
+   the company line along the bottom. */
+.foot {
+  --f-ink: #111111;
+  --f-grey: #4f4f4f;
+  --f-blue: #2563eb;
+  --f-rule: #e3e3e3;
+  padding-block: 72px 48px;
+  background: #ffffff;
+  color: var(--f-ink);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.frame {
+  width: min(calc(100% - 48px), 1280px);
+  margin-inline: auto;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 24px;
+}
+
+.brand {
+  grid-column: 1 / -1;
+}
+
+.wordmark {
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-decoration: none;
+  color: inherit;
+}
+
+.wordmark i {
+  display: inline-block;
+  width: 0.32em;
+  height: 0.32em;
+  margin-left: 0.28em;
+  background: var(--f-blue);
+}
+
+.heading {
+  margin: 0 0 8px;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: 400;
+  color: var(--f-ink);
+}
+
+.list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.brand .list {
+  margin-top: 24px;
+}
+
+.list,
+.list p {
+  color: var(--f-grey);
+}
+
+.list p {
+  margin: 0;
+}
+
+.foot a:not(.wordmark),
+.foot button {
+  padding: 0;
+  background: none;
+  color: var(--f-grey);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.foot a:focus-visible,
+.foot button:focus-visible {
+  outline: none;
+  color: var(--f-blue);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .foot a:not(.wordmark):hover,
+  .foot button:hover {
+    color: var(--f-ink);
+  }
+}
+
+/* The company line, under a soft line across the foot. */
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 48px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--f-rule);
+  color: var(--f-grey);
+}
+
+.legal p {
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .frame {
+    width: min(calc(100% - 80px), 1280px);
+  }
+}
+
+@media (min-width: 900px) {
+  .top {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+  }
+  .brand {
+    grid-column: auto;
+  }
+}
+
+/* Under a thumb every link is at least 44px tall. */
+@media (max-width: 899px) {
+  .foot {
+    padding-block: 48px 24px;
+  }
+  .list {
+    gap: 0;
+  }
+  .wordmark,
+  .foot a,
+  .foot button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .list p {
+    padding-block: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foot a,
+  .foot button {
+    transition: none;
+  }
+}

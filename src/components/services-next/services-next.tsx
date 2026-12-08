@@ -5,6 +5,8 @@ import { footer, servicesPage } from "@/content/site";
 import { FaqSchema } from "@/components/faq-schema";
 import { HomeNextMotion } from "@/components/home-next/home-next-motion";
 import { EnquireDrawer } from "@/components/home-next/enquire-drawer";
+import { MenuControl, SiteMenu } from "@/components/home-next/site-menu";
+import m from "@/components/home-next/site-menu.module.css";
 import { HowWeWork } from "@/components/home-next/how-we-work";
 import { PressStrip } from "@/components/home-next/press-strip";
 import { researchListing } from "@/content/research";
@@ -295,16 +297,20 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
     <div className={s.page} data-home-next>
       <HomeNextMotion />
       <EnquireDrawer />
+      <SiteMenu links={footerLinks} current="/services" />
       <a className={s.skip} href="#embedded">
         Skip to content
       </a>
 
       <div className={s.bar} data-hn-bar>
-        <a className={s.wordmark} href="/" aria-label="Studio Baggio, home">
-          STUDIO BAGGIO
-          <i aria-hidden="true" />
-        </a>
-        <a className={s.button} href={enquireHref}>
+        <div className={m.barStart}>
+          <MenuControl />
+          <a className={s.wordmark} href="/" aria-label="Studio Baggio, home">
+            STUDIO BAGGIO
+            <i aria-hidden="true" />
+          </a>
+        </div>
+        <a className={`${s.button} ${m.barCall}`} href={enquireHref}>
           <span className={s.buttonLabel}>
             <span>{actionLabel}</span>
           </span>
@@ -316,6 +322,7 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
           STUDIO BAGGIO
           <i aria-hidden="true" />
         </a>
+        <MenuControl className={`${m.inHero} ${s.enter}`} />
         <a className={`${s.button} ${s.heroAction} ${s.enter}`} href={enquireHref}>
           <span className={s.buttonLabel}>
             <span>{actionLabel}</span>
@@ -412,7 +419,7 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
             >
               <Points items={commercialPoints} />
               <div className={w.proof}>
-                <p className={w.proofLinks}>
+                <p className={`${w.proofLinks} ${w.software}`}>
                   <span>Our software:</span>
                   <a className={s.link} href="/#software">
                     <span>Business Tracker</span>
@@ -589,12 +596,16 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
           <p className={s.heading}>
             The full introduction to these services, with examples and results, as a shareable PDF.
           </p>
-          <p className={w.proofLinks}>
-            <a className={s.link} href="/downloads/studio-baggio-introduction-2026-12.pdf" download>
-              <span>Download the introduction (PDF)</span>
+          <p className={w.downloadActions}>
+            <a className={s.button} href="/downloads/studio-baggio-introduction-2026-12.pdf" download>
+              <span className={s.buttonLabel}>
+                <span>Download the introduction (PDF)</span>
+              </span>
             </a>
-            <a className={s.link} href="/work">
-              <span>See live Studio Baggio products</span>
+            <a className={s.button} href="/work">
+              <span className={s.buttonLabel}>
+                <span>See live Studio Baggio products</span>
+              </span>
             </a>
           </p>
         </div>
@@ -617,7 +628,7 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
             STUDIO BAGGIO
             <i aria-hidden="true" />
           </a>
-          <nav className={s.footNav} aria-label="Site">
+          <nav className={s.footNav} id="site-links" aria-label="Site">
             {footerLinks.map((link) => (
               <a key={link.label} href={link.href}>
                 {link.label}

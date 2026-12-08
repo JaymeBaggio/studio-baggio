@@ -645,6 +645,8 @@ export const hnwLogos: Record<string, string> = {
   "Addleshaw Goddard": "/research/hnw/logos/addleshaw-goddard.png",
   "Maurice Turnor Gardner": "/research/hnw/logos/maurice-turnor-gardner.png",
   "Stewarts": "/research/hnw/logos/stewarts.png",
+  "Payne Hicks Beach": "/research/hnw/logos/payne-hicks-beach.png",
+  "Blevins Franks": "/research/hnw/logos/blevins-franks.png",
   "BDO": "/research/hnw/logos/bdo.png",
   "Saffery": "/research/hnw/logos/saffery.png",
   "Grant Thornton": "/research/hnw/logos/grant-thornton.png",

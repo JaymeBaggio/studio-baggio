@@ -263,6 +263,42 @@
   margin-right: calc(var(--hn-in) - var(--hn-around));
 }
 
+/* "Our software": the label in bold, the two product names in blue. A name goes to ink under the
+   cursor and on keyboard focus. */
+.software > span {
+  font-weight: 700;
+}
+
+.software a {
+  color: var(--hn-blue);
+}
+
+.software a:focus-visible {
+  color: var(--hn-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .software a:hover {
+    color: var(--hn-ink);
+  }
+}
+
+/* The introduction and the products, each on the site's button. */
+.downloadActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hn-in) var(--hn-around);
+  margin-top: calc(var(--hn-around) - var(--hn-in));
+}
+
+@media (max-width: 479px) {
+  .downloadActions a {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
 .figure {
   font-weight: 700;
   color: var(--hn-blue);

@@ -1,6 +1,6 @@
-/* HNW & UHNW headline findings as a designed page: white and soft-grey bands of paper cards, each
-   finding with the component its content calls for. Three text sizes and the large figure. Boxes are
-   fill and shadow. */
+/* HNW & UHNW headline findings: the published report as a page, in its order and words. One type
+   scale: the page title, then 48 for section titles, 24 for each finding and 16 for its evidence.
+   Boxes are fill and shadow. */
 .report {
   --r-ink: #111111;
   --r-rule: #e3e3e3;
@@ -9,11 +9,11 @@
   color: var(--r-ink);
 }
 
-/* The opening and the first designed section use the site's own scale: display 48, heading 24,
-   reading 16, and the stat cards' large figure. Paper cards with a soft downward shadow; no line
-   is drawn round any box. */
 .hero,
-.band {
+.band,
+.body {
+  --h-page: 72px;
+  --h-page-line: 80px;
   --h-display: 48px;
   --h-display-line: 56px;
   --h-heading: 24px;
@@ -22,15 +22,16 @@
   --h-text-line: 24px;
   --h-in: 8px;
   --h-around: 24px;
+  --h-pad: 24px;
   --h-grey: #4f4f4f;
   --h-ease: cubic-bezier(0.16, 0.82, 0.34, 1);
   font-size: var(--h-text);
   line-height: var(--h-text-line);
 }
 
-/* The bar is fixed over the page, so the opening starts clear of it. */
+/* The opening, on the homepage's system: the bar's height, then a section's space above and below. */
 .hero {
-  padding: 136px 0 96px;
+  padding: 160px 0 96px;
 }
 
 .kicker {
@@ -41,15 +42,20 @@
 .h1,
 .title {
   margin: 0;
-  font-size: var(--h-display);
-  line-height: var(--h-display-line);
   font-weight: 400;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
+/* The page title is the largest thing on the page; section titles sit one step under it. */
 .h1 {
-  margin-top: var(--h-in);
+  font-size: var(--h-page);
+  line-height: var(--h-page-line);
+}
+
+.title {
+  font-size: var(--h-display);
+  line-height: var(--h-display-line);
 }
 
 .mark {
@@ -60,67 +66,206 @@
   background: var(--r-blue);
 }
 
-.standfirst {
-  max-width: 880px;
-  margin: var(--h-around) 0 0;
-  font-size: var(--h-heading);
-  line-height: var(--h-heading-line);
-  text-wrap: pretty;
-}
-
-/* What was tested: three cards, side by side. Each opens with its figure and the thing it counts,
-   together, in bold at the heading size; the rest of the line sits under it. */
-.scale {
-  display: grid;
-  gap: var(--h-around);
-  margin: 48px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.scaleCard {
+/* A paper card: fill and a soft downward shadow, no line round it. Content flows from the top. */
+.card {
+  min-width: 0;
   padding: var(--h-around);
   background: #fff;
   box-shadow:
     0 1px 2px rgba(17, 17, 17, 0.1),
     0 6px 20px rgba(17, 17, 17, 0.06),
     0 20px 32px -24px rgba(17, 17, 17, 0.18);
-  transition:
-    transform 240ms var(--h-ease),
-    box-shadow 240ms var(--h-ease);
 }
 
-.figure {
-  margin: 0;
-  font-size: 64px;
-  line-height: 64px;
-}
-
-.scaleLead {
+/* A card's title at the heading size; the text under it in grey at the reading size. */
+.lead {
   margin: 0;
   font-size: var(--h-heading);
   line-height: var(--h-heading-line);
-  font-weight: 700;
+  font-weight: 400;
+  text-wrap: balance;
 }
 
-/* The three platforms by name, each behind its own icon. */
-.scalePlatforms {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
+.rest {
+  max-width: 60ch;
+  margin: var(--h-in) 0 0;
+  color: var(--h-grey);
+  text-wrap: pretty;
 }
 
-.scalePlatforms span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+/* The opening, as a section opens on the homepage: the title on the left; on the right what was
+   studied at the heading size, then how, in grey at the reading size. No box. */
+.masthead {
+  display: grid;
+  gap: var(--h-around);
+  align-items: start;
+  margin-top: var(--h-in);
 }
 
-.scalePlatforms img {
-  display: block;
-  width: 20px;
-  height: 20px;
+/* An organisation's icon inside a sentence, held to its name. */
+.inlineNamed {
+  white-space: nowrap;
+}
+
+.inlineNamed img {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 6px;
   border-radius: 4px;
+  vertical-align: -3px;
+  object-fit: contain;
+}
+
+/* Why this matters now: one card with a blue top edge. The title, the statement, then six sourced
+   figures, each inside its sentence. */
+.why {
+  padding: var(--h-pad);
+  border-top: 4px solid var(--r-blue);
+}
+
+.whyStatement {
+  margin: var(--h-in) 0 0;
+  font-size: var(--h-heading);
+  line-height: var(--h-heading-line);
+  text-wrap: pretty;
+}
+
+.whyGrid {
+  display: grid;
+  gap: var(--h-around) 48px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.whyText {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.whyText strong {
+  font-weight: 700;
+  color: var(--r-blue);
+}
+
+.whySource {
+  margin: var(--h-in) 0 0;
+  color: var(--h-grey);
+}
+
+.band {
+  padding: 96px 0;
+  background: var(--r-soft);
+}
+
+.bandWhite {
+  background: #fff;
+}
+
+.source {
+  margin: var(--h-in) 0 0;
+  color: var(--h-grey);
+}
+
+/* The report: its sections in one column, with the section picker down the left on a laptop. */
+.body {
+  padding: 96px 0;
+  background: var(--r-soft);
+}
+
+.sections {
+  display: grid;
+  gap: 96px;
+  min-width: 0;
+  container: sections / inline-size;
+}
+
+.section {
+  min-width: 0;
+  scroll-margin-top: 96px;
+}
+
+/* The section picker: each section by name, a short line in front of it. The line runs to full
+   length, in blue, beside the section being read. Names never move. */
+.picker {
+  display: none;
+}
+
+.picker ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pick {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: var(--h-in);
+  padding: var(--h-in) 0;
+  color: var(--h-grey);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 200ms ease;
+}
+
+.pick i {
+  display: block;
+  width: 24px;
+  height: 2px;
+  margin-top: 11px;
+  background: #9a9a9a;
+  transform: scaleX(0.34);
+  transform-origin: left center;
+  transition:
+    transform 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    background-color 200ms ease;
+}
+
+.pick:focus-visible {
+  outline: none;
+  color: var(--r-ink);
+}
+
+.pick:focus-visible i {
+  background: var(--r-ink);
+  transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pick:hover {
+    color: var(--r-ink);
+  }
+  .pick:hover i {
+    transform: scaleX(0.6);
+  }
+}
+
+.pick[aria-current] {
+  color: var(--r-ink);
+}
+
+.pick[aria-current] i {
+  background: var(--r-blue);
+  transform: scaleX(1);
+}
+
+/* A section's findings: two cards across where the column is wide enough, one where it is not. */
+.grid,
+.parts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--h-around);
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.charts {
+  display: grid;
+  gap: var(--h-around);
+  min-width: 0;
+  margin-top: var(--h-around);
 }
 
 /* An organisation's own icon in front of its name. */
@@ -140,46 +285,13 @@
   object-fit: contain;
 }
 
-.scaleText {
-  margin: var(--h-in) 0 0;
-  color: var(--h-grey);
-  text-wrap: pretty;
+/* A chart beside a finding: what it counts in grey, then the bars. */
+.chart {
+  container-type: inline-size;
 }
 
-.checked {
-  margin: var(--h-around) 0 0;
-  color: var(--h-grey);
-}
-
-/* Who AI recommends: a soft band, the two ranked lists side by side on paper cards. */
-.band {
-  padding: 96px 0;
-  background: var(--r-soft);
-}
-
-.leaders {
-  display: grid;
-  gap: var(--h-around);
-  margin-top: 48px;
-}
-
-.leaderCard {
-  padding: var(--h-around);
-  background: #fff;
-  box-shadow:
-    0 1px 2px rgba(17, 17, 17, 0.08),
-    0 24px 48px -28px rgba(17, 17, 17, 0.3);
-}
-
-.cardTitle {
-  margin: 0;
-  font-size: var(--h-heading);
-  line-height: var(--h-heading-line);
-  font-weight: 700;
-}
-
-.cardNote {
-  margin: var(--h-in) 0 0;
+.chartLabel {
+  margin: 0 0 var(--h-in);
   color: var(--h-grey);
   text-wrap: pretty;
 }
@@ -187,7 +299,7 @@
 /* A ranked list: the name, a thin bar on a track that stands for all 216 answers, the count at
    the end. One series, so one colour; the text stays in ink. */
 .bars {
-  margin: var(--h-around) 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -195,7 +307,7 @@
 .barRow {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 228px) minmax(0, 1fr) 36px;
+  grid-template-columns: minmax(0, 256px) minmax(0, 1fr) var(--bar-value, 80px);
   align-items: center;
   gap: 0 16px;
   min-height: 32px;
@@ -226,7 +338,6 @@
 
 .barValue {
   text-align: right;
-  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
@@ -260,13 +371,6 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .scaleCard:hover {
-    transform: translateY(-6px);
-    box-shadow:
-      0 2px 4px rgba(17, 17, 17, 0.1),
-      0 10px 28px rgba(17, 17, 17, 0.08),
-      0 44px 64px -28px rgba(17, 17, 17, 0.42);
-  }
   .barRow:hover {
     background: var(--r-soft);
   }
@@ -278,249 +382,9 @@
   }
 }
 
-/* The findings each list supports, under it: the conclusion in bold, its evidence in grey. */
-.cardFindings {
-  margin-top: var(--h-around);
-}
-
-.cardFindings p,
-.closing {
-  margin: 0;
-  color: var(--h-grey);
-  text-wrap: pretty;
-}
-
-.cardFindings p + p {
-  margin-top: 16px;
-}
-
-.cardFindings strong,
-.closing strong {
-  font-weight: 700;
-  color: var(--r-ink);
-}
-
-.closing {
-  max-width: 880px;
-  margin-top: 48px;
-  font-size: var(--h-heading);
-  line-height: var(--h-heading-line);
-}
-
-/* The opening arrives by fading in, one part after another. Opacity only. */
-@keyframes hnwFade {
-  from {
-    opacity: 0;
-  }
-}
-
-.hero .kicker,
-.hero .h1,
-.hero .standfirst,
-.hero .scaleCard,
-.hero .checked {
-  animation: hnwFade 700ms var(--h-ease) both;
-}
-
-.hero .h1 {
-  animation-delay: 80ms;
-}
-
-.hero .standfirst {
-  animation-delay: 160ms;
-}
-
-.hero .scaleCard:nth-child(1) {
-  animation-delay: 260ms;
-}
-
-.hero .scaleCard:nth-child(2) {
-  animation-delay: 340ms;
-}
-
-.hero .scaleCard:nth-child(3) {
-  animation-delay: 420ms;
-}
-
-.hero .checked {
-  animation-delay: 500ms;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero .kicker,
-  .hero .h1,
-  .hero .standfirst,
-  .hero .scaleCard,
-  .hero .checked {
-    animation: none;
-  }
-  .scaleCard,
-  .barRow,
-  .barFill,
-  .tip {
-    transition: none;
-  }
-  .scaleCard:hover {
-    transform: none;
-  }
-}
-
-@media (min-width: 900px) {
-  .scale {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .figure {
-    font-size: 80px;
-    line-height: 80px;
-  }
-  .leaders {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 899px) {
-  .hero,
-  .band {
-    --h-display: 36px;
-    --h-display-line: 44px;
-  }
-  .hero {
-    padding: 104px 0 72px;
-  }
-  .band {
-    padding: 72px 0;
-  }
-  /* Narrow: the bar drops under the name, the count stays at the end of the bar. */
-  .barRow {
-    grid-template-columns: minmax(0, 1fr) 36px;
-    gap: 4px 16px;
-    padding-block: 8px;
-  }
-  .barName {
-    grid-column: 1 / -1;
-  }
-  .tip {
-    white-space: normal;
-    left: var(--h-in);
-  }
-}
-
-/* A white band between the soft ones. */
-.bandWhite {
-  background: #fff;
-}
-
-.source {
-  margin: var(--h-in) 0 0;
-  color: var(--h-grey);
-}
-
-.statement {
-  max-width: 880px;
-  margin: var(--h-around) 0 0;
-  font-size: var(--h-heading);
-  line-height: var(--h-heading-line);
-  text-wrap: pretty;
-}
-
-/* A section's cards share one grid: twelve columns on a laptop, one on a phone. */
-.grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--h-around);
-  margin: 48px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: var(--h-around);
-  background: #fff;
-  box-shadow:
-    0 1px 2px rgba(17, 17, 17, 0.1),
-    0 6px 20px rgba(17, 17, 17, 0.06),
-    0 20px 32px -24px rgba(17, 17, 17, 0.18);
-}
-
-/* A card with no bars of its own lifts under the cursor. */
-.lift {
-  transition:
-    transform 240ms var(--h-ease),
-    box-shadow 240ms var(--h-ease);
-}
-
-/* One finding: the conclusion in bold, its evidence in grey, one paragraph. */
-.find {
-  margin: 0;
-  color: var(--h-grey);
-  text-wrap: pretty;
-}
-
-.find strong {
-  font-weight: 700;
-  color: var(--r-ink);
-}
-
-.figure + .find {
-  margin-top: 16px;
-}
-
-/* A figure stays on one line. */
-.card .figure {
-  white-space: nowrap;
-}
-
-/* A sourced stat card: the figure, the sentence under it, the source at the foot. */
-.stat {
-  display: flex;
-  flex-direction: column;
-}
-
-.statText {
-  margin: 16px 0 0;
-  text-wrap: pretty;
-}
-
-.statSource {
-  margin: auto 0 0;
-  padding-top: var(--h-around);
-  color: var(--h-grey);
-}
-
-/* A chart inside a card: what it counts in grey, then the bars. */
-.chart {
-  margin-top: var(--h-around);
-  container-type: inline-size;
-}
-
-.chartLabel {
-  margin: 0;
-  color: var(--h-grey);
-  text-wrap: pretty;
-}
-
-.chart .bars {
-  margin-top: 0;
-}
-
-/* In a row of cards the charts share a foot, whatever the length of the text above them. */
-.card > .find + .chart,
-.card > .find + .pairs {
-  margin-top: auto;
-  padding-top: var(--h-around);
-}
-
-.chart .chartLabel + .bars {
-  margin-top: var(--h-in);
-}
-
-/* Each chart sets the width of its name and value columns, so every bar in it starts and ends on
-   the same lines. */
+/* Every chart shares one name column, so bars start on one line down the page. */
 .barRowSized {
-  grid-template-columns: minmax(0, var(--bar-name, 200px)) minmax(120px, 1fr) var(--bar-value, 48px);
+  grid-template-columns: minmax(0, 256px) minmax(120px, 1fr) var(--bar-value, 80px);
 }
 
 .barRowSized .barValue {
@@ -528,20 +392,21 @@
 }
 
 /* A chart in a narrow card: every bar drops under its name, so no name breaks mid-word. */
-@container (max-width: 339px) {
+@container (max-width: 459px) {
+  .barRow,
   .barRowSized {
-    grid-template-columns: minmax(0, 1fr) var(--bar-value, 48px);
+    grid-template-columns: minmax(0, 1fr) var(--bar-value, 80px);
     gap: 4px 16px;
     padding-block: 8px;
   }
-  .barRowSized .barName {
+  .barRow .barName {
     grid-column: 1 / -1;
   }
 }
 
 /* Long names sit on their own line, the bar and its value under them. */
 .barsStack .barRowSized {
-  grid-template-columns: minmax(0, 1fr) var(--bar-value, 48px);
+  grid-template-columns: minmax(0, 1fr) var(--bar-value, 80px);
   gap: 4px 16px;
   padding-block: 8px;
 }
@@ -555,56 +420,32 @@
   background: linear-gradient(90deg, #e4e4e4 0%, #b9b9b9 55%, #767676 100%);
 }
 
-/* A full-width card: the finding on the left, its chart on the right. */
-.wide {
-  display: grid;
-  gap: var(--h-around) 48px;
-  align-items: center;
-}
-
-/* Three findings with no chart share one card: the long one on the left, the two short ones on
-   the right. */
-.columns {
-  display: grid;
-  gap: var(--h-around) 48px;
-  align-items: start;
-}
-
-.columnPair {
-  display: grid;
-  gap: var(--h-around);
-}
-
-.wideCharts {
-  min-width: 0;
-}
-
-.wideCharts > .chart:first-child {
-  margin-top: 0;
-}
-
-/* The three platforms side by side: logo and name, then the figure. */
+/* The three platforms side by side: icon and name, the figure under it. */
 .platforms {
   display: grid;
-  gap: var(--h-around);
-  margin: 16px 0 0;
+  gap: var(--h-in) var(--h-around);
+  margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.platforms li {
+  display: grid;
+  gap: 4px;
 }
 
 .platformName {
   display: flex;
   align-items: center;
   gap: var(--h-in);
-  margin: 0 0 var(--h-in);
   font-weight: 700;
 }
 
 .platformName img {
   display: block;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
 }
 
 /* Two counts for each firm, the firms side by side. */
@@ -628,50 +469,155 @@
   white-space: normal;
 }
 
-/* The 12 moments: a table on a paper card. Headers in grey, a soft line between rows. */
+/* The private dataset's three parts: each card's two parts share the row's lines, so the lower
+   parts sit level. */
+.parts {
+  row-gap: 0;
+  margin-bottom: calc(var(--h-around) * -1);
+}
+
+.partCard {
+  display: grid;
+  gap: 0;
+  align-content: start;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  margin-bottom: var(--h-around);
+}
+
+/* The 12 moments: a table on a paper card. A filled row of column names, then a row a moment,
+   soft lines between rows and none down the page. Each firm named carries its own icon. */
 .tableCard {
   margin-top: 48px;
-  padding: var(--h-in) 16px 16px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 12px;
 }
 
 .table {
-  width: 100%;
   border-collapse: collapse;
+  table-layout: fixed;
   text-align: left;
 }
 
 .table th,
 .table td {
-  padding: 16px;
-  vertical-align: top;
+  padding: 20px var(--h-around) 20px 0;
   font-weight: 400;
+  vertical-align: top;
   text-wrap: pretty;
 }
 
+.table tr > :first-child {
+  padding-left: var(--h-around);
+}
+
 .table thead th {
+  padding-block: 14px;
+  background: var(--r-soft);
   color: var(--h-grey);
 }
 
-.table tbody th {
-  width: 24%;
-  font-weight: 700;
+.table thead th:nth-child(1) {
+  width: 72px;
 }
 
-.table tbody th,
-.table tbody td {
-  border-top: 1px solid var(--r-rule);
+.table thead th:nth-child(2) {
+  width: 25%;
+}
+
+.table thead th:nth-child(3) {
+  width: 27%;
 }
 
 .table tbody tr {
+  border-top: 1px solid var(--r-rule);
   transition: background-color 160ms ease;
 }
 
-.search {
-  width: 31%;
+.table tbody tr:first-child {
+  border-top: 0;
 }
 
-.result {
+@media (hover: hover) {
+  .table tbody tr:hover {
+    background: #fafafa;
+  }
+}
+
+.table tbody th {
+  color: var(--r-ink);
+}
+
+.table tbody td {
   color: var(--h-grey);
+}
+
+.table tbody td:last-child {
+  color: var(--r-ink);
+}
+
+.tableNumber {
+  font-variant-numeric: tabular-nums;
+}
+
+.firm {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.firm img {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+  border-radius: 4px;
+  object-fit: contain;
+  vertical-align: -4px;
+}
+
+/* Narrow: each moment is its own block, every value under its column's name. */
+@media (max-width: 899px) {
+  .table,
+  .table tbody,
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+  }
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .table tbody tr {
+    padding: 20px var(--h-around);
+  }
+  .table tbody th,
+  .table tbody td,
+  .table tr > :first-child {
+    padding: 0;
+  }
+  .table tbody td[data-label] {
+    margin-top: 12px;
+    color: var(--r-ink);
+  }
+  .table tbody td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--h-grey);
+  }
+}
+
+/* The private dataset: who it is for, under its three parts. */
+.datasetBody {
+  max-width: 880px;
+  margin: 48px 0 0;
+  font-size: var(--h-heading);
+  line-height: var(--h-heading-line);
+  text-wrap: pretty;
 }
 
 /* The page's one button: the site's button in blue. Neutral shadows, no coloured glow. */
@@ -734,16 +680,6 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .lift:hover {
-    transform: translateY(-6px);
-    box-shadow:
-      0 2px 4px rgba(17, 17, 17, 0.1),
-      0 10px 28px rgba(17, 17, 17, 0.08),
-      0 44px 64px -28px rgba(17, 17, 17, 0.42);
-  }
-  .table tbody tr:hover {
-    background: var(--r-soft);
-  }
   .button:hover {
     transform: translateY(-1px);
     background: #1d4fd8;
@@ -753,6 +689,27 @@
       0 2px 3px rgba(17, 17, 17, 0.26),
       0 14px 24px -10px rgba(17, 17, 17, 0.5);
   }
+}
+
+/* The opening arrives by fading in, one part after another. Opacity only. */
+@keyframes hnwFade {
+  from {
+    opacity: 0;
+  }
+}
+
+.hero .kicker,
+.hero .h1,
+.hero .intro {
+  animation: hnwFade 700ms var(--h-ease) both;
+}
+
+.hero .h1 {
+  animation-delay: 80ms;
+}
+
+.hero .intro {
+  animation-delay: 200ms;
 }
 
 /* Each part fades in as it comes into view. Opacity only; where the browser cannot tie the fade to
@@ -768,127 +725,123 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lift,
+  .hero .kicker,
+  .hero .h1,
+  .hero .intro {
+    animation: none;
+  }
+  .barRow,
+  .barFill,
+  .tip,
   .button,
-  .table tbody tr {
+  .pick,
+  .pick i {
     transition: none;
   }
-  .lift:hover,
   .button:hover {
     transform: none;
   }
 }
 
 @media (min-width: 700px) {
-  /* Equal thirds, and never narrower than the figure a platform holds. */
-  .platforms {
-    grid-template-columns: repeat(3, minmax(max-content, 1fr));
-    column-gap: 48px;
+  .whyGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .pairs {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .platforms {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
-/* Between a phone and a laptop: the sourced stat cards go two across, every other card full width. */
 @media (min-width: 700px) and (max-width: 1099px) {
+  .parts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The findings follow the width of the report column, not the window. */
+@container sections (min-width: 860px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .s4,
-  .s6,
-  .s8,
-  .s12 {
+  .wide,
+  .full {
     grid-column: 1 / -1;
   }
-  .stat.s4 {
-    grid-column: auto;
+  /* A card across the column: the finding on the left, its chart on the right. */
+  .wide {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 48px;
+    align-items: start;
   }
-}
-
-/* Narrower laptops keep the figure at its smaller size so it fits a third of the grid. */
-@media (min-width: 900px) and (max-width: 1279px) {
-  .card .figure {
-    font-size: 64px;
-    line-height: 64px;
+  .wide .charts {
+    margin-top: 0;
   }
 }
 
 @media (min-width: 1100px) {
-  .grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+  .hero,
+  .band,
+  .body {
+    --h-pad: 48px;
   }
-  .s4 {
-    grid-column: span 4;
-  }
-  .s6 {
-    grid-column: span 6;
-  }
-  .s8 {
-    grid-column: span 8;
-  }
-  .s12 {
-    grid-column: span 12;
-  }
-  .wide {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  }
-  .columns {
+  .masthead {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .whyGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .parts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 224px minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+  }
+  .picker {
+    display: block;
+    position: sticky;
+    top: 112px;
   }
 }
 
 @media (max-width: 899px) {
-  /* The longest figure still fits the card on a small phone. */
-  .card .figure {
-    font-size: min(64px, 17.8vw);
-    word-spacing: -0.08em;
+  .hero,
+  .band,
+  .body {
+    --h-page: 54px;
+    --h-page-line: 60px;
+    --h-display: 36px;
+    --h-display-line: 44px;
+  }
+  .hero {
+    padding: 104px 0 72px;
+  }
+  .band,
+  .body {
+    padding: 72px 0;
+  }
+  .sections {
+    gap: 72px;
   }
   /* Narrow: every bar drops under its name, the value stays at the bar's end. */
+  .barRow,
   .barRowSized {
-    grid-template-columns: minmax(0, 1fr) var(--bar-value, 48px);
+    grid-template-columns: minmax(0, 1fr) var(--bar-value, 80px);
     gap: 4px 16px;
     padding-block: 8px;
   }
-  /* Each moment stacks: the moment, its top search, then the firms. */
-  .tableCard {
-    padding: 0 16px;
+  .barName {
+    grid-column: 1 / -1;
   }
-  .table,
-  .table tbody,
-  .table tr,
-  .table th,
-  .table td {
-    display: block;
-  }
-  .table thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .table tbody th,
-  .table tbody td {
-    width: auto;
-    padding: 0;
-    border-top: 0;
-  }
-  .table tbody tr {
-    padding: 16px 0;
-  }
-  .table tbody tr + tr {
-    border-top: 1px solid var(--r-rule);
-  }
-  .search {
-    margin-top: 4px;
-  }
-  .search::before {
-    content: attr(data-label) " ";
-    color: var(--h-grey);
-  }
-  .result {
-    margin-top: var(--h-in);
+  .tip {
+    white-space: normal;
+    left: var(--h-in);
   }
   .press {
     margin-top: 72px;

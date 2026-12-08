@@ -1,74 +1,72 @@
 import Link from "next/link";
 import { PreferredSourceLink } from "@/components/preferred-source-link";
-import { footer, introDownload, navItems, primaryCta } from "@/content/site";
+import { footer, introDownload } from "@/content/site";
+import s from "./site-footer.module.css";
 
-// The top bar carries no menu, so the pages are listed here, as in the homepage's footer.
-const pageLinks = navItems.filter((item) => item.href !== "/");
-const otherLinks = footer.productLinks.filter((link) => !pageLinks.some((item) => item.href === link.href));
+// The top bar carries no menu, so the pages are listed here, in two headed columns.
+const columns = [
+  {
+    heading: "Studio",
+    links: [
+      { label: "Services", href: "/services" },
+      { label: "Products", href: "/work" },
+      { label: "Last30Days", href: "/last30days" },
+      { label: "About", href: "/about" },
+      { label: "Contact", href: "/contact" }
+    ]
+  },
+  {
+    heading: "Research",
+    links: [
+      { label: "Research", href: "/research" },
+      { label: "Insights", href: "/insights" },
+      { label: "Press", href: "/press" },
+      { label: "Research data usage", href: "/research/data-usage" }
+    ]
+  }
+];
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-ink/15">
-      <div className="editorial-container grid gap-10 py-10 md:grid-cols-[1.1fr_1fr_1fr] md:py-14">
-        <div>
-          <p className="text-sm uppercase tracking-[0.08em]">{footer.company}</p>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink/60">
-            {footer.summary}
-          </p>
-        </div>
-        <div className="text-sm leading-relaxed text-ink/60">
-          <p>{footer.email}</p>
-          {pageLinks.map((link) => (
-            <Link key={link.href} className="focus-ring mt-2 block underline-offset-4 hover:underline" href={link.href}>
-              {link.label}
-            </Link>
-          ))}
-          {otherLinks.map((link) =>
-            link.href.startsWith("http") ? (
-              <a
-                key={link.href}
-                className="focus-ring mt-2 block underline-offset-4 hover:underline"
-                href={link.href}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {link.label}
+    <footer className={s.foot}>
+      <div className={`${s.frame} ${s.top}`} id="site-links">
+        <div className={s.brand}>
+          <Link className={s.wordmark} href="/" aria-label="Studio Baggio, home">
+            STUDIO BAGGIO
+            <i aria-hidden="true" />
+          </Link>
+          <ul className={s.list}>
+            <li>
+              <p>{footer.email}</p>
+            </li>
+            <li>
+              <a href={introDownload.href} download>
+                {introDownload.footerLabel}
               </a>
-            ) : (
-              <Link
-                key={link.href}
-                className="focus-ring mt-2 block underline-offset-4 hover:underline"
-                href={link.href}
-              >
-                {link.label}
-              </Link>
-            )
-          )}
-          <a
-            className="focus-ring mt-2 block underline-offset-4 hover:underline"
-            href={introDownload.href}
-            download
-          >
-            {introDownload.footerLabel}
-          </a>
-          <Link className="focus-ring mt-2 inline-flex underline-offset-4 hover:underline" href="/privacy">
-            {footer.privacyLabel}
-          </Link>
-          <Link
-            className="focus-ring mt-2 block underline-offset-4 hover:underline"
-            href="/research/data-usage"
-          >
-            Research data usage
-          </Link>
-          <PreferredSourceLink className="focus-ring mt-2 block text-left underline-offset-4 hover:underline" />
+            </li>
+            <li>
+              <PreferredSourceLink />
+            </li>
+          </ul>
         </div>
-        <div className="text-sm leading-relaxed text-ink/60 md:text-right">
-          <Link className="focus-ring underline-offset-4 hover:underline" href={primaryCta.href}>
-            {primaryCta.label}
-          </Link>
-          <p className="mt-2">© {new Date().getFullYear()} Studio Baggio Ltd</p>
-          <p className="mt-2 max-w-xs text-xs leading-relaxed text-ink/60 md:ml-auto">{footer.registration}</p>
-        </div>
+        {columns.map((column) => (
+          <nav key={column.heading} aria-label={column.heading}>
+            <h2 className={s.heading}>{column.heading}</h2>
+            <ul className={s.list}>
+              {column.links.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href}>{link.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+      </div>
+      <div className={`${s.frame} ${s.legal}`}>
+        <p>
+          © {new Date().getFullYear()} {footer.company}. {footer.registration}
+        </p>
+        <Link href="/privacy">{footer.privacyLabel}</Link>
       </div>
     </footer>
   );
