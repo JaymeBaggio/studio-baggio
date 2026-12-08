@@ -7,6 +7,7 @@ import {
   hnwFigures,
   hnwLeaderBase,
   hnwLeaders,
+  hnwLogos,
   hnwMomentColumns,
   hnwMoments,
   hnwPlatforms,
@@ -78,6 +79,24 @@ function Finding({ finding }: { finding: HnwFinding }) {
   );
 }
 
+// A name with its organisation's own icon in front. `slot` keeps an empty place for a name with
+// no icon, so the names in one list start on the same line.
+function Named({ name, slot = false }: { name: string; slot?: boolean }) {
+  const logo = hnwLogos[name];
+  if (!logo && !slot) return <>{name}</>;
+  return (
+    <span className={styles.named}>
+      {logo ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className={styles.logo} src={logo} alt="" width={20} height={20} loading="lazy" />
+      ) : (
+        <i className={styles.logo} aria-hidden="true" />
+      )}
+      <span>{name}</span>
+    </span>
+  );
+}
+
 // A list of bars. Each row prints its value at the bar's end and gives its reading on hover and focus.
 function Chart({
   chart,
@@ -90,14 +109,18 @@ function Chart({
   value?: number;
   stack?: boolean;
 }) {
-  const sizes = { "--bar-name": `${name}px`, "--bar-value": `${value}px` } as CSSProperties;
+  const slot = chart.bars.some((bar) => hnwLogos[bar.name]);
+  // An icon and its gap take 28px of the name column.
+  const sizes = { "--bar-name": `${name + (slot ? 28 : 0)}px`, "--bar-value": `${value}px` } as CSSProperties;
   return (
     <div className={styles.chart}>
       {chart.label ? <p className={styles.chartLabel}>{chart.label}</p> : null}
       <ul className={stack ? `${styles.bars} ${styles.barsStack}` : styles.bars} style={sizes}>
         {chart.bars.map((bar) => (
           <li key={bar.name} className={`${styles.barRow} ${styles.barRowSized}`} tabIndex={0}>
-            <span className={styles.barName}>{bar.name}</span>
+            <span className={styles.barName}>
+              <Named name={bar.name} slot={slot} />
+            </span>
             <span className={styles.barTrack} aria-hidden="true">
               <span
                 className={bar.tone === "grey" ? `${styles.barFill} ${styles.barFillGrey}` : styles.barFill}
@@ -192,9 +215,21 @@ export default function HnwUhnwReportPage() {
           <p className={styles.standfirst}>{hnwStudy.standfirst}</p>
           <ul className={styles.scale}>
             {hnwScale.map((item) => (
-              <li key={item.figure} className={styles.scaleCard}>
-                <p className={styles.figure}>{item.figure}</p>
-                <p className={styles.scaleText}>{item.text}</p>
+              <li key={item.lead} className={styles.scaleCard}>
+                <p className={styles.scaleLead}>{item.lead}</p>
+                {"platforms" in item ? (
+                  <p className={`${styles.scaleText} ${styles.scalePlatforms}`}>
+                    {hnwPlatforms.items.map((platform) => (
+                      <span key={platform.name}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={platform.logo} alt="" width={20} height={20} />
+                        {platform.name}
+                      </span>
+                    ))}
+                  </p>
+                ) : (
+                  <p className={styles.scaleText}>{item.text}</p>
+                )}
               </li>
             ))}
           </ul>
@@ -218,7 +253,9 @@ export default function HnwUhnwReportPage() {
                 <ol className={styles.bars}>
                   {group.firms.map(([name, count]) => (
                     <li key={name} className={styles.barRow} tabIndex={0}>
-                      <span className={styles.barName}>{name}</span>
+                      <span className={styles.barName}>
+                        <Named name={name} slot />
+                      </span>
                       <span className={styles.barTrack} aria-hidden="true">
                         <span className={styles.barFill} style={{ width: `${(count / hnwLeaderBase) * 100}%` }} />
                       </span>
@@ -362,7 +399,9 @@ export default function HnwUhnwReportPage() {
             <div className={styles.pairs}>
               {hnwCited.firms.map((firm) => (
                 <div key={firm.name}>
-                  <p className={styles.pairName}>{firm.name}</p>
+                  <p className={styles.pairName}>
+                    <Named name={firm.name} slot />
+                  </p>
                   <Chart
                     stack
                     value={36}

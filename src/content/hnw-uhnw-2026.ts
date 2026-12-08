@@ -17,11 +17,13 @@ export const hnwStudy = {
   }
 } as const;
 
-// What was tested, as three figures for the opening. The sentences are drawn from the method line above.
+// What was tested, for the opening. Each figure stays joined to the thing it counts; the rest of
+// its line follows beneath, and the
+// platforms are named with their own icons. The lines are drawn from the method line above.
 export const hnwScale = [
-  { figure: "156", text: "questions wealthy people and their advisers ask, across 12 wealth moments" },
-  { figure: "3", text: "AI platforms: ChatGPT, Gemini and Perplexity, each asked every question three times" },
-  { figure: "1,389", text: "answers, with every firm recommended logged" }
+  { lead: "156 questions", text: "asked three times each" },
+  { lead: "3 AI platforms", platforms: true },
+  { lead: "1,389 answers", text: "with every firm recommended logged" }
 ] as const;
 
 export const hnwChecked =
@@ -620,6 +622,37 @@ export const hnwPlatforms = {
     { name: "Perplexity", logo: "/research/hnw/perplexity.png", figure: "5–6" }
   ]
 } as const;
+
+// Each organisation's own site icon, shown beside its name. A name with no entry has no icon.
+export const hnwLogos: Record<string, string> = {
+  "Farrer & Co": "/research/hnw/logos/farrer-and-co.png",
+  "Withers": "/research/hnw/logos/withers.png",
+  "Forsters": "/research/hnw/logos/forsters.png",
+  "Macfarlanes": "/research/hnw/logos/macfarlanes.png",
+  "Mills & Reeve": "/research/hnw/logos/mills-and-reeve.png",
+  "Mishcon de Reya": "/research/hnw/logos/mishcon-de-reya.png",
+  "Boodle Hatfield": "/research/hnw/logos/boodle-hatfield.png",
+  "Burges Salmon": "/research/hnw/logos/burges-salmon.png",
+  "Russell-Cooke": "/research/hnw/logos/russell-cooke.png",
+  "Coutts": "/research/hnw/logos/coutts.png",
+  "Cazenove Capital": "/research/hnw/logos/cazenove-capital.png",
+  "Evelyn Partners": "/research/hnw/logos/evelyn-partners.png",
+  "Rathbones": "/research/hnw/logos/rathbones.png",
+  "The Private Office": "/research/hnw/logos/the-private-office.png",
+  "Barclays Private Bank": "/research/hnw/logos/barclays-private-bank.png",
+  "Arbuthnot Latham": "/research/hnw/logos/arbuthnot-latham.png",
+  "First Wealth": "/research/hnw/logos/first-wealth.png",
+  "Addleshaw Goddard": "/research/hnw/logos/addleshaw-goddard.png",
+  "Maurice Turnor Gardner": "/research/hnw/logos/maurice-turnor-gardner.png",
+  "Stewarts": "/research/hnw/logos/stewarts.png",
+  "BDO": "/research/hnw/logos/bdo.png",
+  "Saffery": "/research/hnw/logos/saffery.png",
+  "Grant Thornton": "/research/hnw/logos/grant-thornton.png",
+  "GOV.UK": "/research/hnw/logos/gov-uk.png",
+  "FCA": "/research/hnw/logos/fca.png",
+  "Google Trends": "/research/hnw/logos/google-trends.png",
+  "Ahrefs": "/research/hnw/logos/ahrefs.png"
+};
 
 // The headline figure shown large on a finding's card, keyed by section id and finding number.
 export const hnwFigures = {

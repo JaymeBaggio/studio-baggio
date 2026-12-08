@@ -68,7 +68,8 @@
   text-wrap: pretty;
 }
 
-/* What was tested: three stat cards, side by side. Large figure, the sentence under it. */
+/* What was tested: three cards, side by side. Each opens with its figure and the thing it counts,
+   together, in bold at the heading size; the rest of the line sits under it. */
 .scale {
   display: grid;
   gap: var(--h-around);
@@ -83,7 +84,7 @@
   box-shadow:
     0 1px 2px rgba(17, 17, 17, 0.1),
     0 6px 20px rgba(17, 17, 17, 0.06),
-    0 28px 48px -28px rgba(17, 17, 17, 0.3);
+    0 20px 32px -24px rgba(17, 17, 17, 0.18);
   transition:
     transform 240ms var(--h-ease),
     box-shadow 240ms var(--h-ease);
@@ -95,8 +96,53 @@
   line-height: 64px;
 }
 
+.scaleLead {
+  margin: 0;
+  font-size: var(--h-heading);
+  line-height: var(--h-heading-line);
+  font-weight: 700;
+}
+
+/* The three platforms by name, each behind its own icon. */
+.scalePlatforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.scalePlatforms span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.scalePlatforms img {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}
+
+/* An organisation's own icon in front of its name. */
+.named {
+  display: flex;
+  align-items: center;
+  gap: var(--h-in);
+  min-width: 0;
+}
+
+.logo {
+  display: block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
 .scaleText {
-  margin: 16px 0 0;
+  margin: var(--h-in) 0 0;
+  color: var(--h-grey);
   text-wrap: pretty;
 }
 
@@ -149,7 +195,7 @@
 .barRow {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 200px) minmax(0, 1fr) 36px;
+  grid-template-columns: minmax(0, 228px) minmax(0, 1fr) 36px;
   align-items: center;
   gap: 0 16px;
   min-height: 32px;
@@ -396,7 +442,7 @@
   box-shadow:
     0 1px 2px rgba(17, 17, 17, 0.1),
     0 6px 20px rgba(17, 17, 17, 0.06),
-    0 28px 48px -28px rgba(17, 17, 17, 0.3);
+    0 20px 32px -24px rgba(17, 17, 17, 0.18);
 }
 
 /* A card with no bars of its own lifts under the cursor. */
@@ -447,6 +493,7 @@
 /* A chart inside a card: what it counts in grey, then the bars. */
 .chart {
   margin-top: var(--h-around);
+  container-type: inline-size;
 }
 
 .chartLabel {
@@ -478,6 +525,18 @@
 
 .barRowSized .barValue {
   white-space: nowrap;
+}
+
+/* A chart in a narrow card: every bar drops under its name, so no name breaks mid-word. */
+@container (max-width: 339px) {
+  .barRowSized {
+    grid-template-columns: minmax(0, 1fr) var(--bar-value, 48px);
+    gap: 4px 16px;
+    padding-block: 8px;
+  }
+  .barRowSized .barName {
+    grid-column: 1 / -1;
+  }
 }
 
 /* Long names sit on their own line, the bar and its value under them. */
