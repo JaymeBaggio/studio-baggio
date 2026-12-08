@@ -76,14 +76,8 @@ const systemPoints = [
   "Processes for reviewing outputs and retaining improvements",
 ];
 
-const examples = [
-  { title: "Pension & Inheritance Check", href: "https://pension-inheritance-check.vercel.app/" },
-  { title: "Your Freedom Number", href: "https://your-freedom-number.vercel.app/" },
-  { title: "Before You Sell", href: "https://before-you-sell-playbook.vercel.app/" },
-  { title: "AI Likeness Risk Check", href: "https://example-ai-likeness-risk-check.vercel.app/" },
-  { title: "Expertise Visibility Diagnostic", href: "https://www.calmauthority.ai/diagnostic" },
-  { title: "LinkedIn Playbook for Financial Advisers", href: "https://www.calmauthority.ai/playbook" },
-];
+// What gets built, named by kind, in the words of the live FAQ answer.
+const toolKinds = ["Diagnostics", "Client guides", "Reporting tools", "Research tools", "Resource hubs"];
 
 const questions = [
   "Where is there evidence of unmet client demand?",
@@ -436,7 +430,7 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
                 <p>
                   Client acquisition system for a chartered financial planner. Nine new clients won in eight months,
                   adding{" "}
-                  <span className={w.figure}>
+                  <span className={w.figureInk}>
                     <span className={s.nowrap}>£5.3 million</span> in assets under management
                   </span>{" "}
                   and £103,400 in <span className={s.nowrap}>first&#8209;year revenue</span>.
@@ -477,7 +471,7 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
               <div className={w.proof}>
                 <p>
                   Company-wide AI operating system for a London creative agency.{" "}
-                  <span className={w.figure}>
+                  <span className={w.figureInk}>
                     Saves an estimated <span className={s.nowrap}>10–15 hours a week</span>.
                   </span>
                 </p>
@@ -494,20 +488,8 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
               opening="Develop new ways to serve clients and extend what your business is capable of delivering."
               more="We design and build bespoke software, internal systems, websites and interactive client resources around specific commercial objectives, where existing tools do not meet the requirements of the business."
             >
-              <p className={w.label}>Examples of our work</p>
-              <div className={w.pointsGrid}>
-                {[examples.slice(0, 3), examples.slice(3)].map((column) => (
-                  <ul key={column[0].href} className={`${v.points} ${w.pointsColumn} ${w.linkList}`}>
-                    {column.map((example) => (
-                      <li key={example.href}>
-                        <a className={s.link} href={example.href} target="_blank" rel="noopener noreferrer">
-                          <span>{example.title}</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                ))}
-              </div>
+              <p className={w.label}>What we build</p>
+              <Points items={toolKinds} />
             </Area>
           </div>
           <p className={`${s.heading} ${w.closing}`} data-hn-fade>
@@ -554,6 +536,12 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
                     ))}
                   </ul>
                 </div>
+              </Part>
+              <Part title="Training & speaking" className={w.across}>
+                <p className={s.grey}>
+                  AI training for leadership teams and staff, built around their own work, and speaking at industry
+                  events and conferences.
+                </p>
               </Part>
             </div>
           </div>

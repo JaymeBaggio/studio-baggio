@@ -5,8 +5,10 @@ import { HomeNextMotion } from "@/components/home-next/home-next-motion";
 import { HowWeWork } from "@/components/home-next/how-we-work";
 import { SoftwareCarousel } from "@/components/home-next/software-carousel";
 import { EnquireDrawer } from "@/components/home-next/enquire-drawer";
+import { MenuControl, NavRow, SiteMenu } from "@/components/home-next/site-menu";
 import { PressStrip } from "@/components/home-next/press-strip";
 import s from "@/components/home-next/home-next.module.css";
+import m from "@/components/home-next/site-menu.module.css";
 import v from "@/components/home-next/home-sections.module.css";
 
 export const metadata: Metadata = pageMetadata({ ...siteMetadata.home, path: "/" });
@@ -167,6 +169,7 @@ export default function HomeNextPage() {
     <div className={s.page} data-home-next>
       <HomeNextMotion />
       <EnquireDrawer />
+      <SiteMenu links={footerLinks} />
       <a className={s.skip} href="#value">
         Skip to content
       </a>
@@ -180,11 +183,15 @@ export default function HomeNextPage() {
           STUDIO BAGGIO
           <i aria-hidden="true" />
         </a>
-        <a className={s.button} href={enquireHref}>
-          <span className={s.buttonLabel}>
-            <span>{actionLabel}</span>
-          </span>
-        </a>
+        <div className={m.barActions}>
+          <NavRow links={footerLinks} />
+          <MenuControl />
+          <a className={s.button} href={enquireHref}>
+            <span className={s.buttonLabel}>
+              <span>{actionLabel}</span>
+            </span>
+          </a>
+        </div>
       </div>
 
       <header className={s.hero} id="top" data-hn-hero>
@@ -196,6 +203,8 @@ export default function HomeNextPage() {
           STUDIO BAGGIO
           <i aria-hidden="true" />
         </a>
+        <NavRow links={footerLinks} className={`${m.navInHero} ${s.enter}`} />
+        <MenuControl className={`${m.inHero} ${s.enter}`} />
         <a
           className={`${s.button} ${s.heroAction} ${s.enter}`}
           href={enquireHref}
@@ -523,7 +532,7 @@ export default function HomeNextPage() {
             STUDIO BAGGIO
             <i aria-hidden="true" />
           </a>
-          <nav className={s.footNav} aria-label="Site">
+          <nav className={s.footNav} id="site-links" aria-label="Site">
             {footerLinks.map((link) => (
               <a key={link.label} href={link.href}>
                 {link.label}

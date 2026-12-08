@@ -1493,7 +1493,7 @@ export const servicesPage = {
       {
         question: "Who owns what you build?",
         answer:
-          "Studio Baggio keeps the IP. You pay a fixed fee with no subscription, and your rights to use the tool, plus any hosting or running costs, are agreed in writing before work starts."
+          "Studio Baggio retains its intellectual property, including its software, methodologies and frameworks. Your business knowledge, content and data remain yours. Bespoke systems and client resources are licensed to you for use within your business, and the terms of that licence, along with any hosting or running costs, are agreed in writing before work begins."
       },
       {
         question: "Can we commission research on our own question?",

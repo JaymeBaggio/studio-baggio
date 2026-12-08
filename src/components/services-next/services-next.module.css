@@ -151,6 +151,11 @@
   align-content: start;
 }
 
+/* A short part that runs the full width under the two columns. */
+.across {
+  grid-column: 1 / -1;
+}
+
 .questions > * + * {
   margin-top: var(--hn-in);
 }
@@ -261,6 +266,12 @@
 .figure {
   font-weight: 700;
   color: var(--hn-blue);
+}
+
+/* A result inside an area that also holds a quote: bold, in ink, so the blue stays with the quote. */
+.figureInk {
+  font-weight: 700;
+  color: var(--hn-ink);
 }
 
 /* A client's words inside an area: the homepage quote card, with its result as on the live page. */

@@ -9,6 +9,7 @@ import { useEffect } from "react";
 import d from "./enquire-drawer.module.css";
 import s from "./home-next.module.css";
 import v from "./home-sections.module.css";
+import m from "./site-menu.module.css";
 import c from "./software-carousel.module.css";
 import o from "./software-options.module.css";
 
@@ -50,7 +51,7 @@ export function HomeNextMotion() {
     // What leans, how far (px), and from how far outside its edge it starts to (px).
     const kinds: Array<[string, number, number]> = [
       [
-        `.${s.button}, .${s.flowBack}, .${o.control}, .${c.dot}, .${d.close}`,
+        `.${s.button}, .${s.flowBack}, .${o.control}, .${c.dot}, .${d.close}, .${m.control}`,
         8,
         28,
       ],
