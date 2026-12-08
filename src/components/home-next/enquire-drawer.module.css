@@ -101,6 +101,8 @@
   font-size: var(--hn-text);
   line-height: var(--hn-text-line);
   font-weight: 700;
+  /* On a narrow phone the title takes two lines: balanced, so no single word is left on its own. */
+  text-wrap: balance;
 }
 
 .note {

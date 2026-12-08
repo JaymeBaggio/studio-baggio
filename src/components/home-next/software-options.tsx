@@ -5,6 +5,8 @@ export type Product = {
   name: string;
   category: string;
   lines: string[];
+  // One of the lines, set bold and blue.
+  accentLine?: string;
   link: { label: string; href: string };
 };
 
@@ -30,6 +32,7 @@ export const products: Product[] = [
       "It searches public evidence from the previous 30 days and returns a structured report in under 60 seconds.",
       "Used by over 600 individual and corporate users."
     ],
+    accentLine: "Used by over 600 individual and corporate users.",
     link: { label: "View Last30Days", href: "https://last30days.app" }
   },
   {
@@ -37,11 +40,11 @@ export const products: Product[] = [
     name: "Calm Authority",
     category: "LinkedIn thought leadership writing system",
     lines: [
-      "Calm Authority is a LinkedIn writing system for UK financial advisers.",
-      "It maps an adviser’s tone of voice, researches relevant angles and turns ideas into drafts.",
-      "The adviser stays in control.",
-      "Every post is reviewed, edited and published by the person whose name is on it."
+      "A LinkedIn writing system for UK Legal & Financial advisers.",
+      "It creates a blueprint of your voice and writing style, finds the topics most relevant to your target clients each week and drafts posts from an idea, a link or an article in your own voice.",
+      "One adviser reported 52 inbound leads in six months."
     ],
+    accentLine: "One adviser reported 52 inbound leads in six months.",
     link: { label: "View Calm Authority", href: "https://www.calmauthority.ai" }
   }
 ];

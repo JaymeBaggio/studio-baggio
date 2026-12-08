@@ -280,7 +280,8 @@
 
 .editionGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Four studies: two across, so no card sits alone on a row. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(18px, 1.8vw, 26px);
   margin: 16px 0 0;
   padding: 0;

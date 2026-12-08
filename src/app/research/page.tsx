@@ -4,11 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ResearchActionLink } from "@/components/research/ResearchActionLink.client";
 import styles from "@/components/research/research-index.module.css";
-import {
-  getResearchEditionPath,
-  researchEditions,
-  researchFranchise
-} from "@/content/research";
+import { researchEditions, researchFranchise, researchListing } from "@/content/research";
 import { pageMetadata } from "@/lib/metadata";
 import { aiSearchFeaturedPress, clientStats, researchCommission, researchWhyNow } from "@/content/site";
 import { ButtonLink } from "@/components/ui/button";
@@ -30,38 +26,8 @@ export const metadata: Metadata = {
     : { index: false, follow: false, noarchive: true }
 };
 
-function formatDate(date: string) {
-  return new Intl.DateTimeFormat("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC"
-  }).format(new Date(date));
-}
-
 export default function ResearchIndexPage() {
-  const editions = [
-    {
-      href: "/research/uk-sports-law-2026",
-      title: "UK Sports Law in AI Search 2026",
-      summary:
-        "Across 810 answers, the study tracked how ChatGPT, Gemini and Perplexity recommended firms and individual lawyers across nine areas of sports law.",
-      date: "2026-08-16"
-    },
-    {
-      href: "/research/uk-law-2026",
-      title: "UK Law Firms in AI Search 2026",
-      summary:
-        "The first edition of the Studio Baggio UK Law AI Search Benchmark: 90 high intent buyer questions and 1,485 AI answers mapping how ChatGPT, Gemini and Perplexity recommend firms across 15 areas of UK law, searchable by firm and practice area.",
-      date: "2026-08-15"
-    },
-    ...researchEditions.map((edition) => ({
-      href: getResearchEditionPath(edition),
-      title: edition.listingTitle ?? edition.title,
-      summary: edition.summary,
-      date: edition.preparedForReview
-    }))
-  ];
+  const editions = researchListing;
 
   return (
     <div className={`${styles.researchIndex} home-4b research-page research-index`} data-research-page>
@@ -101,7 +67,7 @@ export default function ResearchIndexPage() {
                       <Link href={edition.href}>{edition.title}</Link>
                     </h2>
                     <p className={styles.editionSummary}>{edition.summary}</p>
-                    <p className={styles.editionDate}>Research date {formatDate(edition.date)}</p>
+                    <p className={styles.editionDate}>Research date {edition.dateLabel}</p>
                     <ResearchActionLink href={edition.href} className={styles.editionLink}>
                       View results
                       <ArrowRight aria-hidden="true" />

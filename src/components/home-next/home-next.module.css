@@ -358,6 +358,11 @@
   background: var(--hn-soft);
 }
 
+/* After a soft section the argument sits on paper, so the two do not run together. */
+.statementPaper {
+  background: var(--hn-paper);
+}
+
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
   .statement {
     min-height: 230svh;
@@ -885,77 +890,69 @@
 .rowChoice {
   appearance: none;
   position: relative;
+  isolation: isolate;
   display: block;
   width: 100%;
   min-height: 56px;
-  padding: var(--hn-in) calc(var(--hn-around) * 2) var(--hn-in) var(--hn-around);
+  padding: var(--hn-in) var(--hn-around);
   border: 0;
   background: var(--hn-soft);
   color: var(--hn-ink);
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition:
-    background-color 160ms ease,
-    color 160ms ease,
-    transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* No line is drawn round an answer. It is a filled row: under the cursor it darkens, its words go
-   bold and an arrow comes in from the left; the one chosen is filled in ink with the blue mark. */
-.rowChoice::after {
-  content: "\2192";
+/* No line is drawn round an answer and it carries no arrow. It is a filled row: under the cursor a
+   soft blue shade comes over it and its words go bold; the one chosen holds a deeper shade. */
+.rowChoice::before {
+  content: "";
   position: absolute;
-  top: 50%;
-  right: var(--hn-around);
-  font-weight: 700;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--hn-blue) 20%, transparent),
+    color-mix(in srgb, var(--hn-blue) 5%, transparent)
+  );
   opacity: 0;
-  transform: translate(-8px, -50%);
-  transition:
-    opacity 160ms ease,
-    transform 240ms var(--hn-ease);
+  transition: opacity 160ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .rowChoice:hover {
-    background: #e6e6e6;
     font-weight: 700;
   }
-  .rowChoice:hover::after {
+  .rowChoice:hover::before {
     opacity: 1;
-    transform: translate(0, -50%);
   }
 }
 
 .rowChoice:focus-visible {
   outline: none;
-  background: #e6e6e6;
   font-weight: 700;
 }
 
-.rowChoice:focus-visible::after {
+.rowChoice:focus-visible::before {
   opacity: 1;
-  transform: translate(0, -50%);
 }
 
 .rowChoice:active {
   transform: scale(0.98);
-  background: #dcdcdc;
 }
 
 .rowChoice[aria-checked="true"] {
-  background: var(--hn-ink);
-  color: #fff;
   font-weight: 700;
 }
 
-.rowChoice[aria-checked="true"]::after {
-  content: "";
-  width: 8px;
-  height: 8px;
-  background: var(--hn-blue);
+.rowChoice[aria-checked="true"]::before {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--hn-blue) 34%, transparent),
+    color-mix(in srgb, var(--hn-blue) 12%, transparent)
+  );
   opacity: 1;
-  transform: translate(0, -50%);
 }
 
 .flowProgress {

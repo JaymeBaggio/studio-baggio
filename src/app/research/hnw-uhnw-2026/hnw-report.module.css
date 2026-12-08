@@ -1,0 +1,604 @@
+/* HNW & UHNW headline findings. The masthead is the research reports' own; below it the findings
+   are full-width ruled rows: the conclusion in bold, its evidence in the same paragraph. Three text
+   sizes: section title, reading size, small (sources). No line is drawn round any box. */
+.report {
+  --r-ink: #111111;
+  --r-body: #555555;
+  --r-muted: #707070;
+  --r-rule: #e3e3e3;
+  --r-blue: #2563eb;
+  --r-soft: #f4f4f4;
+  --r-title: clamp(28px, 2.5vw, 38px);
+  --r-text: clamp(17px, 1.2vw, 19px);
+  --r-small: 14px;
+  padding-bottom: clamp(64px, 7vw, 104px);
+  color: var(--r-ink);
+}
+
+/* The opening and the first designed section use the site's own scale: display 48, heading 24,
+   reading 16, and the stat cards' large figure. Paper cards with a soft downward shadow; no line
+   is drawn round any box. */
+.hero,
+.band {
+  --h-display: 48px;
+  --h-display-line: 56px;
+  --h-heading: 24px;
+  --h-heading-line: 32px;
+  --h-text: 16px;
+  --h-text-line: 24px;
+  --h-in: 8px;
+  --h-around: 24px;
+  --h-grey: #4f4f4f;
+  --h-ease: cubic-bezier(0.16, 0.82, 0.34, 1);
+  font-size: var(--h-text);
+  line-height: var(--h-text-line);
+}
+
+/* The bar is fixed over the page, so the opening starts clear of it. */
+.hero {
+  padding: 136px 0 96px;
+}
+
+.kicker {
+  margin: 0;
+  color: var(--h-grey);
+}
+
+.h1,
+.title {
+  margin: 0;
+  font-size: var(--h-display);
+  line-height: var(--h-display-line);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.h1 {
+  margin-top: var(--h-in);
+}
+
+.mark {
+  display: inline-block;
+  width: 0.17em;
+  height: 0.17em;
+  margin-left: 0.07em;
+  background: var(--r-blue);
+}
+
+.standfirst {
+  max-width: 880px;
+  margin: var(--h-around) 0 0;
+  font-size: var(--h-heading);
+  line-height: var(--h-heading-line);
+  text-wrap: pretty;
+}
+
+/* What was tested: three stat cards, side by side. Large figure, the sentence under it. */
+.scale {
+  display: grid;
+  gap: var(--h-around);
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scaleCard {
+  padding: var(--h-around);
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(17, 17, 17, 0.1),
+    0 6px 20px rgba(17, 17, 17, 0.06),
+    0 28px 48px -28px rgba(17, 17, 17, 0.3);
+  transition:
+    transform 240ms var(--h-ease),
+    box-shadow 240ms var(--h-ease);
+}
+
+.figure {
+  margin: 0;
+  font-size: 64px;
+  line-height: 64px;
+}
+
+.scaleText {
+  margin: 16px 0 0;
+  text-wrap: pretty;
+}
+
+.checked {
+  margin: var(--h-around) 0 0;
+  color: var(--h-grey);
+}
+
+/* Who AI recommends: a soft band, the two ranked lists side by side on paper cards. */
+.band {
+  padding: 96px 0;
+  background: var(--r-soft);
+}
+
+.leaders {
+  display: grid;
+  gap: var(--h-around);
+  margin-top: 48px;
+}
+
+.leaderCard {
+  padding: var(--h-around);
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(17, 17, 17, 0.08),
+    0 24px 48px -28px rgba(17, 17, 17, 0.3);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--h-heading);
+  line-height: var(--h-heading-line);
+  font-weight: 700;
+}
+
+.cardNote {
+  margin: var(--h-in) 0 0;
+  color: var(--h-grey);
+  text-wrap: pretty;
+}
+
+/* A ranked list: the name, a thin bar on a track that stands for all 216 answers, the count at
+   the end. One series, so one colour; the text stays in ink. */
+.bars {
+  margin: var(--h-around) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 200px) minmax(0, 1fr) 36px;
+  align-items: center;
+  gap: 0 16px;
+  min-height: 32px;
+  padding: 0 var(--h-in);
+  margin: 0 calc(var(--h-in) * -1);
+  transition: background-color 160ms ease;
+}
+
+.barName {
+  overflow-wrap: anywhere;
+}
+
+.barTrack {
+  display: block;
+  height: 12px;
+  background: #ececec;
+  border-radius: 0 4px 4px 0;
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  /* Soft at the baseline, the full blue only at the bar's end: tints of the one blue. */
+  background: linear-gradient(90deg, #cfdcfb 0%, #7ea1f3 55%, var(--r-blue) 100%);
+  border-radius: 0 4px 4px 0;
+  transition: filter 160ms ease;
+}
+
+.barValue {
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The reading for one bar, shown under the cursor and on keyboard focus. Every value it gives is
+   also printed in the row. */
+.tip {
+  position: absolute;
+  right: var(--h-in);
+  bottom: calc(100% - 2px);
+  z-index: 2;
+  padding: 6px 10px;
+  background: var(--r-ink);
+  color: #fff;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.barRow:focus-visible {
+  outline: none;
+  background: var(--r-soft);
+}
+
+.barRow:focus-visible .tip {
+  opacity: 1;
+}
+
+.barRow:focus-visible .barFill {
+  filter: saturate(1.2) brightness(0.9);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .scaleCard:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 2px 4px rgba(17, 17, 17, 0.1),
+      0 10px 28px rgba(17, 17, 17, 0.08),
+      0 44px 64px -28px rgba(17, 17, 17, 0.42);
+  }
+  .barRow:hover {
+    background: var(--r-soft);
+  }
+  .barRow:hover .tip {
+    opacity: 1;
+  }
+  .barRow:hover .barFill {
+    filter: saturate(1.2) brightness(0.9);
+  }
+}
+
+/* The findings each list supports, under it: the conclusion in bold, its evidence in grey. */
+.cardFindings {
+  margin-top: var(--h-around);
+}
+
+.cardFindings p,
+.closing {
+  margin: 0;
+  color: var(--h-grey);
+  text-wrap: pretty;
+}
+
+.cardFindings p + p {
+  margin-top: 16px;
+}
+
+.cardFindings strong,
+.closing strong {
+  font-weight: 700;
+  color: var(--r-ink);
+}
+
+.closing {
+  max-width: 880px;
+  margin-top: 48px;
+  font-size: var(--h-heading);
+  line-height: var(--h-heading-line);
+}
+
+/* The opening arrives by fading in, one part after another. Opacity only. */
+@keyframes hnwFade {
+  from {
+    opacity: 0;
+  }
+}
+
+.hero .kicker,
+.hero .h1,
+.hero .standfirst,
+.hero .scaleCard,
+.hero .checked {
+  animation: hnwFade 700ms var(--h-ease) both;
+}
+
+.hero .h1 {
+  animation-delay: 80ms;
+}
+
+.hero .standfirst {
+  animation-delay: 160ms;
+}
+
+.hero .scaleCard:nth-child(1) {
+  animation-delay: 260ms;
+}
+
+.hero .scaleCard:nth-child(2) {
+  animation-delay: 340ms;
+}
+
+.hero .scaleCard:nth-child(3) {
+  animation-delay: 420ms;
+}
+
+.hero .checked {
+  animation-delay: 500ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .kicker,
+  .hero .h1,
+  .hero .standfirst,
+  .hero .scaleCard,
+  .hero .checked {
+    animation: none;
+  }
+  .scaleCard,
+  .barRow,
+  .barFill,
+  .tip {
+    transition: none;
+  }
+  .scaleCard:hover {
+    transform: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .scale {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .figure {
+    font-size: 80px;
+    line-height: 80px;
+  }
+  .leaders {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 899px) {
+  .hero,
+  .band {
+    --h-display: 36px;
+    --h-display-line: 44px;
+  }
+  .hero {
+    padding: 104px 0 72px;
+  }
+  .band {
+    padding: 72px 0;
+  }
+  /* Narrow: the bar drops under the name, the count stays at the end of the bar. */
+  .barRow {
+    grid-template-columns: minmax(0, 1fr) 36px;
+    gap: 4px 16px;
+    padding-block: 8px;
+  }
+  .barName {
+    grid-column: 1 / -1;
+  }
+  .tip {
+    white-space: normal;
+    left: var(--h-in);
+  }
+}
+
+/* Why this matters now: the six sourced figures, as on the Research page. A soft fill, no outline. */
+.why {
+  margin-top: clamp(8px, 2vw, 24px);
+  padding: clamp(24px, 2.4vw, 36px) clamp(22px, 2.6vw, 38px);
+  background: var(--r-soft);
+  box-shadow: inset 0 5px 0 var(--r-blue);
+}
+
+.whyHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 24px;
+}
+
+.whyLabel {
+  margin: 0;
+  font-size: var(--r-small);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--r-muted);
+}
+
+.whyStatement {
+  margin: 0;
+  font-size: clamp(19px, 1.5vw, 24px);
+  line-height: 1.3;
+}
+
+.whyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px clamp(24px, 3vw, 44px);
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.whyText {
+  margin: 0;
+  font-size: var(--r-text);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.whyText strong {
+  font-weight: 600;
+  color: var(--r-blue);
+}
+
+.whySource {
+  margin: 6px 0 0;
+  font-size: var(--r-small);
+  line-height: 1.4;
+  color: var(--r-muted);
+}
+
+/* A section of findings. */
+.section {
+  margin-top: clamp(64px, 6.4vw, 96px);
+}
+
+.sectionHead h2 {
+  margin: 0;
+  font-size: var(--r-title);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.source {
+  margin: 10px 0 0;
+  font-size: var(--r-small);
+  color: var(--r-muted);
+}
+
+.rows,
+.moments {
+  margin: clamp(20px, 2.2vw, 32px) 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--r-rule);
+}
+
+.row {
+  padding: clamp(18px, 1.7vw, 24px) 0;
+  border-top: 1px solid var(--r-rule);
+}
+
+/* One finding, as in the printed edition: the conclusion in bold, its evidence in the same paragraph. */
+.finding {
+  max-width: 1040px;
+  margin: 0;
+  font-size: var(--r-text);
+  line-height: 1.5;
+  color: var(--r-body);
+  text-wrap: pretty;
+}
+
+.finding strong {
+  font-weight: 700;
+  color: var(--r-ink);
+}
+
+.lead {
+  margin: 0;
+  font-size: var(--r-text);
+  font-weight: 700;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.result {
+  margin: 0;
+  font-size: var(--r-text);
+  line-height: 1.5;
+  color: var(--r-body);
+  text-wrap: pretty;
+}
+
+/* The 12 moments: number, the moment with its top search, then what AI did. */
+.moment {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 5fr) minmax(0, 7fr);
+  gap: 8px clamp(20px, 3vw, 48px);
+  padding: clamp(16px, 1.5vw, 22px) 0;
+  border-top: 1px solid var(--r-rule);
+}
+
+.moment > div {
+  /* The moment column ends where the findings' conclusion column ends, so the two tables share an edge. */
+  min-width: 0;
+}
+
+.momentNumber {
+  font-size: var(--r-text);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--r-blue);
+  font-variant-numeric: tabular-nums;
+}
+
+.search {
+  margin: 4px 0 0;
+  font-size: var(--r-small);
+  line-height: 1.4;
+  color: var(--r-ink);
+}
+
+.search span {
+  color: var(--r-muted);
+}
+
+/* The private dataset: what sits behind the headline findings, and the one action. */
+.dataset {
+  margin-top: clamp(64px, 6.4vw, 96px);
+  padding: clamp(28px, 3vw, 44px);
+  background: var(--r-soft);
+}
+
+.dataset h2 {
+  margin: 0;
+  font-size: clamp(21px, 1.7vw, 26px);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.dataset p {
+  max-width: 920px;
+  margin: 12px 0 0;
+  font-size: var(--r-text);
+  line-height: 1.5;
+  color: var(--r-body);
+  text-wrap: pretty;
+}
+
+/* A text link is bold words only: no underline, no arrow. It turns blue under the cursor and on focus. */
+.action {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: var(--r-text);
+  font-weight: 700;
+  color: var(--r-ink);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.action:hover,
+.action:focus-visible {
+  color: var(--r-blue);
+  outline: none;
+  text-decoration: none;
+}
+
+.press {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 32px;
+  margin-top: clamp(36px, 4vw, 56px);
+}
+
+.press p {
+  margin: 0;
+  font-size: var(--r-small);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--r-muted);
+}
+
+.press img {
+  display: block;
+  width: auto;
+}
+
+@media (max-width: 1023px) {
+  .whyGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .whyGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .moment {
+    grid-template-columns: 36px minmax(0, 1fr);
+  }
+  .moment .result {
+    grid-column: 2;
+  }
+  .press p {
+    flex-basis: 100%;
+  }
+}

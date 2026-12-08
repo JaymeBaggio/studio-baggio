@@ -233,3 +233,34 @@ export function getResearchEditionDefinition(slug: string) {
 export function getResearchEditionPath(edition: ResearchEditionDefinition) {
   return `/research/${edition.slug}`;
 }
+
+// Every published study, newest first: the Research page's cards and the Services page's cards read this list.
+export const researchListing = [
+  {
+    href: "/research/hnw-uhnw-2026",
+    title: "HNW & UHNW in AI Search 2026",
+    summary:
+      "We asked ChatGPT, Gemini and Perplexity 156 questions, three times each, and logged every firm recommended across 1,389 answers.",
+    dateLabel: "October 2026"
+  },
+  {
+    href: "/research/uk-sports-law-2026",
+    title: "UK Sports Law in AI Search 2026",
+    summary:
+      "Across 810 answers, the study tracked how ChatGPT, Gemini and Perplexity recommended firms and individual lawyers across nine areas of sports law.",
+    dateLabel: "16 August 2026"
+  },
+  {
+    href: "/research/uk-law-2026",
+    title: "UK Law Firms in AI Search 2026",
+    summary:
+      "90 buyer questions and 1,485 AI answers, mapping how ChatGPT, Gemini and Perplexity recommend firms across 15 areas of UK law.",
+    dateLabel: "15 August 2026"
+  },
+  {
+    href: getResearchEditionPath(ukFinancialAdvice2026),
+    title: ukFinancialAdvice2026.listingTitle ?? ukFinancialAdvice2026.title,
+    summary: ukFinancialAdvice2026.summary,
+    dateLabel: "31 July 2026"
+  }
+] as const;

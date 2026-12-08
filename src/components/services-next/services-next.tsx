@@ -6,6 +6,8 @@ import { FaqSchema } from "@/components/faq-schema";
 import { HomeNextMotion } from "@/components/home-next/home-next-motion";
 import { EnquireDrawer } from "@/components/home-next/enquire-drawer";
 import { HowWeWork } from "@/components/home-next/how-we-work";
+import { PressStrip } from "@/components/home-next/press-strip";
+import { researchListing } from "@/content/research";
 import s from "@/components/home-next/home-next.module.css";
 import v from "@/components/home-next/home-sections.module.css";
 import { Faqs, type Faq } from "./faqs";
@@ -91,11 +93,14 @@ const questions = [
   "What new services or commercial opportunities are emerging within your market?",
 ];
 
-const studies = [
-  { title: "UK Financial Advice Firms in AI Search 2026", href: "/research/uk-financial-advice-2026" },
-  { title: "UK Law Firms in AI Search 2026", href: "/research/uk-law-2026" },
-  { title: "UK Sports Law in AI Search 2026", href: "/research/uk-sports-law-2026" },
+// The published studies, in the order this page has always named them, with the new study added.
+const studyOrder = [
+  "/research/uk-financial-advice-2026",
+  "/research/uk-law-2026",
+  "/research/uk-sports-law-2026",
+  "/research/hnw-uhnw-2026",
 ];
+const studies = studyOrder.map((href) => researchListing.find((study) => study.href === href)!);
 
 const footerLinks = [
   { label: "Services", href: "/services" },
@@ -134,8 +139,10 @@ function Head({
       <div className={w.intro} data-hn-fade>
         <p className={`${s.heading} ${w.opening}`}>{opening}</p>
         {more ? <p className={s.grey}>{more}</p> : null}
-        <a className={`${s.link} ${w.action}`} href={enquire(need)}>
-          <span>{actionLabel}</span>
+        <a className={`${s.button} ${w.action} ${w.callButton}`} href={enquire(need)}>
+          <span className={s.buttonLabel}>
+            <span>{actionLabel}</span>
+          </span>
         </a>
       </div>
     </div>
@@ -274,6 +281,11 @@ const faqs: Faq[] = [
       "Yes. Research, specialist systems, bespoke software and client-facing resources can all be commissioned independently.",
   },
   ...servicesPage.faq.items.filter((item) => !leftOut.includes(item.question)),
+  {
+    question: "How do you handle confidential and client data?",
+    answer:
+      "A data processing agreement is signed before any work involving personal or client data. Your business remains the controller of its data and Studio Baggio acts on your written instructions. Client data is kept separate, access is restricted, and every provider we use is named in writing. At the end of an engagement your data is returned or deleted.",
+  },
 ];
 
 export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "together" }) {
@@ -433,6 +445,24 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
                   <span>See more</span>
                 </a>
               </div>
+              <blockquote className={`${v.quoteCard} ${v.voice} ${w.areaVoice}`}>
+                <p>
+                  “SEO & AI SEO were something we were never able to master. Jayme changed that completely: we went
+                  from page four to first on Google - above Microsoft, and we show up in AI search for the key buyer
+                  questions our customers ask.”
+                </p>
+                <p className={w.areaVoiceResult}>
+                  Result:{" "}
+                  <span className={w.figure}>
+                    more than 20 additional enquiries through AI search within two weeks
+                  </span>
+                  .
+                </p>
+                <footer>
+                  <b>Emma Corbett</b>
+                  {" · Product Specialist and Co-founder, Get-Planner"}
+                </footer>
+              </blockquote>
             </Area>
 
             <Area
@@ -533,15 +563,21 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
             </p>
             <div className={w.studies}>
               {studies.map((study) => (
-                <a key={study.href} className={`${s.card} ${w.tile}`} href={study.href} data-hn-item>
-                  <span>{study.title}</span>
+                <a key={study.href} className={`${v.quoteCard} ${w.study}`} href={study.href} data-hn-item>
+                  <span className={w.studyName}>{study.title}</span>
+                  <span className={s.grey}>{study.summary}</span>
+                  <span className={w.studyFoot}>
+                    <span className={w.studyMore}>See more</span>
+                    <span className={s.grey}>{study.dateLabel}</span>
+                  </span>
                 </a>
               ))}
             </div>
-            <p className={s.grey} data-hn-item>
-              Our research and work have been featured in The Lawyer, FT Adviser, Professional Adviser and Money
-              Marketing.
-            </p>
+            <PressStrip
+              className={w.pressLine}
+              label="Our research and work have been featured in:"
+              order={["theLawyer", "ftAdviser", "professionalAdviser", "moneyMarketing"]}
+            />
             {inside ? (
               <Voice
                 quote="“Jayme was fantastic. The positioning strategy and business model she put together were first class. Her expertise really shone through, and it was clear why she is leading the way in this space. Strongly recommend.”"

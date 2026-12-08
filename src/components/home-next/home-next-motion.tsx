@@ -307,6 +307,11 @@ export function HomeNextMotion() {
         "[data-hn-statement-close]",
       );
       if (!blocks.length || !close) return () => {};
+      // Where the closing line is written as separate sentences, they arrive one after the other.
+      const parts = Array.from(
+        close.querySelectorAll<HTMLElement>("[data-hn-close-part]"),
+      );
+      const closing = parts.length > 1 ? parts : [close];
       const lineSets: HTMLElement[][] = blocks.map(() => []);
       let sequence: gsap.core.Timeline | null = null;
 
@@ -409,18 +414,22 @@ export function HomeNextMotion() {
           });
           fallBack(blocks[blocks.length - 1], at + 0.5);
           at += 1.15;
-          tl.fromTo(
-            close,
-            { opacity: 0.001, filter: "blur(10px)", scale: 1.045 },
-            {
-              opacity: 1,
-              filter: "blur(0px)",
-              duration: 3.05,
-              ease: scanOut,
-              immediateRender: true,
-            },
-            at,
+          gsap.set(close, { scale: 1.045 });
+          closing.forEach((part, n) =>
+            tl.fromTo(
+              part,
+              { opacity: 0.001, filter: "blur(10px)" },
+              {
+                opacity: 1,
+                filter: "blur(0px)",
+                duration: 3.05,
+                ease: scanOut,
+                immediateRender: true,
+              },
+              at + n * 2.9,
+            ),
           );
+          at += (closing.length - 1) * 2.9;
           tl.fromTo(
             close,
             { scale: 1.045 },
@@ -476,11 +485,13 @@ export function HomeNextMotion() {
           );
           at += 0.4;
         });
-        tl.fromTo(
-          close,
-          { opacity: 0 },
-          { opacity: 1, duration: 0.9, ease: easeOut, immediateRender: true },
-          at + 0.2,
+        closing.forEach((part, n) =>
+          tl.fromTo(
+            part,
+            { opacity: 0 },
+            { opacity: 1, duration: 0.9, ease: easeOut, immediateRender: true },
+            at + 0.2 + n * 0.8,
+          ),
         );
         sequence = tl;
       };
@@ -501,7 +512,7 @@ export function HomeNextMotion() {
         sequence?.scrollTrigger?.kill();
         sequence?.kill();
         splits.forEach((split) => split.revert());
-        gsap.set([close, ...blocks, ...support], {
+        gsap.set([close, ...parts, ...blocks, ...support], {
           clearProps: "opacity,visibility,filter,scale,transform",
         });
         support.forEach((item) => item.style.removeProperty("--hn-wipe"));

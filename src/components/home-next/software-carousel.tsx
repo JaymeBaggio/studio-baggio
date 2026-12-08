@@ -117,7 +117,9 @@ function copy(product: Product, heading: boolean) {
       <p className={s.grey}>{product.category}</p>
       <div className={`${s.chunks} ${c.lines}`}>
         {product.lines.map((line) => (
-          <p key={line}>{unbroken(line)}</p>
+          <p key={line} className={line === product.accentLine ? c.accent : undefined}>
+            {unbroken(line)}
+          </p>
         ))}
       </div>
     </>

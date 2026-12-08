@@ -119,6 +119,12 @@
   margin-top: var(--hn-around);
 }
 
+/* The one line she marked: bold and blue. */
+.lines .accent {
+  font-weight: 700;
+  color: var(--hn-blue);
+}
+
 /* No line ends on one stranded word. */
 .lines p {
   text-wrap: pretty;

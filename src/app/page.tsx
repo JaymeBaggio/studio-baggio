@@ -5,6 +5,7 @@ import { HomeNextMotion } from "@/components/home-next/home-next-motion";
 import { HowWeWork } from "@/components/home-next/how-we-work";
 import { SoftwareCarousel } from "@/components/home-next/software-carousel";
 import { EnquireDrawer } from "@/components/home-next/enquire-drawer";
+import { PressStrip } from "@/components/home-next/press-strip";
 import s from "@/components/home-next/home-next.module.css";
 import v from "@/components/home-next/home-sections.module.css";
 
@@ -111,28 +112,6 @@ const hire = [
       "Independent strategic expertise to challenge existing plans, guide investment decisions and oversee AI initiatives delivered by your own teams or suppliers.",
     ],
     lead: false,
-  },
-];
-
-const press = [
-  {
-    src: "/assets/logos/ft-adviser.png",
-    alt: "FT Adviser",
-    h: 28,
-    w: 107,
-  },
-  {
-    src: "/home-next/professional-adviser-print.png",
-    alt: "Professional Adviser",
-    h: 15,
-    w: 229,
-  },
-  { src: "/home-next/the-lawyer.svg", alt: "The Lawyer", h: 14, w: 120 },
-  {
-    src: "/home-next/money-marketing-clean.png",
-    alt: "Money Marketing",
-    h: 26,
-    w: 120,
   },
 ];
 
@@ -267,8 +246,10 @@ export default function HomeNextPage() {
               evolve.
             </p>
             <p className={s.statementClose} data-hn-statement-close>
-              Start with your business strategy. Build the AI systems to
-              accelerate it.
+              <span data-hn-close-part>Start with your business strategy.</span>{" "}
+              <span data-hn-close-part>
+                Build the AI systems to accelerate it.
+              </span>
             </p>
           </div>
         </div>
@@ -354,6 +335,72 @@ export default function HomeNextPage() {
         </div>
       </section>
 
+      <section
+        className={`${s.statement} ${s.statementLive} ${s.statementPaper}`}
+        id="advantage"
+        data-hn-statement
+      >
+        <div className={s.statementFrame}>
+          <div className={s.frame}>
+            <h2 className={s.statementText} data-hn-statement-text>
+              Most businesses are using AI.
+              <br />
+              Few are using it to create commercial advantage.
+            </h2>
+            <p
+              className={`${s.statementText} ${s.statementSecond}`}
+              data-hn-statement-text
+            >
+              Studio Baggio designs and builds{" "}
+              <span className={s.statementRow}>
+                practical AI systems that make businesses:
+              </span>
+            </p>
+            <div className={s.statementOutcomes}>
+              <p className={s.statementLine} data-hn-statement-support>
+                Easier to find.
+              </p>
+              <p className={s.statementLine} data-hn-statement-support>
+                Faster to act.
+              </p>
+              <p className={s.statementLine} data-hn-statement-support>
+                Better informed.
+              </p>
+            </div>
+            <p
+              className={`${s.statementClose} ${s.statementCloseLive}`}
+              data-hn-statement-close
+            >
+              Harder to compete with.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className={`${s.section} ${s.soft}`} id="gap">
+        <div className={s.frame}>
+          <Title>Adoption has run ahead of meaningful ROI</Title>
+          <ul className={v.stats}>
+            {stats.map((stat) => (
+              <li key={stat.value} className={v.stat} data-hn-item>
+                <p className={v.statFigure} data-hn-count={stat.value}>
+                  {stat.value}%
+                </p>
+                <p className={v.statText}>{stat.label}</p>
+                <a
+                  className={v.statSource}
+                  href={stat.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {stat.source}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className={s.section} id="proof">
         <div className={s.frame}>
           <Title>{"Selected work & recent results"}</Title>
@@ -417,72 +464,6 @@ export default function HomeNextPage() {
 
       <HowWeWork />
 
-      <section
-        className={`${s.statement} ${s.statementLive}`}
-        id="advantage"
-        data-hn-statement
-      >
-        <div className={s.statementFrame}>
-          <div className={s.frame}>
-            <h2 className={s.statementText} data-hn-statement-text>
-              Most businesses are using AI.
-              <br />
-              Few are using it to create commercial advantage.
-            </h2>
-            <p
-              className={`${s.statementText} ${s.statementSecond}`}
-              data-hn-statement-text
-            >
-              Studio Baggio designs and builds{" "}
-              <span className={s.statementRow}>
-                practical AI systems that make businesses:
-              </span>
-            </p>
-            <div className={s.statementOutcomes}>
-              <p className={s.statementLine} data-hn-statement-support>
-                Easier to find.
-              </p>
-              <p className={s.statementLine} data-hn-statement-support>
-                Faster to act.
-              </p>
-              <p className={s.statementLine} data-hn-statement-support>
-                Better informed.
-              </p>
-            </div>
-            <p
-              className={`${s.statementClose} ${s.statementCloseLive}`}
-              data-hn-statement-close
-            >
-              Harder to compete with.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className={s.section} id="gap">
-        <div className={s.frame}>
-          <Title>Adoption has run ahead of meaningful ROI</Title>
-          <ul className={v.stats}>
-            {stats.map((stat) => (
-              <li key={stat.value} className={v.stat} data-hn-item>
-                <p className={v.statFigure} data-hn-count={stat.value}>
-                  {stat.value}%
-                </p>
-                <p className={v.statText}>{stat.label}</p>
-                <a
-                  className={v.statSource}
-                  href={stat.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {stat.source}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       <section className={`${s.section} ${s.soft}`} id="founder">
         <div className={`${s.frame} ${s.founder}`}>
           <div className={s.founderText}>
@@ -515,26 +496,15 @@ export default function HomeNextPage() {
             >
               <span>See more</span>
             </a>
-            <div className={s.press} data-hn-group>
-              <p className={`${s.grey} ${s.pressLabel}`} data-hn-item>
-                Our research featured in:
-              </p>
-              {press.map((logo) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  key={logo.alt}
-                  src={logo.src}
-                  alt={logo.alt}
-                  style={{ height: logo.h }}
-                  data-hn-item
-                />
-              ))}
-            </div>
+            <PressStrip
+              label="Our research featured in:"
+              order={["ftAdviser", "professionalAdviser", "theLawyer", "moneyMarketing"]}
+            />
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className={s.founderPhoto}
-            src="/home-next/jayme-founder.jpg"
+            src="/home-next/jayme-founder-2.jpg"
             width={320}
             height={320}
             alt="Jayme Baggio"

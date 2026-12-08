@@ -74,7 +74,7 @@ export function EnquireDrawer() {
             <Drawer.Popup className={d.popup}>
               <Drawer.Content className={d.content} data-lenis-prevent>
                 <div className={d.head}>
-                  <Drawer.Title className={d.title}>Book an introductory call</Drawer.Title>
+                  <Drawer.Title className={d.title}>Book a 30-minute introductory call</Drawer.Title>
                   <Drawer.Close className={d.close} aria-label="Close">
                     <i aria-hidden="true" />
                   </Drawer.Close>
@@ -95,7 +95,7 @@ export function EnquireDrawer() {
         <Popover.Positioner className={`${s.page} ${d.positioner}`} anchor={anchor} side="bottom" align="end" sideOffset={8} collisionPadding={16} positionMethod="fixed">
           <Popover.Popup className={d.pop} data-lenis-prevent>
             <div className={d.head}>
-              <Popover.Title className={d.title}>Book an introductory call</Popover.Title>
+              <Popover.Title className={d.title}>Book a 30-minute introductory call</Popover.Title>
               <Popover.Close className={d.close} aria-label="Close">
                 <i aria-hidden="true" />
               </Popover.Close>
