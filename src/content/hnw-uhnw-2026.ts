@@ -333,3 +333,298 @@ export const hnwMoments = [
     result: "14% of all demand. Withers (13 of 27), Farrer & Co (12) and Payne Hicks Beach (11) lead."
   }
 ] as const;
+
+// The charts on the page. Every number is copied from the findings above; `share` is how much of
+// the bar's track it fills, `value` is what is printed at the bar's end, `tip` is the bar's reading.
+export type HnwBar = { name: string; share: number; value: string; tip: string; tone?: "grey" };
+export type HnwChart = { label?: string; bars: HnwBar[] };
+
+export const hnwMomentColumns = { moment: "Moment", search: "Top search", result: "Firms AI names" } as const;
+
+export const hnwCharts = {
+  grew: {
+    label: "Firms that grew revenue in their latest year",
+    bars: [
+      {
+        name: "30 most-recommended law firms",
+        share: 29 / 30,
+        value: "29 of 30",
+        tip: "29 of the 30 most-recommended law firms grew revenue"
+      },
+      {
+        name: "Top 15 finance firms",
+        share: 14 / 15,
+        value: "14 of 15",
+        tip: "14 of the top 15 finance firms grew revenue"
+      }
+    ]
+  },
+  medianGrowth: {
+    label: "Median revenue growth",
+    bars: [
+      { name: "Law firms", share: 12 / 12, value: "+12%", tip: "Median revenue growth, law firms: +12%" },
+      { name: "Finance firms", share: 10 / 12, value: "+10%", tip: "Median revenue growth, finance firms: +10%" }
+    ]
+  },
+  revenue: {
+    label: "Revenue",
+    bars: [
+      { name: "Addleshaw Goddard", share: 534 / 534, value: "£534m", tip: "Addleshaw Goddard: £534m revenue" },
+      { name: "Farrer & Co", share: 106 / 534, value: "£106m", tip: "Farrer & Co: £106m revenue" }
+    ]
+  },
+  lawAnswers: {
+    label: "Law answers that recommend the firm, of 216",
+    bars: [
+      {
+        name: "Addleshaw Goddard",
+        share: 10 / 216,
+        value: "10",
+        tip: "Addleshaw Goddard: recommended in 10 of 216 law answers"
+      },
+      { name: "Farrer & Co", share: 115 / 216, value: "115", tip: "Farrer & Co: recommended in 115 of 216 law answers" }
+    ]
+  },
+  perMillion: {
+    label: "Recommendations per £1m of revenue",
+    bars: [
+      {
+        name: "Maurice Turnor Gardner",
+        share: 1.1 / 1.1,
+        value: "about 1.1",
+        tip: "Maurice Turnor Gardner: about 1.1 recommendations per £1m of revenue"
+      },
+      {
+        name: "Boodle Hatfield",
+        share: 1.1 / 1.1,
+        value: "about 1.1",
+        tip: "Boodle Hatfield: about 1.1 recommendations per £1m of revenue"
+      },
+      {
+        name: "Farrer & Co",
+        share: 1.1 / 1.1,
+        value: "about 1.1",
+        tip: "Farrer & Co: about 1.1 recommendations per £1m of revenue"
+      },
+      {
+        name: "Addleshaw Goddard",
+        share: 0.02 / 1.1,
+        value: "0.02",
+        tip: "Addleshaw Goddard: 0.02 recommendations per £1m of revenue"
+      }
+    ]
+  },
+  growersFinance: {
+    label: "Revenue growth, finance",
+    bars: [
+      { name: "Saltus", share: 50 / 50, value: "+50%", tip: "Saltus: revenue +50%" },
+      { name: "The Private Office", share: 30 / 50, value: "+30%", tip: "The Private Office: revenue +30%" }
+    ]
+  },
+  growersLaw: {
+    label: "Revenue growth, law",
+    bars: [
+      { name: "Boodle Hatfield", share: 32 / 50, value: "+32%", tip: "Boodle Hatfield: revenue +32%" },
+      { name: "Stewarts", share: 22 / 50, value: "+22%", tip: "Stewarts: revenue +22%" },
+      { name: "Macfarlanes", share: 20 / 50, value: "+20%", tip: "Macfarlanes: revenue +20%" }
+    ]
+  },
+  providerSearches: {
+    label: "Provider searches",
+    bars: [
+      { name: "“Divorce solicitors”", share: 14800 / 14800, value: "14,800", tip: "“Divorce solicitors”: 14,800 searches" },
+      { name: "“Wealth management”", share: 8100 / 14800, value: "8,100", tip: "“Wealth management”: 8,100 searches" },
+      { name: "“Private banking”", share: 3600 / 14800, value: "3,600", tip: "“Private banking”: 3,600 searches" }
+    ]
+  },
+  demandShare: {
+    label: "Share of search demand",
+    bars: [
+      { name: "Inheritance and probate", share: 0.41, value: "41%", tip: "Inheritance and probate: 41% of search demand" },
+      {
+        name: "Retirement and later life",
+        share: 0.2,
+        value: "20%",
+        tip: "Retirement and later life: 20% of search demand"
+      },
+      { name: "Divorce", share: 0.14, value: "14%", tip: "Divorce: 14% of search demand" },
+      {
+        name: "The three business-owner journeys",
+        share: 0.075,
+        value: "7.5%",
+        tip: "The three business-owner journeys: 7.5% of search demand"
+      }
+    ]
+  },
+  inheritanceGap: {
+    bars: [
+      {
+        name: "Estates that paid inheritance tax, share of UK deaths",
+        share: 0.047,
+        value: "4.7%",
+        tip: "30,400 estates paid inheritance tax, 4.7% of UK deaths"
+      },
+      {
+        name: "Inheritance, share of the search demand in this study",
+        share: 0.41,
+        value: "41%",
+        tip: "Inheritance is 41% of the search demand in this study"
+      }
+    ]
+  },
+  budget: {
+    label: "Searches a month for “inheritance tax”",
+    bars: [
+      { name: "Normally", share: 100000 / 230000, value: "100,000", tip: "Normally: 100,000 searches a month" },
+      {
+        name: "October and November 2024",
+        share: 230000 / 230000,
+        value: "about 230,000",
+        tip: "October and November 2024: about 230,000 searches a month"
+      }
+    ]
+  },
+  retirement: {
+    label: "“Retirement planning” searches in July–September 2026, against a year earlier",
+    bars: [
+      { name: "A year earlier", share: 1 / 2.3, value: "1", tip: "The level a year earlier, shown as 1" },
+      { name: "Google Trends", share: 2.3 / 2.3, value: "2.3 times", tip: "Google Trends: 2.3 times the level of a year earlier" },
+      { name: "Ahrefs", share: 1.8 / 2.3, value: "1.8 times", tip: "Ahrefs: 1.8 times the level of a year earlier" }
+    ]
+  },
+  familyTrust: {
+    label: "Interest in “what is a family trust”, against its normal level",
+    bars: [
+      { name: "Normal level", share: 1 / 10, value: "1", tip: "The normal level, shown as 1" },
+      {
+        name: "February 2026",
+        share: 10 / 10,
+        value: "more than 10 times",
+        tip: "February 2026: more than ten times the normal level"
+      }
+    ]
+  },
+  legal500: {
+    label: "Legal 500 private client tables",
+    bars: [
+      {
+        name: "Tier 1 firms never recommended by AI",
+        share: 67 / 142,
+        value: "47%",
+        tip: "67 of 142 Tier 1 firms were never recommended by AI (47%)"
+      },
+      {
+        name: "Ranked firms with a recommendation",
+        share: 133 / 488,
+        value: "27%",
+        tip: "133 of the 488 ranked firms get a recommendation (27%)"
+      }
+    ]
+  },
+  clones: {
+    label: "Firms with an FCA clone-firm warning",
+    bars: [
+      {
+        name: "The 27 finance firms AI recommends most",
+        share: 14 / 27,
+        value: "14 of 27",
+        tip: "14 of the 27 finance firms AI recommends most carry an FCA clone-firm warning"
+      },
+      { name: "The top 10", share: 7 / 10, value: "7 of 10", tip: "7 of the top 10 carry an FCA clone-firm warning" }
+    ]
+  },
+  sources: {
+    label: "Answers citing each source",
+    bars: [
+      { name: "GOV.UK", share: 242 / 242, value: "242", tip: "GOV.UK: cited in 242 answers" },
+      { name: "FCA", share: 110 / 242, value: "110", tip: "FCA: cited in 110 answers" },
+      { name: "MoneyHelper", share: 86 / 242, value: "86", tip: "MoneyHelper: cited in 86 answers" },
+      { name: "Withers", share: 73 / 242, value: "73", tip: "Withers: cited in 73 answers" }
+    ]
+  },
+  leagueTables: {
+    label: "Listed firms that AI recommended",
+    bars: [
+      {
+        name: "FT Adviser Top 100",
+        share: 16 / 100,
+        value: "16%",
+        tip: "16 of the FT Adviser Top 100 firms were recommended (16%)"
+      },
+      {
+        name: "Chambers London private-wealth law firms",
+        share: 36 / 47,
+        value: "77%",
+        tip: "36 of 47 Chambers London private-wealth law firms were recommended (77%)"
+      }
+    ]
+  },
+  pointsTo: {
+    label: "Share of the time AI points to each",
+    bars: [
+      { name: "Solicitor", share: 0.73, value: "73%", tip: "AI points to a solicitor 73% of the time" },
+      { name: "Accountant", share: 0.61, value: "61%", tip: "AI points to an accountant 61% of the time" },
+      { name: "Wealth manager", share: 0.3, value: "30%", tip: "AI points to a wealth manager 30% of the time" }
+    ]
+  },
+  accountancy: {
+    label: "Conversations that name the firm, of 432",
+    bars: [
+      { name: "BDO", share: 134 / 432, value: "134", tip: "BDO: named in 134 of 432 conversations" },
+      { name: "Saffery", share: 91 / 432, value: "91", tip: "Saffery: named in 91 of 432 conversations" }
+    ]
+  },
+  businessSales: {
+    label: "Answers that name the firm, of 9",
+    bars: [
+      { name: "Grant Thornton", share: 7 / 9, value: "7", tip: "Grant Thornton: named in 7 of 9 answers" },
+      { name: "BDO", share: 6 / 9, value: "6", tip: "BDO: named in 6 of 9 answers" }
+    ]
+  },
+  sameShortlist: {
+    bars: [
+      {
+        name: "Answers naming Withers, for the family and for their wealth manager",
+        share: 9 / 9,
+        value: "9 of 9",
+        tip: "Withers is named in 9 of 9 answers, for the family and for their wealth manager"
+      },
+      {
+        name: "Paired questions with the same top firm",
+        share: 7 / 11,
+        value: "7 of 11",
+        tip: "The top firm was the same in 7 of 11 paired questions"
+      }
+    ]
+  }
+} satisfies Record<string, HnwChart>;
+
+// Recommended against cited, per firm: the two counts in the finding, side by side.
+export const hnwCited = {
+  recommended: "Recommendations",
+  cited: "Citations of its site",
+  base: 52,
+  firms: [
+    { name: "Boodle Hatfield", recommended: 52, cited: 5 },
+    { name: "Stonehage Fleming", recommended: 49, cited: 6 },
+    { name: "Barclays Private Bank", recommended: 33, cited: 0 }
+  ]
+} as const;
+
+// The three platforms, each with the median number of firms it names in an answer.
+export const hnwPlatforms = {
+  label: "Median firms named per answer",
+  items: [
+    { name: "ChatGPT", logo: "/research/hnw/chatgpt.png", figure: "4" },
+    { name: "Gemini", logo: "/research/hnw/gemini.svg", figure: "10–11" },
+    { name: "Perplexity", logo: "/research/hnw/perplexity.png", figure: "5–6" }
+  ]
+} as const;
+
+// The headline figure shown large on a finding's card, keyed by section id and finding number.
+export const hnwFigures = {
+  "search-demand": { 0: "14%", 3: "£18.5bn" },
+  "directories-and-registers": { 0: "67 of 142", 1: "14 of 27" },
+  "how-ai-behaves": { 0: "0/144", 2: "64%", 3: "21%", 4: "29%" },
+  "ask-ai-who-to-use": { 3: "36 of 36", 4: "32 to 0" }
+} as const;

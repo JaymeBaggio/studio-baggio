@@ -1,12 +1,20 @@
+import type { CSSProperties, ReactNode } from "react";
 import type { Metadata } from "next";
 import {
+  hnwCharts,
   hnwChecked,
+  hnwCited,
+  hnwFigures,
   hnwLeaderBase,
   hnwLeaders,
+  hnwMomentColumns,
   hnwMoments,
+  hnwPlatforms,
   hnwScale,
   hnwSections,
-  hnwStudy
+  hnwStudy,
+  type HnwChart,
+  type HnwFinding
 } from "@/content/hnw-uhnw-2026";
 import { clientStats, researchWhyNow } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -57,8 +65,118 @@ const press = [
 ];
 
 // "Who AI Recommends" is drawn as its own section: the ranked names, with the findings they support.
-const [who, ...rest] = hnwSections;
+const [who, commercial, search, year, directories, behaves, ask] = hnwSections;
 const whoClosing = who.findings[6];
+
+// One finding: the conclusion in bold, its evidence in the same paragraph.
+function Finding({ finding }: { finding: HnwFinding }) {
+  return (
+    <p className={styles.find}>
+      <strong>{finding.lead}</strong>
+      {finding.rest ? ` ${finding.rest}` : null}
+    </p>
+  );
+}
+
+// A list of bars. Each row prints its value at the bar's end and gives its reading on hover and focus.
+function Chart({
+  chart,
+  name = 200,
+  value = 48,
+  stack = false
+}: {
+  chart: HnwChart;
+  name?: number;
+  value?: number;
+  stack?: boolean;
+}) {
+  const sizes = { "--bar-name": `${name}px`, "--bar-value": `${value}px` } as CSSProperties;
+  return (
+    <div className={styles.chart}>
+      {chart.label ? <p className={styles.chartLabel}>{chart.label}</p> : null}
+      <ul className={stack ? `${styles.bars} ${styles.barsStack}` : styles.bars} style={sizes}>
+        {chart.bars.map((bar) => (
+          <li key={bar.name} className={`${styles.barRow} ${styles.barRowSized}`} tabIndex={0}>
+            <span className={styles.barName}>{bar.name}</span>
+            <span className={styles.barTrack} aria-hidden="true">
+              <span
+                className={bar.tone === "grey" ? `${styles.barFill} ${styles.barFillGrey}` : styles.barFill}
+                style={{ width: `${bar.share * 100}%` }}
+              />
+            </span>
+            <span className={styles.barValue}>{bar.value}</span>
+            <span className={styles.tip} role="tooltip">
+              {bar.tip}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+const spans = { 4: styles.s4, 6: styles.s6, 8: styles.s8, 12: styles.s12 } as const;
+
+// A paper card on the section's grid. A card with no bars of its own lifts under the cursor.
+function Card({
+  span,
+  finding,
+  figure,
+  wide = false,
+  children
+}: {
+  span: keyof typeof spans;
+  finding: HnwFinding;
+  figure?: string;
+  wide?: boolean;
+  children?: ReactNode;
+}) {
+  const classes = [styles.card, spans[span], styles.reveal, children ? "" : styles.lift, wide ? styles.wide : ""]
+    .filter(Boolean)
+    .join(" ");
+  if (wide) {
+    return (
+      <article className={classes}>
+        <Finding finding={finding} />
+        <div className={styles.wideCharts}>{children}</div>
+      </article>
+    );
+  }
+  return (
+    <article className={classes}>
+      {figure ? <p className={styles.figure}>{figure}</p> : null}
+      <Finding finding={finding} />
+      {children}
+    </article>
+  );
+}
+
+function Band({
+  id,
+  title,
+  source,
+  soft = false,
+  children
+}: {
+  id: string;
+  title: string;
+  source?: string;
+  soft?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <section className={soft ? styles.band : `${styles.band} ${styles.bandWhite}`} aria-labelledby={`hnw-${id}`}>
+      <div className="editorial-container">
+        <h2 id={`hnw-${id}`} className={`${styles.title} ${styles.reveal}`}>
+          {title}
+          {title.endsWith("?") ? null : <i className={styles.mark} aria-hidden="true" />}
+        </h2>
+        {source ? <p className={`${styles.source} ${styles.reveal}`}>{source}</p> : null}
+        {children}
+      </div>
+    </section>
+  );
+}
 
 export default function HnwUhnwReportPage() {
   return (
@@ -132,84 +250,215 @@ export default function HnwUhnwReportPage() {
         </div>
       </section>
 
-      <div className="editorial-container">
-        <section className={styles.why} aria-labelledby="hnw-why">
-          <div className={styles.whyHead}>
-            <h2 id="hnw-why" className={styles.whyLabel}>
-              {researchWhyNow.label}
-            </h2>
-            <p className={styles.whyStatement}>{researchWhyNow.statement}</p>
-          </div>
-          <ul className={styles.whyGrid}>
-            {researchWhyNow.stats.map((id) => {
-              const stat = clientStats[id];
-              return (
-                <li key={id}>
-                  <p className={styles.whyText}>
-                    <strong>{stat.figure}</strong> {stat.text}
-                  </p>
-                  <p className={styles.whySource}>{stat.source}</p>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-
-        {rest.map((section) => (
-          <section key={section.id} className={styles.section} aria-labelledby={`hnw-${section.id}`}>
-            <header className={styles.sectionHead}>
-              <h2 id={`hnw-${section.id}`}>{section.title}</h2>
-              {section.source ? <p className={styles.source}>{section.source}</p> : null}
-            </header>
-            <ul className={styles.rows}>
-              {section.findings.map((finding) => (
-                <li key={finding.lead} className={styles.row}>
-                  <p className={styles.finding}>
-                    <strong>{finding.lead}</strong>
-                    {finding.rest ? ` ${finding.rest}` : null}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-
-        <section className={styles.section} aria-labelledby="hnw-moments">
-          <header className={styles.sectionHead}>
-            <h2 id="hnw-moments">The 12 big wealth moments</h2>
-          </header>
-          <ol className={styles.moments}>
-            {hnwMoments.map((item, index) => (
-              <li key={item.moment} className={styles.moment}>
-                <span className={styles.momentNumber}>{String(index + 1).padStart(2, "0")}</span>
-                <div>
-                  <p className={styles.lead}>{item.moment}</p>
-                  <p className={styles.search}>
-                    Top search <span>{item.search}</span>
-                  </p>
-                </div>
-                <p className={styles.result}>{item.result}</p>
+      <Band id="why" title={researchWhyNow.label}>
+        <p className={`${styles.statement} ${styles.reveal}`}>{researchWhyNow.statement}</p>
+        <ul className={styles.grid}>
+          {researchWhyNow.stats.map((id) => {
+            const stat = clientStats[id];
+            return (
+              <li key={id} className={`${styles.card} ${styles.s4} ${styles.stat} ${styles.lift} ${styles.reveal}`}>
+                <p className={styles.figure}>{stat.figure}</p>
+                <p className={styles.statText}>{stat.text}</p>
+                <p className={styles.statSource}>{stat.source}</p>
               </li>
-            ))}
-          </ol>
-        </section>
+            );
+          })}
+        </ul>
+      </Band>
 
-        <section className={styles.dataset} aria-labelledby="hnw-dataset">
-          <h2 id="hnw-dataset">{hnwStudy.dataset.title}</h2>
-          <p>{hnwStudy.dataset.body}</p>
-          <a className={styles.action} href="/enquire">
+      <Band id={commercial.id} title={commercial.title} source={commercial.source} soft>
+        <div className={styles.grid}>
+          <Card span={6} finding={commercial.findings[0]}>
+            <Chart chart={hnwCharts.grew} name={250} value={72} />
+            <Chart chart={hnwCharts.medianGrowth} name={250} value={72} />
+          </Card>
+          <Card span={6} finding={commercial.findings[1]}>
+            <Chart chart={hnwCharts.revenue} name={170} value={56} />
+            <Chart chart={hnwCharts.lawAnswers} name={170} value={56} />
+          </Card>
+          <Card span={12} wide finding={commercial.findings[2]}>
+            <Chart chart={hnwCharts.perMillion} name={200} value={80} />
+          </Card>
+          <article className={`${styles.card} ${styles.s12} ${styles.columns} ${styles.lift} ${styles.reveal}`}>
+            <Finding finding={commercial.findings[3]} />
+            <div className={styles.columnPair}>
+              <Finding finding={commercial.findings[4]} />
+              <Finding finding={commercial.findings[5]} />
+            </div>
+          </article>
+          <Card span={12} wide finding={commercial.findings[6]}>
+            <Chart chart={hnwCharts.growersFinance} name={160} value={48} />
+            <Chart chart={hnwCharts.growersLaw} name={160} value={48} />
+          </Card>
+        </div>
+      </Band>
+
+      <Band id={search.id} title={search.title} source={search.source}>
+        <div className={styles.grid}>
+          <Card span={4} figure={hnwFigures["search-demand"][0]} finding={search.findings[0]} />
+          <Card span={8} finding={search.findings[1]}>
+            <Chart chart={hnwCharts.providerSearches} name={190} value={56} />
+          </Card>
+          <Card span={8} finding={search.findings[2]}>
+            <Chart chart={hnwCharts.demandShare} name={270} value={48} />
+          </Card>
+          <Card span={4} figure={hnwFigures["search-demand"][3]} finding={search.findings[3]} />
+          <Card span={12} wide finding={search.findings[4]}>
+            <Chart chart={hnwCharts.inheritanceGap} stack value={48} />
+          </Card>
+        </div>
+      </Band>
+
+      <Band id={year.id} title={year.title} source={year.source} soft>
+        <div className={styles.grid}>
+          <Card span={6} finding={year.findings[0]}>
+            <Chart chart={hnwCharts.budget} name={230} value={112} />
+          </Card>
+          <Card span={6} finding={year.findings[1]}>
+            <Chart chart={hnwCharts.retirement} name={130} value={80} />
+          </Card>
+          <Card span={12} wide finding={year.findings[2]}>
+            <Chart chart={hnwCharts.familyTrust} name={130} value={152} />
+          </Card>
+        </div>
+      </Band>
+
+      <Band id={directories.id} title={directories.title} source={directories.source}>
+        <div className={styles.grid}>
+          <Card span={6} figure={hnwFigures["directories-and-registers"][0]} finding={directories.findings[0]}>
+            <Chart chart={hnwCharts.legal500} name={310} value={72} />
+          </Card>
+          <Card span={6} figure={hnwFigures["directories-and-registers"][1]} finding={directories.findings[1]}>
+            <Chart chart={hnwCharts.clones} name={310} value={72} />
+          </Card>
+        </div>
+      </Band>
+
+      <Band id={behaves.id} title={behaves.title} soft>
+        <div className={styles.grid}>
+          <Card span={4} figure={hnwFigures["how-ai-behaves"][0]} finding={behaves.findings[0]} />
+          <article className={`${styles.card} ${styles.s8} ${styles.lift} ${styles.reveal}`}>
+            <Finding finding={behaves.findings[1]} />
+            <div className={styles.chart}>
+              <p className={styles.chartLabel}>{hnwPlatforms.label}</p>
+              <ul className={styles.platforms}>
+                {hnwPlatforms.items.map((platform) => (
+                  <li key={platform.name}>
+                    <p className={styles.platformName}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={platform.logo} alt="" width={32} height={32} />
+                      {platform.name}
+                    </p>
+                    <p className={styles.figure}>{platform.figure}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+          <Card span={4} figure={hnwFigures["how-ai-behaves"][2]} finding={behaves.findings[2]} />
+          <Card span={4} figure={hnwFigures["how-ai-behaves"][3]} finding={behaves.findings[3]} />
+          <Card span={4} figure={hnwFigures["how-ai-behaves"][4]} finding={behaves.findings[4]} />
+          <Card span={8} finding={behaves.findings[5]}>
+            <div className={styles.pairs}>
+              {hnwCited.firms.map((firm) => (
+                <div key={firm.name}>
+                  <p className={styles.pairName}>{firm.name}</p>
+                  <Chart
+                    stack
+                    value={36}
+                    chart={{
+                      bars: [
+                        {
+                          name: hnwCited.recommended,
+                          share: firm.recommended / hnwCited.base,
+                          value: String(firm.recommended),
+                          tip: `${firm.name}: recommended ${firm.recommended} times`
+                        },
+                        {
+                          name: hnwCited.cited,
+                          share: firm.cited / hnwCited.base,
+                          value: String(firm.cited),
+                          tip: `${firm.name}: site cited ${firm.cited} times`,
+                          tone: "grey"
+                        }
+                      ]
+                    }}
+                  />
+                </div>
+              ))}
+            </div>
+          </Card>
+          <Card span={4} finding={behaves.findings[6]}>
+            <Chart chart={hnwCharts.sources} name={110} value={36} />
+          </Card>
+          <Card span={12} wide finding={behaves.findings[7]}>
+            <Chart chart={hnwCharts.leagueTables} name={320} value={48} />
+          </Card>
+        </div>
+      </Band>
+
+      <Band id={ask.id} title={ask.title}>
+        <div className={styles.grid}>
+          <Card span={12} wide finding={ask.findings[0]}>
+            <Chart chart={hnwCharts.pointsTo} name={140} value={48} />
+          </Card>
+          <Card span={6} finding={ask.findings[1]}>
+            <Chart chart={hnwCharts.accountancy} name={140} value={36} />
+          </Card>
+          <Card span={6} finding={ask.findings[2]}>
+            <Chart chart={hnwCharts.businessSales} name={140} value={36} />
+          </Card>
+          <Card span={6} figure={hnwFigures["ask-ai-who-to-use"][3]} finding={ask.findings[3]} />
+          <Card span={6} figure={hnwFigures["ask-ai-who-to-use"][4]} finding={ask.findings[4]} />
+          <Card span={12} wide finding={ask.findings[5]}>
+            <Chart chart={hnwCharts.sameShortlist} stack value={72} />
+          </Card>
+        </div>
+      </Band>
+
+      <Band id="moments" title="The 12 big wealth moments" soft>
+        <div className={`${styles.card} ${styles.tableCard} ${styles.reveal}`}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th scope="col">{hnwMomentColumns.moment}</th>
+                <th scope="col">{hnwMomentColumns.search}</th>
+                <th scope="col">{hnwMomentColumns.result}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {hnwMoments.map((item) => (
+                <tr key={item.moment}>
+                  <th scope="row">{item.moment}</th>
+                  <td className={styles.search} data-label={hnwMomentColumns.search}>
+                    {item.search}
+                  </td>
+                  <td className={styles.result}>{item.result}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Band>
+
+      <section className={`${styles.band} ${styles.bandWhite}`} aria-labelledby="hnw-dataset">
+        <div className="editorial-container">
+          <h2 id="hnw-dataset" className={`${styles.title} ${styles.reveal}`}>
+            {hnwStudy.dataset.title}
+          </h2>
+          <p className={`${styles.statement} ${styles.reveal}`}>{hnwStudy.dataset.body}</p>
+          <a className={`${styles.button} ${styles.reveal}`} href="/enquire">
             Book an introductory call
           </a>
-        </section>
-
-        <div className={styles.press}>
-          <p>Featured in</p>
-          {press.map((logo) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={logo.alt} src={logo.src} alt={logo.alt} style={{ height: logo.h }} />
-          ))}
+          <div className={`${styles.press} ${styles.reveal}`}>
+            <p>Featured in</p>
+            {press.map((logo) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={logo.alt} src={logo.src} alt={logo.alt} style={{ height: logo.h }} />
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
     </main>
   );
 }
