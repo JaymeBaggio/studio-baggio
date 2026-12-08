@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
 import { siteUrl } from "@/lib/utils";
 
-const shareImageAlt = "Studio Baggio. AI strategy, systems and implementation.";
+const shareImageAlt =
+  "Studio Baggio. Your AI strategy and implementation partner. AI to win more business. And deliver more value.";
 
-// The wordmark sits inside the centre square of every shape, because Google's
-// result cards crop a square from the middle of whichever image they pick.
+// The share card, and the same card centred on a taller canvas for the 4:3 and 1:1 shapes Google
+// asks for.
 export const defaultOpenGraphImage = {
-  url: "/assets/og/studio-baggio-og-v7.png",
+  url: "/assets/og/studio-baggio-og-v8.png",
   width: 1200,
-  height: 675,
+  height: 630,
   type: "image/png",
   alt: shareImageAlt
 };
 
 export const shareImages = [
   defaultOpenGraphImage,
-  { url: "/assets/og/studio-baggio-og-v7-4x3.png", width: 1200, height: 900, type: "image/png", alt: shareImageAlt },
-  { url: "/assets/og/studio-baggio-og-v7-1x1.png", width: 1200, height: 1200, type: "image/png", alt: shareImageAlt }
+  { url: "/assets/og/studio-baggio-og-v8-4x3.png", width: 1200, height: 900, type: "image/png", alt: shareImageAlt },
+  { url: "/assets/og/studio-baggio-og-v8-1x1.png", width: 1200, height: 1200, type: "image/png", alt: shareImageAlt }
 ];
 
 // Absolute URLs for structured data, in Google's recommended 16:9, 4:3, 1:1 set.
