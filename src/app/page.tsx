@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { footer, metadata as siteMetadata } from "@/content/site";
+import { calmAuthorityProof, footer, metadata as siteMetadata } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 import { HomeNextMotion } from "@/components/home-next/home-next-motion";
 import { HowWeWork } from "@/components/home-next/how-we-work";
@@ -267,6 +267,7 @@ export default function HomeNextPage() {
             </p>
             <p className={s.statementClose} data-hn-statement-close>
               <span data-hn-close-part>Start with your business strategy.</span>{" "}
+              <br />
               <span data-hn-close-part>
                 Build the AI systems to accelerate it.
               </span>
@@ -460,6 +461,20 @@ export default function HomeNextPage() {
                 <span className={s.nowrap}>10–15 hours a week</span>.
               </p>
               <a className={`${s.link} ${v.caseMore}`} href="/work">
+                <span>See more</span>
+              </a>
+            </article>
+            <article className={`${v.quoteCard} ${v.case}`} data-hn-item>
+              <h3 className={v.bold}>Calm Authority: AI-search results</h3>
+              <p className={s.grey}>{calmAuthorityProof.context}</p>
+              <p>
+                {calmAuthorityProof.result}{" "}
+                <span className={v.figure}>{calmAuthorityProof.highlight}</span>
+              </p>
+              <a
+                className={`${s.link} ${v.caseMore}`}
+                href={calmAuthorityProof.href}
+              >
                 <span>See more</span>
               </a>
             </article>

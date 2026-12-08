@@ -203,15 +203,29 @@
   margin-top: var(--hn-title);
 }
 
+/* Three cases to a row, then the quotes two to a row, so no card is left alone on a last row. */
 @media (min-width: 900px) {
   .proof {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .proof > .case {
+    grid-column: span 2;
+  }
+
+  .proof > .voice {
+    grid-column: span 3;
   }
 }
 
+/* Between: each case takes the width, the quotes sit two to a row. */
 @media (min-width: 600px) and (max-width: 899px) {
   .proof {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .proof > .case {
+    grid-column: 1 / -1;
   }
 }
 

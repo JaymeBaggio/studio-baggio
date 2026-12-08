@@ -290,35 +290,300 @@
   }
 }
 
-/* ---------- Narrower: one card; the arrows and markers change the product, and the cards cross-fade ---------- */
+/* ---------- Narrower: the three cards in a row, swiped sideways, one card to a screen ----------
+   The row is the browser's own sideways scroll with a stop at each card, so the card follows the
+   finger exactly and settles with the phone's own momentum. It runs to the screen's edges, and the
+   next card shows as a sliver at the right. The arrows and markers move the same row. */
 @media (max-width: 1199px) {
-  .stage > .tile {
-    opacity: 0;
-    transition: opacity 200ms ease;
+  .stage {
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+    margin: calc(var(--hn-title) - 8px) calc(var(--hn-page-x) * -1) -40px;
+    padding: 8px var(--hn-page-x) 48px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--hn-page-x);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
-  .stage > .tile[data-slot="centre"] {
-    opacity: 1;
-    transition: opacity 500ms cubic-bezier(0.23, 1, 0.32, 1) 150ms;
+  .stage::-webkit-scrollbar {
+    display: none;
+  }
+  .sizer {
+    display: none;
+  }
+  .stage > .tile {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
   }
 }
 
-/* ---------- Phones: the film, then its explanation, then the action ---------- */
+/* ---------- Phones: the film beside the name, then the category and the lines, then the action,
+   so a whole card fits the screen ---------- */
 @media (max-width: 799px) {
   .tile[data-full="true"] .inner {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 11fr) minmax(0, 14fr);
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+      "media name"
+      "category category"
+      "lines lines"
+      "action action";
+    column-gap: var(--hn-around);
+  }
+  .tile[data-full="true"] .media {
+    align-self: center;
+  }
+  /* The copy's parts take their own places in the card. */
+  .copy {
+    display: contents;
+  }
+  .name {
+    grid-area: name;
+    align-self: center;
+  }
+  .name + p {
+    grid-area: category;
+    margin-top: var(--hn-around);
+  }
+  .lines {
+    grid-area: lines;
+  }
+  /* Swiping changes the product, so the two arrows stand down; pause stays, beside the title. */
+  .controls [data-step] {
+    display: none;
+  }
+  .head.head {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+}
+
+/* ---------- The Products page: one screen, each product's sections inside its card ---------- */
+.page.page {
+  padding-block: calc(var(--hn-bar) + var(--hn-around)) var(--hn-around);
+}
+
+.bleed {
+  width: min(calc(100% - (var(--hn-page-x) * 2)), var(--hn-frame));
+  margin-inline: auto;
+}
+
+/* The card's own top row: the product's name and category, and its sections as tabs. */
+.top {
+  grid-area: top;
+  min-width: 0;
+}
+
+.tabs {
+  grid-area: tabs;
+  min-width: 0;
+}
+
+.tabList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--hn-in);
+}
+
+/* A tab: bold words in grey; the one open is ink on a soft grey fill. No line round or under it. */
+.tab {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  color: var(--hn-grey);
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 160ms ease,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.tab[data-active] {
+  background: var(--hn-soft);
+  color: var(--hn-ink);
+}
+
+.tab:active {
+  transform: scale(0.97);
+}
+
+.tab:focus-visible {
+  outline: none;
+  color: var(--hn-ink);
+  box-shadow: inset 0 -3px 0 var(--hn-blue);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tab:hover {
+    color: var(--hn-ink);
+  }
+}
+
+/* The section chosen takes the place of the lines, the film and the strip at the foot. */
+.panels {
+  display: grid;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.panel {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  pointer-events: auto;
+  animation: panelIn 240ms ease both;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.sizer .panel {
+  animation: none;
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.page .lines {
+  margin-top: 0;
+}
+
+/* On the homepage the whole card is its link. Here the card has tabs and sections to press, so
+   only the strip at the foot is the link. */
+.page .tile .action {
+  position: relative;
+}
+
+.tile[data-open="section"] .media,
+.tile[data-open="section"] .copy,
+.tile[data-open="section"] .action,
+.tile[data-open="side"] .copy {
+  visibility: hidden;
+}
+
+@media (min-width: 800px) {
+  .page .tile[data-full="true"] .inner {
+    grid-template-columns: minmax(0, 360fr) minmax(0, 632fr);
     grid-template-rows: auto 1fr auto;
     grid-template-areas:
-      "media"
-      "copy"
-      "action";
-    row-gap: var(--hn-around);
+      "top tabs"
+      "copy media"
+      "action action";
   }
-  /* The film runs to the card's edges, so there is one frame, not a frame inside a frame. */
-  .tile[data-full="true"] .media {
-    margin: calc(var(--hn-around) * -1) calc(var(--hn-around) * -1) 0;
+  .top {
+    margin-bottom: var(--hn-around);
   }
-  .tile .action {
-    margin-top: 0;
+  /* The tabs may run left past the film's column, up to the room the name needs. */
+  .tabs {
+    grid-area: 1 / 1 / 2 / 3;
+    justify-self: end;
+    align-self: center;
+    max-width: calc(100% - 320px);
+    margin-bottom: var(--hn-around);
+  }
+  .tabList {
+    justify-content: flex-end;
+  }
+  .panels {
+    grid-area: 2 / 1 / 4 / 3;
+    align-self: stretch;
+  }
+  /* Words alone keep to the lines' column, level with the top of the film. */
+  .panel[data-side="true"] {
+    width: calc((100% - var(--hn-around)) * 360 / 992);
+    align-self: start;
+    align-content: start;
+  }
+}
+
+@media (min-width: 1200px) {
+  /* The stage runs wider than the page's frame, so the product on show is larger than on the
+     homepage. Bar, title, card and markers together are exactly one screen. */
+  .bleed {
+    width: min(calc(100% - (var(--hn-around) * 2)), 1560px);
+  }
+  .page .stage {
+    margin-top: var(--hn-around);
+    min-height: clamp(520px, calc(100svh - var(--hn-bar) - 120px), 640px);
+  }
+  .page.page {
+    padding-bottom: calc(var(--hn-around) - var(--hn-in));
+  }
+  .controls .dots {
+    margin: 0 var(--hn-in) 0 0;
+  }
+}
+
+/* Phones: the film small beside the name, the tabs under them, then the section. A card is as long
+   as the section open in it. */
+@media (max-width: 799px) {
+  .page .tile[data-full="true"] .inner {
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+      "media top"
+      "tabs tabs"
+      "lines lines"
+      "action action";
+  }
+  .page .stage {
+    align-items: flex-start;
+  }
+  .top {
+    align-self: center;
+  }
+  /* On a phone the tabs are one control: a soft track the width of the card, the open tab raised
+     on it. A tab that falls onto a second line still reads as a tab. */
+  .tabs {
+    margin: var(--hn-around) 0 0;
+  }
+  .tabList {
+    gap: 4px;
+    padding: 4px;
+    background: var(--hn-soft);
+  }
+  .tab {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0 12px;
+  }
+  .tab[data-active] {
+    background: var(--hn-paper);
+    box-shadow: 0 1px 2px rgba(17, 17, 17, 0.16);
+  }
+  .page .copy {
+    display: block;
+    grid-area: lines;
+    margin-top: var(--hn-around);
+  }
+  .panels {
+    grid-area: 3 / 1 / 5 / 3;
+    margin-top: var(--hn-around);
+  }
+  .tile[data-open="section"] .media {
+    visibility: visible;
+  }
+  .tile[data-open="section"] .copy,
+  .tile[data-open="section"] .action,
+  .tile[data-open="side"] .copy,
+  .tile[data-open="side"] .action {
+    display: none;
   }
 }
 
@@ -328,8 +593,12 @@
   .shade,
   .media video,
   .labelName,
+  .tab,
   .dot {
     transition: none;
+  }
+  .panel {
+    animation: none;
   }
   .tile[data-full="true"]:hover .action svg {
     transform: none;

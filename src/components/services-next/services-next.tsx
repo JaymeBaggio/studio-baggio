@@ -416,9 +416,6 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
                 We lead the research, strategy, solution design, development and implementation, working alongside your
                 existing teams and infrastructure.
               </p>
-              <a className={`${s.link} ${w.action}`} href={enquire("leadership")}>
-                <span>{actionLabel}</span>
-              </a>
             </div>
           </div>
           <p className={w.label} data-hn-fade>

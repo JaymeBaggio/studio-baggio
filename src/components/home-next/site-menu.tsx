@@ -1,7 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Drawer } from "@base-ui/react/drawer";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Popover } from "@base-ui/react/popover";
 import s from "./home-next.module.css";
 import d from "./enquire-drawer.module.css";
@@ -9,27 +8,11 @@ import m from "./site-menu.module.css";
 
 // One "Menu" button, top left. Pressed, a glass panel grows out of the button itself: "Close"
 // stands exactly where "Menu" stood and the links open beneath it. On a phone the button is its two
-// lines and the links come up as a sheet from the bottom edge. Built on the Base UI Popover and
-// Drawer the call panel uses, so focus, Escape and an outside press behave the same.
+// lines and the panel grows out of them in the same way. Built on the Base UI Popover the call
+// panel uses, so focus, Escape and an outside press behave the same.
 // Without JavaScript the button is a plain link to the list of pages in the footer.
 
 export type MenuLink = { label: string; href: string };
-
-function useMedia(query: string) {
-  const subscribe = useCallback(
-    (notify: () => void) => {
-      const list = window.matchMedia(query);
-      list.addEventListener("change", notify);
-      return () => list.removeEventListener("change", notify);
-    },
-    [query]
-  );
-  return useSyncExternalStore(
-    subscribe,
-    () => window.matchMedia(query).matches,
-    () => false
-  );
-}
 
 export function MenuControl({ className = "" }: { className?: string }) {
   return (
@@ -184,7 +167,9 @@ export function SiteMenu({ links, current, home = "/" }: { links: MenuLink[]; cu
   const openAtPress = useRef(false);
   const isOpen = useRef(false);
   const scrollAtOpen = useRef(0);
-  const phone = useMedia("(max-width: 599px)");
+  // Opened from the keyboard: closing hands the focus back to the button, shown. Opened by touch or
+  // mouse: the focus goes back quietly, so the button is not left looking pressed.
+  const keyed = useRef(false);
 
   const change = useCallback((next: boolean) => {
     isOpen.current = next;
@@ -196,7 +181,13 @@ export function SiteMenu({ links, current, home = "/" }: { links: MenuLink[]; cu
       window.setTimeout(() => {
         // Only when nothing else has taken focus (another panel may have opened meanwhile).
         const held = document.activeElement;
-        if (!isOpen.current && (!held || held === document.body)) control?.focus({ preventScroll: true });
+        if (!isOpen.current && (!held || held === document.body) && control) {
+          if (!keyed.current) {
+            control.dataset.quiet = "true";
+            control.addEventListener("blur", () => delete control.dataset.quiet, { once: true });
+          }
+          control.focus({ preventScroll: true });
+        }
       }, 260);
     }
   }, []);
@@ -204,6 +195,7 @@ export function SiteMenu({ links, current, home = "/" }: { links: MenuLink[]; cu
   useEffect(() => {
     const onPress = () => {
       openAtPress.current = isOpen.current;
+      keyed.current = false;
     };
     const onClick = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -239,6 +231,7 @@ export function SiteMenu({ links, current, home = "/" }: { links: MenuLink[]; cu
       if (!control) return;
       event.preventDefault();
       openAtPress.current = isOpen.current;
+      keyed.current = true;
       control.click();
     };
     // The panel belongs to the spot it opened from: once the page has moved on, it closes.
@@ -258,28 +251,6 @@ export function SiteMenu({ links, current, home = "/" }: { links: MenuLink[]; cu
   }, [change]);
 
   const list = <Links links={[{ label: "Home", href: home }, ...links]} current={current} onPick={() => change(false)} />;
-
-  if (phone) {
-    return (
-      <Drawer.Root open={open} onOpenChange={change} modal={false} swipeDirection="down">
-        <Drawer.Portal>
-          <Drawer.Viewport className={`${s.page} ${d.viewport}`}>
-            <Drawer.Popup className={`${d.popup} ${m.sheet}`}>
-              <Drawer.Content className={d.content} data-lenis-prevent>
-                <div className={d.head}>
-                  <Drawer.Title className={d.title}>Menu</Drawer.Title>
-                  <Drawer.Close className={d.close} aria-label="Close">
-                    <i aria-hidden="true" />
-                  </Drawer.Close>
-                </div>
-                {list}
-              </Drawer.Content>
-            </Drawer.Popup>
-          </Drawer.Viewport>
-        </Drawer.Portal>
-      </Drawer.Root>
-    );
-  }
 
   // The panel is placed so that its own "Close" button sits exactly over the "Menu" button.
   const inset = 8;

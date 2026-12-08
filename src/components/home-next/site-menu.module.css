@@ -388,7 +388,7 @@
 }
 
 /* Phones: the button is its two lines only, with a full thumb's target and no fill. The target
-   reaches into the gutter so the lines themselves start on it. Its links come up as a sheet. */
+   reaches into the gutter so the lines themselves start on it. Its panel grows out of the lines. */
 @media (max-width: 599px) {
   .word {
     position: absolute;
@@ -415,6 +415,18 @@
   .control:focus-visible {
     color: var(--hn-blue);
     box-shadow: none;
+  }
+  /* Focus handed back after a touch: no colour, so the lines do not look pressed. */
+  .control[data-quiet="true"]:focus-visible {
+    color: var(--hn-ink);
+  }
+  /* In the panel the cross stands alone where the two lines stood; its word is for screen readers. */
+  .swap {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   .inHero {
     top: 50px;

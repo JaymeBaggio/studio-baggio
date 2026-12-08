@@ -1,7 +1,8 @@
 "use client";
 
+import { Tabs } from "@base-ui/react/tabs";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import s from "./home-next.module.css";
 import o from "./software-options.module.css";
 import c from "./software-carousel.module.css";
@@ -11,7 +12,12 @@ import { linkArrow, products, type Product } from "./software-options";
 // name, category and lines beside its film, its link as the strip at the foot. The other two wait
 // either side as small tiles. Changing product morphs the tiles between those places (Details Vault
 // "Morphing Carousel": the same card travels and resizes, its text swaps), and the film plays once
-// the tile has landed. Arrangement after Jayme's reference (Calendly's customer stories).
+// the tile has landed. Arrangement after Calendly's customer stories.
+// Under 1200px the three cards sit in a row that is swiped sideways, one card to a screen.
+// On the Products page (`page`) the same carousel fills the screen, its title is the page's own,
+// and the product changes only when the visitor chooses. There each card also carries the
+// product's sections: a row of tabs beside its name, and the section chosen takes the place of the
+// film and the lines.
 
 // The Details Vault's arrow, twice in each button for its clipped swap on hover.
 const vaultArrow = (
@@ -109,25 +115,81 @@ const landing = 700;
 // A hyphenated word stays on one line ("relationship-led"); the wording is unchanged.
 const unbroken = (line: string) => line.replace(/(\p{L})-(\p{L})/gu, "$1‑$2");
 
-function copy(product: Product, heading: boolean) {
-  const Name = heading ? "h3" : "p";
+export type ProductLink = { label: string; href: string };
+// A section of a product's details: the tab's words and what the card shows when it is chosen.
+// `side`: a section of words alone, which reads in the lines' place with the film still beside it.
+export type ProductSection = { id: string; label: string; panel: ReactNode; side?: boolean };
+// The first tab: the card as the homepage shows it, film and lines.
+const overview = "overview";
+
+function naming(product: Product, heading: "h2" | "h3" | false) {
+  const Name = heading || "p";
   return (
     <>
       <Name className={`${s.heading} ${c.name}`}>{product.name}</Name>
       <p className={s.grey}>{product.category}</p>
-      <div className={`${s.chunks} ${c.lines}`}>
-        {product.lines.map((line) => (
-          <p key={line} className={line === product.accentLine ? c.accent : undefined}>
-            {unbroken(line)}
-          </p>
-        ))}
-      </div>
     </>
   );
 }
 
-export function SoftwareCarousel() {
+function lines(product: Product) {
+  return (
+    <div className={`${s.chunks} ${c.lines}`}>
+      {product.lines.map((line) => (
+        <p key={line} className={line === product.accentLine ? c.accent : undefined}>
+          {unbroken(line)}
+        </p>
+      ))}
+    </div>
+  );
+}
+
+function copy(product: Product, heading: "h2" | "h3" | false) {
+  return (
+    <>
+      {naming(product, heading)}
+      {lines(product)}
+    </>
+  );
+}
+
+// A tile's contents. With sections it is also the tabs' root, for every tile of the carousel, so
+// a tile keeps the same element as it moves between the middle and the sides.
+function Inner({
+  tabbed,
+  value,
+  onChange,
+  children,
+}: {
+  tabbed: boolean;
+  value: string;
+  onChange: (value: string) => void;
+  children: ReactNode;
+}) {
+  return tabbed ? (
+    <Tabs.Root className={c.inner} value={value} onValueChange={(next) => onChange(String(next))}>
+      {children}
+    </Tabs.Root>
+  ) : (
+    <div className={c.inner}>{children}</div>
+  );
+}
+
+export function SoftwareCarousel({
+  page = false,
+  links,
+  sections,
+  extras,
+}: {
+  page?: boolean;
+  links?: Record<string, ProductLink>;
+  sections?: Record<string, ProductSection[]>;
+  // What reads under a product's lines on its first view.
+  extras?: Record<string, ReactNode>;
+}) {
   const stage = useRef<HTMLDivElement>(null);
+  const tiles = useRef<Array<HTMLElement | null>>([]);
+  const roomy = useRef(true);
   const fill = useRef<Array<HTMLElement | null>>([]);
   const videos = useRef<Array<HTMLVideoElement | null>>([]);
   const landAt = useRef(0);
@@ -139,10 +201,14 @@ export function SoftwareCarousel() {
   const [inView, setInView] = useState(false);
   const [held, setHeld] = useState(false);
   // It moves on by itself, each film in turn, until the visitor chooses a product; then that film repeats.
-  const [auto, setAuto] = useState(true);
-  // Under 1200px there is one card and no side tiles, so nothing morphs: the cards cross-fade.
+  const [moves, setAuto] = useState(!page);
+  // Under 1200px there are no side tiles, so nothing morphs: the cards sit in a row, swiped sideways.
   const [wide, setWide] = useState(true);
+  // A swiped row never moves on by itself.
+  const auto = moves && wide;
   const [failed, setFailed] = useState(false);
+  // Which section of the product on show is open. A product always arrives on its film.
+  const [tab, setTab] = useState(overview);
 
   useEffect(() => {
     const element = stage.current;
@@ -158,6 +224,7 @@ export function SoftwareCarousel() {
       still.current = calm.matches;
       if (calm.matches) setHeld(true);
       setWide(room.matches);
+      roomy.current = room.matches;
     };
     sync();
     calm.addEventListener("change", sync);
@@ -169,10 +236,25 @@ export function SoftwareCarousel() {
     };
   }, []);
 
-  const playing = inView && !held;
+  // The film plays unless a section has taken its place.
+  const section = sections?.[products[active].id]?.find((part) => part.id === tab);
+  const playing = inView && !held && (!section || Boolean(section.side));
 
   const go = useCallback((index: number) => {
     const next = ((index % count) + count) % count;
+    // Swiped row: bring the card across; the row reports which card is on show once it arrives.
+    if (!roomy.current) {
+      const row = stage.current;
+      const tile = tiles.current[next];
+      if (row && tile) {
+        const start = parseFloat(getComputedStyle(row).paddingLeft) || 0;
+        row.scrollTo({
+          left: tile.offsetLeft - start,
+          behavior: still.current ? "auto" : "smooth",
+        });
+      }
+      return;
+    }
     setShown(([current, before]) => {
       if (next === current) return [current, before];
       landAt.current = performance.now() + landing;
@@ -181,7 +263,34 @@ export function SoftwareCarousel() {
       return [next, current];
     });
     setFailed(false);
+    setTab(overview);
   }, []);
+
+  // Swiped row: the card that fills the row is the product on show.
+  useEffect(() => {
+    if (wide) return;
+    const row = stage.current;
+    if (!row) return;
+    const seen = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const index = tiles.current.indexOf(entry.target as HTMLElement);
+          if (index < 0) return;
+          landAt.current = 0;
+          setShown(([current, before]) => {
+            if (index === current) return [current, before];
+            setTab(overview);
+            return [index, current];
+          });
+          setFailed(false);
+        });
+      },
+      { root: row, threshold: 0.6 },
+    );
+    tiles.current.forEach((tile) => tile && seen.observe(tile));
+    return () => seen.disconnect();
+  }, [wide]);
 
   // The film of the product on show plays; every other one is stopped.
   useEffect(() => {
@@ -247,20 +356,48 @@ export function SoftwareCarousel() {
     } else setHeld(true);
   };
 
+  const Title = page ? "h1" : "h2";
+  // Which product, and how far through its film. On the Products page's wide layout the markers
+  // sit in the title's row beside the arrows, so the card has the whole height under it.
+  const markers = (
+        <div className={c.dots}>
+          {products.map((product, index) => (
+            <button
+              key={product.id}
+              type="button"
+              className={c.dot}
+              data-on={index === active ? "true" : "false"}
+              aria-label={`Show ${product.name}`}
+              aria-current={index === active}
+              onClick={() => show(index)}
+            >
+              <i
+                aria-hidden="true"
+                ref={(element) => {
+                  fill.current[index] = element;
+                }}
+              />
+            </button>
+          ))}
+        </div>
+  );
+  const linkOf = (product: Product) => links?.[product.id] ?? product.link;
+
   return (
     <section
-      className={`${s.section} ${s.soft}`}
+      className={`${s.section} ${s.soft} ${page ? c.page : ""}`}
       id="software"
       aria-roledescription="carousel"
       aria-labelledby="software-title"
     >
       <div className={s.frame}>
-        <header className={o.head}>
-          <h2 className={s.title} id="software-title" data-hn-wipe>
+        <header className={`${o.head} ${c.head}`}>
+          <Title className={s.title} id="software-title" data-hn-wipe>
             Our software
             <i className={s.mark} aria-hidden="true" />
-          </h2>
-          <div className={o.controls}>
+          </Title>
+          <div className={`${o.controls} ${c.controls}`}>
+            {page && wide ? markers : null}
             <button
               type="button"
               className={o.control}
@@ -275,6 +412,7 @@ export function SoftwareCarousel() {
               type="button"
               className={o.control}
               data-previous
+              data-step
               aria-label="Previous product"
               onClick={() => show(active - 1)}
             >
@@ -286,6 +424,7 @@ export function SoftwareCarousel() {
             <button
               type="button"
               className={o.control}
+              data-step
               aria-label="Next product"
               onClick={() => show(active + 1)}
             >
@@ -296,38 +435,78 @@ export function SoftwareCarousel() {
             </button>
           </div>
         </header>
+      </div>
 
+      <div className={page ? c.bleed : s.frame}>
         <MotionConfig reducedMotion="user">
           <div className={c.stage} ref={stage} data-hn-fade>
             {/* Holds the stage at the height of the longest product, so nothing below moves when the product changes. */}
             <div className={c.sizer} aria-hidden="true" inert data-nosnippet="">
-              {products.map((product) => (
-                <div key={product.id} className={c.tile} data-full="true">
-                  <div className={c.inner}>
-                    <div className={c.media} />
-                    <div className={c.copy}>{copy(product, false)}</div>
-                    <div className={`${s.cardAction} ${c.action}`}>
-                      <span>{product.link.label}</span>
-                      {linkArrow}
+              {products.map((product) => {
+                const parts = sections?.[product.id] ?? [];
+                return (
+                  <div key={product.id} className={c.tile} data-full="true">
+                    <div className={c.inner}>
+                      <div className={c.media} />
+                      {parts.length ? (
+                        <>
+                          <div className={c.top}>{naming(product, false)}</div>
+                          <div className={c.tabs}>
+                            <div className={c.tabList}>
+                              <span className={c.tab}>Overview</span>
+                              {parts.map((part) => (
+                                <span key={part.id} className={c.tab}>
+                                  {part.label}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                          <div className={c.copy}>
+                            {lines(product)}
+                            {extras?.[product.id]}
+                          </div>
+                          <div className={c.panels}>
+                            {parts.map((part) => (
+                              <div key={part.id} className={c.panel} data-side={part.side ? "true" : undefined}>
+                                {part.panel}
+                              </div>
+                            ))}
+                          </div>
+                        </>
+                      ) : (
+                        <div className={c.copy}>{copy(product, false)}</div>
+                      )}
+                      <div className={`${s.cardAction} ${c.action}`}>
+                        <span>{linkOf(product).label}</span>
+                        {linkArrow}
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             {products.map((product, index) => {
               const slot = order[(index - active + count) % count];
               const live = index === active;
               const full = live || !wide;
+              const parts = sections?.[product.id] ?? [];
+              const tabbed = parts.length > 0;
+              const open = live ? tab : overview;
+              const opened = parts.find((part) => part.id === open);
               const { mp4, webm, poster } = film(product);
               return (
                 <motion.article
                   key={product.id}
+                  ref={(element) => {
+                    tiles.current[index] = element;
+                  }}
                   layout={wide}
                   transition={morph}
                   className={c.tile}
                   data-slot={slot}
                   data-full={full ? "true" : "false"}
+                  data-open={tabbed && full && opened ? (opened.side ? "side" : "section") : "film"}
                   // The one arriving in the middle passes over the one leaving it; the third crosses behind both.
                   style={{
                     zIndex: live ? 3 : index === previous ? 2 : 1,
@@ -341,7 +520,7 @@ export function SoftwareCarousel() {
                 >
                   <i className={c.shade} aria-hidden="true" />
                   {/* Clips to the tile while it resizes: text that has not been scaled never shows past its edge. */}
-                  <div className={c.inner}>
+                  <Inner tabbed={tabbed} value={open} onChange={setTab}>
                     <motion.div
                       layout={wide}
                       transition={morph}
@@ -400,7 +579,14 @@ export function SoftwareCarousel() {
                           animate={arrive}
                           exit={leave}
                         >
-                          {copy(product, true)}
+                          {tabbed ? (
+                            <>
+                              {lines(product)}
+                              {extras?.[product.id]}
+                            </>
+                          ) : (
+                            copy(product, page ? "h2" : "h3")
+                          )}
                         </motion.div>
                       ) : (
                         <motion.div
@@ -416,18 +602,73 @@ export function SoftwareCarousel() {
                           <span className={s.grey}>{product.category}</span>
                         </motion.div>
                       )}
+                      {full && tabbed ? (
+                        <motion.div
+                          key="top"
+                          layout={wide ? "position" : false}
+                          transition={morph}
+                          className={c.top}
+                          initial={{ opacity: 0 }}
+                          animate={arrive}
+                          exit={leave}
+                        >
+                          {naming(product, "h2")}
+                        </motion.div>
+                      ) : null}
+                      {full && tabbed ? (
+                        <motion.div
+                          key="tabs"
+                          layout={wide ? "position" : false}
+                          transition={morph}
+                          className={c.tabs}
+                          initial={{ opacity: 0 }}
+                          animate={arrive}
+                          exit={leave}
+                        >
+                          <Tabs.List className={c.tabList} aria-label={`${product.name}: sections`}>
+                            <Tabs.Tab value={overview} className={c.tab}>
+                              Overview
+                            </Tabs.Tab>
+                            {parts.map((part) => (
+                              <Tabs.Tab key={part.id} value={part.id} className={c.tab}>
+                                {part.label}
+                              </Tabs.Tab>
+                            ))}
+                          </Tabs.List>
+                        </motion.div>
+                      ) : null}
+                      {full && tabbed ? (
+                        <motion.div
+                          key="panels"
+                          className={c.panels}
+                          initial={{ opacity: 0 }}
+                          animate={arrive}
+                          exit={gone}
+                        >
+                          {parts.map((part) => (
+                            <Tabs.Panel
+                              key={part.id}
+                              value={part.id}
+                              className={c.panel}
+                              data-side={part.side ? "true" : undefined}
+                            >
+                              {part.panel}
+                            </Tabs.Panel>
+                          ))}
+                        </motion.div>
+                      ) : null}
                       {full ? (
                         <motion.a
                           key="action"
                           layout={wide ? "position" : false}
                           transition={morph}
                           className={`${s.cardAction} ${c.action}`}
-                          href={product.link.href}
+                          href={linkOf(product).href}
                           initial={{ opacity: 0 }}
                           animate={arrive}
                           exit={gone}
                         >
-                          <span>{product.link.label}</span>
+                          <span>{linkOf(product).label}</span>
                           {linkArrow}
                         </motion.a>
                       ) : (
@@ -441,33 +682,14 @@ export function SoftwareCarousel() {
                         />
                       )}
                     </AnimatePresence>
-                  </div>
+                  </Inner>
                 </motion.article>
               );
             })}
           </div>
         </MotionConfig>
 
-        <div className={c.dots}>
-          {products.map((product, index) => (
-            <button
-              key={product.id}
-              type="button"
-              className={c.dot}
-              data-on={index === active ? "true" : "false"}
-              aria-label={`Show ${product.name}`}
-              aria-current={index === active}
-              onClick={() => show(index)}
-            >
-              <i
-                aria-hidden="true"
-                ref={(element) => {
-                  fill.current[index] = element;
-                }}
-              />
-            </button>
-          ))}
-        </div>
+        {page && wide ? null : markers}
       </div>
     </section>
   );

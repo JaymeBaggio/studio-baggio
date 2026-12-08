@@ -1,0 +1,173 @@
+/* The Products page: what each product's card shows when one of its sections is chosen. Tokens come
+   from .page in home-next.module.css: text 24/32 and 16/24; spacings 8, 24, 48; blue as an accent
+   only. A part with both text and something to show sets its text on the left and what it shows
+   on the right; the rest sit two to a panel. The card is paper, so the boxes inside it are soft
+   grey, with no line round any of them. */
+.panel {
+  display: grid;
+  gap: var(--hn-around);
+  min-width: 0;
+}
+
+/* Under the card's lines on its first view. */
+.first.first {
+  margin-top: var(--hn-around);
+}
+
+/* Words beside the film: one column, each part under the last. */
+.panel[data-kind="film"] {
+  gap: var(--hn-around);
+}
+
+/* Two or more parts down the right of a section. */
+.column {
+  display: grid;
+  gap: var(--hn-around);
+  align-content: start;
+  min-width: 0;
+}
+
+/* The product's one-line summary opens its first section, one size up. */
+.lead {
+  max-width: 960px;
+  text-wrap: balance;
+}
+
+.band {
+  display: grid;
+  gap: var(--hn-around) var(--hn-title);
+  align-items: start;
+}
+
+/* A part's heading sits close to the words it names. */
+.title {
+  margin-bottom: calc(var(--hn-in) - var(--hn-around));
+  font-weight: 700;
+}
+
+.prose {
+  display: grid;
+  gap: var(--hn-around);
+  align-content: start;
+  min-width: 0;
+}
+
+.prose > p {
+  max-width: 720px;
+  text-wrap: pretty;
+}
+
+/* A part's concluding line carries the accent: bold and blue. */
+.prose > .conclusion {
+  font-weight: 700;
+  color: var(--hn-blue);
+}
+
+.part {
+  display: grid;
+  gap: var(--hn-around);
+  align-content: start;
+  min-width: 0;
+}
+
+.stats,
+.features,
+.voices {
+  display: grid;
+  gap: var(--hn-around);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hn-in);
+  padding: var(--hn-around);
+  background: var(--hn-soft);
+}
+
+.card p {
+  text-wrap: pretty;
+}
+
+/* A figure: the number large, its sentence directly under it. */
+.figure {
+  font-size: 64px;
+  line-height: 64px;
+  font-variant-numeric: tabular-nums;
+}
+
+.name {
+  font-weight: 700;
+}
+
+.points.points {
+  margin-top: 0;
+  max-width: 720px;
+}
+
+.voices blockquote {
+  margin: 0;
+}
+
+/* The publications' own marks, in their real colours, at about text height, straight on the band. */
+.press {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hn-around) var(--hn-title);
+}
+
+/* Logos stand a full step clear of their heading. */
+.title + .press {
+  margin-top: calc(var(--hn-around) - var(--hn-in));
+}
+
+/* Beside the film the column is narrow: lines fill it. */
+.panel[data-kind="film"] p {
+  text-wrap: wrap;
+}
+
+.press a {
+  display: block;
+  transition: opacity 160ms ease;
+}
+
+.press img {
+  display: block;
+  width: auto;
+  mix-blend-mode: multiply;
+}
+
+.press a:focus-visible {
+  outline: none;
+  box-shadow: 0 3px 0 var(--hn-blue);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .press a:hover {
+    opacity: 0.6;
+  }
+}
+
+@media (min-width: 700px) {
+  .stats,
+  .features,
+  .voices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .band[data-kind="figures"] {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .band[data-kind="features"] {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+  }
+  .band[data-kind="pair"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

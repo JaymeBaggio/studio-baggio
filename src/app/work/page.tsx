@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { PageReveals } from "@/components/page-reveals";
-import { ProductsPageShowcase } from "@/components/products-page-showcase";
+import { ProductsNext } from "@/components/products-next/products-next";
 import { metadata as siteMetadata } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 import { BreadcrumbSchema } from "@/components/breadcrumb-schema";
@@ -11,8 +10,7 @@ export default function WorkPage() {
   return (
     <>
       <BreadcrumbSchema items={[{ name: "Products", path: "/work" }]} />
-      <PageReveals />
-      <ProductsPageShowcase />
+      <ProductsNext />
     </>
   );
 }

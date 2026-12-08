@@ -6,8 +6,8 @@ const studioEmail = "jayme@studiobaggio.ai";
 export function buildEnquiryConfirmationEmail(
   name: ContactFormValues["name"],
   lines: { first: string; second: string } = {
-    first: "We have received your details and will review the opportunity you shared.",
-    second: "We will be in touch to arrange next steps."
+    first: "We have received your details and will be in touch to arrange next steps.",
+    second: ""
   }
 ) {
   const firstName = name.trim().split(/\s+/)[0] || "there";
@@ -18,9 +18,9 @@ export function buildEnquiryConfirmationEmail(
     "Thank you for your enquiry.",
     "",
     lines.first,
-    lines.second,
+    ...(lines.second ? [lines.second] : []),
     "",
-    "While we review it, you can find out more about Studio Baggio and the systems we build:",
+    "You can find out more about Studio Baggio and the systems we build:",
     siteUrl,
     "",
     "STUDIO BAGGIO.AI",
@@ -49,14 +49,17 @@ export function buildEnquiryConfirmationEmail(
 
                 <h1 style="font-family:Aileron, Arial, Helvetica, sans-serif; font-size:34px; line-height:1.18; font-weight:400; margin:0 0 24px 0; letter-spacing:0; color:#111111;">Thank you for your enquiry.</h1>
 
-                <p style="font-family:Aileron, Arial, Helvetica, sans-serif; font-size:17px; line-height:1.55; font-weight:400; color:#4a4a4a; margin:0 0 20px 0; max-width:500px;">${lines.first}</p>
-
+                <p style="font-family:Aileron, Arial, Helvetica, sans-serif; font-size:17px; line-height:1.55; font-weight:400; color:#4a4a4a; margin:0 0 ${lines.second ? "20px" : "34px"} 0; max-width:500px;">${lines.first}</p>
+${
+  lines.second
+    ? `
                 <p style="font-family:Aileron, Arial, Helvetica, sans-serif; font-size:17px; line-height:1.55; font-weight:400; color:#4a4a4a; margin:0 0 34px 0; max-width:500px;">${lines.second}</p>
-
+`
+    : ""
+}
                 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f7f9ff; border-left:3px solid #2f66f6; margin:0 0 36px 0;">
                   <tr>
                     <td style="padding:22px 24px; font-family:Aileron, Arial, Helvetica, sans-serif;">
-                      <div style="font-size:13px; line-height:1; letter-spacing:4px; text-transform:uppercase; color:#8f8f8f; margin:0 0 14px 0;">While we review it</div>
                       <p style="font-size:16px; line-height:1.55; color:#333333; margin:0 0 16px 0; max-width:450px;">You can find out more about Studio Baggio and the systems we build.</p>
                       <a href="${siteUrl}" style="display:inline-block; color:#2f66f6; font-size:13px; line-height:1; letter-spacing:3.2px; text-transform:uppercase; text-decoration:none; font-weight:700;">Find out more &#8594;</a>
                     </td>
