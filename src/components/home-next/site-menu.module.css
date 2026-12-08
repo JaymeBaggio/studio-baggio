@@ -1,17 +1,18 @@
-/* The menu control and its panel. The panel is the call panel's (same surface, same growth out of
-   the control that was pressed, same sheet on a phone); this file adds the control and the rows. */
+/* The "Menu" button and its panel. */
 
-/* The control: two lines and the word, in the button's lettering. No box and no line round it.
-   Under the cursor it turns blue; open, its two lines cross. */
+/* The button: two lines and the word, in the call button's lettering, on a soft grey fill. It is
+   the quiet partner of the one black button: same height, same padding, no line round it.
+   Under the cursor the fill deepens; pressed, it gives a little. */
 .control {
   appearance: none;
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  min-height: 44px;
-  padding: 0;
+  min-height: 40px;
+  padding: var(--hn-in) var(--hn-around);
   border: 0;
-  background: none;
+  background: #ececec;
   color: var(--hn-ink);
   font: inherit;
   font-size: var(--hn-text);
@@ -23,7 +24,13 @@
   white-space: nowrap;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: color 160ms ease;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 1px 2px rgba(17, 17, 17, 0.1);
+  transition:
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 160ms ease,
+    box-shadow 160ms ease;
 }
 
 .lines {
@@ -52,73 +59,176 @@
   top: 9px;
 }
 
-.control[aria-expanded="true"] .lines::before {
+.control[aria-expanded="true"] .lines::before,
+.shut .lines::before {
   transform: translateY(4px) rotate(45deg);
 }
 
-.control[aria-expanded="true"] .lines::after {
+.control[aria-expanded="true"] .lines::after,
+.shut .lines::after {
   transform: translateY(-4px) rotate(-45deg);
 }
 
-.control[aria-expanded="true"],
+/* Keyboard focus: a blue line along the foot of the button, as on the call button. No ring. */
 .control:focus-visible {
   outline: none;
-  color: var(--hn-blue);
+  box-shadow:
+    inset 0 -3px 0 var(--hn-blue),
+    0 1px 2px rgba(17, 17, 17, 0.1);
 }
 
-.control:active .lines {
-  transform: scale(0.94);
+.control:active {
+  transform: scale(0.97);
+  background: #dedede;
+  box-shadow: inset 0 1px 3px rgba(17, 17, 17, 0.18);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .control:hover {
-    color: var(--hn-blue);
+    background: #e2e2e2;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      0 2px 3px rgba(17, 17, 17, 0.12),
+      0 8px 16px -10px rgba(17, 17, 17, 0.3);
   }
 }
 
-/* The links along the top (1200px and wider). Plain words at the reading size; one soft blue shade
-   glides to the link under the cursor. No line under or round anything, and nothing shifts: each
-   link already holds the width of its bold form. */
-.nav {
-  position: relative;
-  display: none;
-  align-items: center;
+/* In the opening it sits at the left edge, level with the call button at the right. */
+.inHero {
+  position: absolute;
+  left: var(--hn-edge);
+  top: clamp(84px, 13vh, 104px);
 }
 
-.navLink {
+/* In the bar it comes first, before the wordmark. */
+.barStart {
+  display: flex;
+  align-items: center;
+  gap: var(--hn-around);
+}
+
+/* The panel is glass: the page shows through it, softened, so it never blocks what is behind.
+   The class is doubled to stay ahead of the call panel's surface whatever order the two
+   stylesheets load in. */
+.pop.pop,
+.sheet.sheet {
+  background: rgba(255, 255, 255, 0.8);
+  -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  backdrop-filter: blur(28px) saturate(1.6);
+  box-shadow:
+    0 1px 2px rgba(17, 17, 17, 0.08),
+    0 16px 40px -12px rgba(17, 17, 17, 0.28);
+}
+
+/* It grows out of the button: at the start it is clipped to the button's own shape, then opens
+   down and to the right. Closing, it draws back into the button, faster. Nothing is scaled, so the
+   words inside never stretch. The clip at rest sits outside the panel to leave room for its shadow. */
+.pop.pop {
+  width: min(256px, var(--available-width));
+  padding: var(--hn-in);
+  overflow: visible;
+  opacity: 1;
+  transform: none;
+  clip-path: inset(-64px);
+  transition:
+    clip-path 300ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 120ms ease;
+}
+
+.pop.pop[data-starting-style],
+.pop.pop[data-ending-style] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(var(--hn-in) calc(100% - var(--hn-in) - var(--menu-w)) calc(100% - var(--hn-in) - var(--menu-h)) var(--hn-in));
+}
+
+.pop.pop[data-ending-style] {
+  transition-duration: 180ms, 120ms;
+}
+
+/* "Close" stands exactly where "Menu" stood: the same button, the same size, its lines crossed. */
+.shut {
+  width: var(--menu-w);
+  height: var(--menu-h);
+  justify-content: flex-start;
+}
+
+.pop[data-starting-style] .shut .lines::before,
+.pop[data-starting-style] .shut .lines::after,
+.pop[data-ending-style] .shut .lines::before,
+.pop[data-ending-style] .shut .lines::after {
+  transform: none;
+}
+
+/* The two words share one place; one fades into the other. */
+.swap {
+  display: inline-grid;
+}
+
+.swap > span {
+  grid-area: 1 / 1;
+  transition:
+    opacity 180ms ease,
+    filter 180ms ease;
+}
+
+.was {
+  opacity: 0;
+  filter: blur(2px);
+}
+
+.pop[data-starting-style] .was,
+.pop[data-ending-style] .was {
+  opacity: 1;
+  filter: none;
+}
+
+.pop[data-starting-style] .now,
+.pop[data-ending-style] .now {
+  opacity: 0;
+  filter: blur(2px);
+}
+
+/* The links. Plain words on the glass, no box of their own (one clear surface, never two stacked).
+   One soft blue shade glides to the link under the cursor or the keyboard and its words go bold;
+   the words themselves never move. No line round anything and no arrow. */
+.list {
+  position: relative;
+  display: grid;
+  padding: var(--hn-in);
+}
+
+.pop .list {
+  padding: 0;
+  margin-top: var(--hn-in);
+}
+
+.row {
   position: relative;
   z-index: 1;
-  display: inline-flex;
-  flex-direction: column;
+  display: flex;
   align-items: center;
-  justify-content: center;
-  min-height: 40px;
-  padding: 0 12px;
+  min-height: 44px;
+  padding: 0 var(--hn-around);
   color: var(--hn-ink);
-  font-size: var(--hn-text);
-  line-height: var(--hn-text-line);
   text-decoration: none;
-  white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
 }
 
-.navLink::after {
-  content: attr(data-label);
-  height: 0;
-  overflow: hidden;
-  visibility: hidden;
-  font-weight: 700;
-  pointer-events: none;
+.pop .row {
+  min-height: 48px;
+  font-size: var(--hn-heading);
+  line-height: var(--hn-heading-line);
 }
 
-.navLink[aria-current="page"],
-.navLink:focus-visible {
+.row[aria-current="page"],
+.row:focus-visible {
   outline: none;
   font-weight: 700;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .navLink:hover {
+  .row:hover {
     font-weight: 700;
   }
 }
@@ -127,8 +237,8 @@
   position: absolute;
   left: 0;
   top: 0;
-  height: 100%;
-  width: 0;
+  width: 100%;
+  height: 0;
   background: linear-gradient(
     90deg,
     color-mix(in srgb, var(--hn-blue) 20%, transparent),
@@ -137,133 +247,13 @@
   opacity: 0;
   pointer-events: none;
   transition:
-    transform 260ms cubic-bezier(0.23, 1, 0.32, 1),
-    width 260ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 240ms cubic-bezier(0.23, 1, 0.32, 1),
+    height 240ms cubic-bezier(0.23, 1, 0.32, 1),
     opacity 160ms ease;
 }
 
-.nav[data-live="true"] .shade {
+.list[data-live="true"] .shade {
   opacity: 1;
-}
-
-/* In the opening the links start on the left edge, level with the button at the right. */
-.navInHero {
-  position: absolute;
-  left: calc(var(--hn-edge) - 12px);
-  top: clamp(84px, 13vh, 104px);
-}
-
-@media (min-width: 1200px) {
-  .nav {
-    display: flex;
-  }
-  .control.control {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .shade {
-    transition: opacity 160ms ease;
-  }
-}
-
-/* Below 1200px the links sit behind the control. In the opening it sits at the left edge, level
-   with the button at the right. */
-.inHero {
-  position: absolute;
-  left: var(--hn-edge);
-  top: calc(clamp(84px, 13vh, 104px) - 2px);
-}
-
-/* In the bar it sits beside the button. */
-.barActions {
-  display: flex;
-  align-items: center;
-  gap: var(--hn-title);
-}
-
-/* The panel is glass: the page shows through it, softened, so it never blocks what is behind.
-   Narrow, holding only the rows. The class is doubled to stay ahead of the call panel's surface
-   whatever order the two stylesheets load in. */
-.pop.pop,
-.sheet.sheet {
-  background: rgba(255, 255, 255, 0.66);
-  -webkit-backdrop-filter: blur(22px) saturate(1.6);
-  backdrop-filter: blur(22px) saturate(1.6);
-  box-shadow:
-    0 1px 2px rgba(17, 17, 17, 0.08),
-    0 16px 40px -12px rgba(17, 17, 17, 0.28);
-}
-
-.pop.pop {
-  width: min(232px, var(--available-width));
-  padding: var(--hn-in);
-}
-
-.list {
-  display: grid;
-  padding: var(--hn-in);
-}
-
-.pop .list {
-  padding: 0;
-}
-
-/* A row is plain words on the glass, no box of its own (one clear surface, never two stacked).
-   Under the cursor the call panel's soft blue shade comes over it and its words go bold; the page
-   you are on holds the shade. No line round it and no arrow. */
-.row {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 16px;
-  color: var(--hn-ink);
-  text-decoration: none;
-  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.row::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--hn-blue) 20%, transparent),
-    color-mix(in srgb, var(--hn-blue) 5%, transparent)
-  );
-  opacity: 0;
-  transition: opacity 160ms ease;
-}
-
-.row:focus-visible {
-  outline: none;
-  font-weight: 700;
-}
-
-.row:focus-visible::before,
-.row[aria-current="page"]::before {
-  opacity: 1;
-}
-
-.row[aria-current="page"] {
-  font-weight: 700;
-}
-
-.row:active {
-  transform: scale(0.98);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .row:hover {
-    font-weight: 700;
-  }
-  .row:hover::before {
-    opacity: 1;
-  }
 }
 
 /* Where the browser cannot blur what is behind, or the visitor has asked for less transparency,
@@ -284,7 +274,7 @@
   }
 }
 
-/* The rows arrive one after another as the panel opens. Opacity only. */
+/* The links arrive one after another as the panel opens. Opacity only. */
 @keyframes menuRow {
   from {
     opacity: 0;
@@ -293,8 +283,8 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .row {
-    animation: menuRow 260ms cubic-bezier(0.23, 1, 0.32, 1) both;
-    animation-delay: calc(60ms + var(--i, 0) * 35ms);
+    animation: menuRow 220ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation-delay: calc(50ms + var(--i, 0) * 30ms);
   }
 }
 
@@ -302,24 +292,35 @@
   .control,
   .lines::before,
   .lines::after,
-  .row,
-  .row::before {
+  .swap > span {
     transition: none;
   }
-}
-
-/* Tablets and phones: the opening's button moves below the words, so the control goes to the top
-   right, level with the wordmark. */
-@media (max-width: 899px) {
-  .inHero {
-    left: auto;
-    right: var(--hn-edge);
-    top: 50px;
+  .control:active {
+    transform: none;
+  }
+  .pop.pop {
+    transition: opacity 160ms ease;
+  }
+  .pop.pop[data-starting-style],
+  .pop.pop[data-ending-style] {
+    opacity: 0;
+    clip-path: inset(-64px);
+  }
+  .shade {
+    transition: opacity 160ms ease;
   }
 }
 
-/* Phones: the control is its two lines only, with a full thumb's target, at the right edge of the
-   bar after the button. The target reaches into the gutter so the lines themselves end on it. */
+/* Tablets and phones: the call button moves below the words, so the Menu button goes up to the
+   top left, level with the wordmark. */
+@media (max-width: 899px) {
+  .inHero {
+    top: 46px;
+  }
+}
+
+/* Phones: the button is its two lines only, with a full thumb's target and no fill. The target
+   reaches into the gutter so the lines themselves start on it. Its links come up as a sheet. */
 @media (max-width: 599px) {
   .word {
     position: absolute;
@@ -333,18 +334,27 @@
     justify-content: center;
     flex: none;
     width: 44px;
-    margin-right: -12px;
+    min-height: 44px;
+    padding: 0;
+    margin-left: -12px;
+    background: none;
+    box-shadow: none;
+  }
+  .control:active {
+    background: none;
+    box-shadow: none;
+  }
+  .control:focus-visible {
+    color: var(--hn-blue);
+    box-shadow: none;
   }
   .inHero {
-    right: var(--hn-edge);
+    top: 50px;
   }
-  .barActions {
+  .barStart {
     gap: 4px;
   }
-  .barActions .control {
-    order: 2;
-  }
-  .barActions > a:last-child {
+  .barCall.barCall {
     max-width: calc(100vw - 214px);
   }
   .row {
@@ -352,9 +362,10 @@
   }
 }
 
-/* The narrower phones: the button gives up a little side padding so its words stay on two lines. */
+/* The narrower phones: the call button gives up a little side padding so its words stay on two
+   lines. */
 @media (max-width: 374px) {
-  .barActions > a:last-child {
+  .barCall.barCall {
     padding-inline: 6px;
   }
 }

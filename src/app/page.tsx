@@ -5,7 +5,7 @@ import { HomeNextMotion } from "@/components/home-next/home-next-motion";
 import { HowWeWork } from "@/components/home-next/how-we-work";
 import { SoftwareCarousel } from "@/components/home-next/software-carousel";
 import { EnquireDrawer } from "@/components/home-next/enquire-drawer";
-import { MenuControl, NavRow, SiteMenu } from "@/components/home-next/site-menu";
+import { MenuControl, SiteMenu } from "@/components/home-next/site-menu";
 import { PressStrip } from "@/components/home-next/press-strip";
 import s from "@/components/home-next/home-next.module.css";
 import m from "@/components/home-next/site-menu.module.css";
@@ -175,23 +175,22 @@ export default function HomeNextPage() {
       </a>
 
       <div className={s.bar} data-hn-bar>
-        <a
-          className={s.wordmark}
-          href="#top"
-          aria-label="Studio Baggio, top of page"
-        >
-          STUDIO BAGGIO
-          <i aria-hidden="true" />
-        </a>
-        <div className={m.barActions}>
-          <NavRow links={footerLinks} />
+        <div className={m.barStart}>
           <MenuControl />
-          <a className={s.button} href={enquireHref}>
-            <span className={s.buttonLabel}>
-              <span>{actionLabel}</span>
-            </span>
+          <a
+            className={s.wordmark}
+            href="#top"
+            aria-label="Studio Baggio, top of page"
+          >
+            STUDIO BAGGIO
+            <i aria-hidden="true" />
           </a>
         </div>
+        <a className={`${s.button} ${m.barCall}`} href={enquireHref}>
+          <span className={s.buttonLabel}>
+            <span>{actionLabel}</span>
+          </span>
+        </a>
       </div>
 
       <header className={s.hero} id="top" data-hn-hero>
@@ -203,7 +202,6 @@ export default function HomeNextPage() {
           STUDIO BAGGIO
           <i aria-hidden="true" />
         </a>
-        <NavRow links={footerLinks} className={`${m.navInHero} ${s.enter}`} />
         <MenuControl className={`${m.inHero} ${s.enter}`} />
         <a
           className={`${s.button} ${s.heroAction} ${s.enter}`}
