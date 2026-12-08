@@ -40,6 +40,84 @@ export function MenuControl({ className = "" }: { className?: string }) {
   );
 }
 
+// The pages as a row of quiet words in the top bar, as the site's first bar had them. Wide screens
+// only; narrower ones keep the Menu button, whose list starts with Home.
+export function MenuRow({ links, current, className = "" }: { links: MenuLink[]; current?: string; className?: string }) {
+  const row = useRef<HTMLElement | null>(null);
+
+  // With a mouse, the word under the cursor leans a little towards it and eases back when the cursor
+  // moves on. Only that one word leans, by a few pixels, on its own `translate`, so its neighbours
+  // stay where they are. Touch screens and reduced motion get none of it.
+  useEffect(() => {
+    const nav = row.current;
+    if (!nav) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const words = Array.from(nav.querySelectorAll<HTMLElement>("a"));
+    const at = new Map(words.map((word) => [word, { x: 0, y: 0 }]));
+    let px = -1e5;
+    let py = -1e5;
+    let frame = 0;
+    const tick = () => {
+      frame = 0;
+      let moving = false;
+      words.forEach((word) => {
+        const now = at.get(word)!;
+        const r = word.getBoundingClientRect();
+        if (!r.width) return;
+        const dx = px - (r.left - now.x + r.width / 2);
+        const dy = py - (r.top - now.y + r.height / 2);
+        const over = Math.abs(dx) <= r.width / 2 && Math.abs(dy) <= r.height / 2;
+        const tx = over ? (dx / (r.width / 2)) * 4 : 0;
+        const ty = over ? (dy / (r.height / 2)) * 3 : 0;
+        if (!over && !now.x && !now.y) return;
+        now.x += (tx - now.x) * 0.18;
+        now.y += (ty - now.y) * 0.18;
+        if (Math.abs(tx - now.x) < 0.05 && Math.abs(ty - now.y) < 0.05) {
+          now.x = tx;
+          now.y = ty;
+        } else {
+          moving = true;
+        }
+        word.style.translate = now.x || now.y ? `${now.x.toFixed(2)}px ${now.y.toFixed(2)}px` : "";
+      });
+      if (moving) frame = requestAnimationFrame(tick);
+    };
+    const wake = () => {
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      px = event.clientX;
+      py = event.clientY;
+      wake();
+    };
+    const onLeave = () => {
+      px = -1e5;
+      py = -1e5;
+      wake();
+    };
+    nav.addEventListener("pointermove", onMove, { passive: true });
+    nav.addEventListener("pointerleave", onLeave);
+    return () => {
+      nav.removeEventListener("pointermove", onMove);
+      nav.removeEventListener("pointerleave", onLeave);
+      cancelAnimationFrame(frame);
+      words.forEach((word) => (word.style.translate = ""));
+    };
+  }, []);
+
+  return (
+    <nav ref={row} className={`${m.words} ${className}`} aria-label="Primary">
+      {links.map((link) => (
+        <a key={link.label} className={m.wordLink} href={link.href} aria-current={link.href === current ? "page" : undefined}>
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  );
+}
+
 // The links. One soft shade glides to whichever link the cursor or the keyboard is on; the links
 // themselves never move.
 function Links({ links, current, onPick }: { links: MenuLink[]; current?: string; onPick: () => void }) {
@@ -98,7 +176,7 @@ function Links({ links, current, onPick }: { links: MenuLink[]; current?: string
 
 type Spot = { rect: DOMRect; width: number; height: number };
 
-export function SiteMenu({ links, current }: { links: MenuLink[]; current?: string }) {
+export function SiteMenu({ links, current, home = "/" }: { links: MenuLink[]; current?: string; home?: string }) {
   const [open, setOpen] = useState(false);
   const [spot, setSpot] = useState<Spot | null>(null);
   const from = useRef<HTMLElement | null>(null);
@@ -179,7 +257,7 @@ export function SiteMenu({ links, current }: { links: MenuLink[]; current?: stri
     };
   }, [change]);
 
-  const list = <Links links={links} current={current} onPick={() => change(false)} />;
+  const list = <Links links={[{ label: "Home", href: home }, ...links]} current={current} onPick={() => change(false)} />;
 
   if (phone) {
     return (

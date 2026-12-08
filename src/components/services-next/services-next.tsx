@@ -5,7 +5,7 @@ import { footer, servicesPage } from "@/content/site";
 import { FaqSchema } from "@/components/faq-schema";
 import { HomeNextMotion } from "@/components/home-next/home-next-motion";
 import { EnquireDrawer } from "@/components/home-next/enquire-drawer";
-import { MenuControl, SiteMenu } from "@/components/home-next/site-menu";
+import { MenuControl, MenuRow, SiteMenu } from "@/components/home-next/site-menu";
 import m from "@/components/home-next/site-menu.module.css";
 import { HowWeWork } from "@/components/home-next/how-we-work";
 import { PressStrip } from "@/components/home-next/press-strip";
@@ -310,6 +310,7 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
             <i aria-hidden="true" />
           </a>
         </div>
+        <MenuRow links={footerLinks} current="/services" />
         <a className={`${s.button} ${m.barCall}`} href={enquireHref}>
           <span className={s.buttonLabel}>
             <span>{actionLabel}</span>
@@ -318,12 +319,24 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
       </div>
 
       <header className={s.hero} id="top" data-hn-hero>
-        <a className={`${s.wordmark} ${s.wordmarkLarge} ${s.enter}`} href="/" aria-label="Studio Baggio, home">
+        <a className={`${s.wordmark} ${s.wordmarkLarge} ${s.enter} ${m.wideGhost}`} href="/" aria-label="Studio Baggio, home">
           STUDIO BAGGIO
           <i aria-hidden="true" />
         </a>
         <MenuControl className={`${m.inHero} ${s.enter}`} />
-        <a className={`${s.button} ${s.heroAction} ${s.enter}`} href={enquireHref}>
+        <div className={`${m.heroRow} ${s.enter}`}>
+          <a className={s.wordmark} href="/" aria-label="Studio Baggio, home">
+            STUDIO BAGGIO
+            <i aria-hidden="true" />
+          </a>
+          <MenuRow links={footerLinks} current="/services" />
+          <a className={s.button} href={enquireHref}>
+            <span className={s.buttonLabel}>
+              <span>{actionLabel}</span>
+            </span>
+          </a>
+        </div>
+        <a className={`${s.button} ${s.heroAction} ${s.enter} ${m.wideHide}`} href={enquireHref}>
           <span className={s.buttonLabel}>
             <span>{actionLabel}</span>
           </span>

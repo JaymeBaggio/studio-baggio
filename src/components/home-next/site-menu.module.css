@@ -189,9 +189,9 @@
   filter: blur(2px);
 }
 
-/* The links. Plain words on the glass, no box of their own (one clear surface, never two stacked).
-   One soft blue shade glides to the link under the cursor or the keyboard and its words go bold;
-   the words themselves never move. No line round anything and no arrow. */
+/* The links. Plain grey words on the glass, no box of their own (one clear surface, never two
+   stacked). One soft grey shade glides to the link under the cursor or the keyboard and its words
+   darken; the words themselves never move. No line round anything and no arrow. */
 .list {
   position: relative;
   display: grid;
@@ -215,21 +215,20 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.pop .row {
-  min-height: 48px;
-  font-size: var(--hn-heading);
-  line-height: var(--hn-heading-line);
+.row {
+  color: var(--hn-grey);
+  transition: color 160ms ease;
 }
 
 .row[aria-current="page"],
 .row:focus-visible {
   outline: none;
-  font-weight: 700;
+  color: var(--hn-ink);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .row:hover {
-    font-weight: 700;
+    color: var(--hn-ink);
   }
 }
 
@@ -239,11 +238,7 @@
   top: 0;
   width: 100%;
   height: 0;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--hn-blue) 20%, transparent),
-    color-mix(in srgb, var(--hn-blue) 5%, transparent)
-  );
+  background: rgba(17, 17, 17, 0.06);
   opacity: 0;
   pointer-events: none;
   transition:
@@ -254,6 +249,79 @@
 
 .list[data-live="true"] .shade {
   opacity: 1;
+}
+
+/* The pages as a row of words in the bar: small capitals in grey, black under the cursor and for
+   the page that is open. Each word's target reaches half way to the next, the word under the cursor
+   leans a little towards it, and a pressed word gives slightly. Wide screens only; below that the Menu button carries them. */
+.words,
+.heroRow {
+  display: none;
+}
+
+.wordLink {
+  padding: 12px;
+  color: #6b6b6b;
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 160ms ease,
+    scale 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.wordLink:active {
+  scale: 0.97;
+}
+
+.wordLink[aria-current="page"] {
+  color: var(--hn-ink);
+}
+
+.wordLink:focus-visible {
+  outline: none;
+  color: var(--hn-ink);
+  box-shadow: inset 0 -2px 0 var(--hn-blue);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wordLink:hover {
+    color: var(--hn-ink);
+  }
+}
+
+@media (min-width: 1320px) {
+  .words {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+  .control:not(.shut) {
+    display: none;
+  }
+  /* The opening carries the same single row as the bar: name, pages, the one action, at the same
+     places across the page, so the bar that follows on scroll lands exactly over it. The centred
+     name and the separate call button of the narrower opening stand down. */
+  .heroRow {
+    position: absolute;
+    left: var(--hn-edge);
+    right: var(--hn-edge);
+    top: clamp(84px, 13vh, 104px);
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .wideGhost.wideGhost {
+    visibility: hidden;
+  }
+  .wideHide.wideHide {
+    display: none;
+  }
 }
 
 /* Where the browser cannot blur what is behind, or the visitor has asked for less transparency,

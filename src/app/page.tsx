@@ -5,7 +5,7 @@ import { HomeNextMotion } from "@/components/home-next/home-next-motion";
 import { HowWeWork } from "@/components/home-next/how-we-work";
 import { SoftwareCarousel } from "@/components/home-next/software-carousel";
 import { EnquireDrawer } from "@/components/home-next/enquire-drawer";
-import { MenuControl, SiteMenu } from "@/components/home-next/site-menu";
+import { MenuControl, MenuRow, SiteMenu } from "@/components/home-next/site-menu";
 import { PressStrip } from "@/components/home-next/press-strip";
 import s from "@/components/home-next/home-next.module.css";
 import m from "@/components/home-next/site-menu.module.css";
@@ -169,7 +169,7 @@ export default function HomeNextPage() {
     <div className={s.page} data-home-next>
       <HomeNextMotion />
       <EnquireDrawer />
-      <SiteMenu links={footerLinks} />
+      <SiteMenu links={footerLinks} home="#top" />
       <a className={s.skip} href="#value">
         Skip to content
       </a>
@@ -186,6 +186,7 @@ export default function HomeNextPage() {
             <i aria-hidden="true" />
           </a>
         </div>
+        <MenuRow links={footerLinks} />
         <a className={`${s.button} ${m.barCall}`} href={enquireHref}>
           <span className={s.buttonLabel}>
             <span>{actionLabel}</span>
@@ -195,7 +196,7 @@ export default function HomeNextPage() {
 
       <header className={s.hero} id="top" data-hn-hero>
         <a
-          className={`${s.wordmark} ${s.wordmarkLarge} ${s.enter}`}
+          className={`${s.wordmark} ${s.wordmarkLarge} ${s.enter} ${m.wideGhost}`}
           href="#top"
           aria-label="Studio Baggio"
         >
@@ -203,8 +204,20 @@ export default function HomeNextPage() {
           <i aria-hidden="true" />
         </a>
         <MenuControl className={`${m.inHero} ${s.enter}`} />
+        <div className={`${m.heroRow} ${s.enter}`}>
+          <a className={s.wordmark} href="#top" aria-label="Studio Baggio">
+            STUDIO BAGGIO
+            <i aria-hidden="true" />
+          </a>
+          <MenuRow links={footerLinks} />
+          <a className={s.button} href={enquireHref}>
+            <span className={s.buttonLabel}>
+              <span>{actionLabel}</span>
+            </span>
+          </a>
+        </div>
         <a
-          className={`${s.button} ${s.heroAction} ${s.enter}`}
+          className={`${s.button} ${s.heroAction} ${s.enter} ${m.wideHide}`}
           href={enquireHref}
         >
           <span className={s.buttonLabel}>
