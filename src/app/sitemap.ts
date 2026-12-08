@@ -14,9 +14,9 @@ const routes: Array<{
   changeFrequency: "weekly" | "monthly";
   priority: number;
 }> = [
-  { path: "", lastModified: "2026-10-11", changeFrequency: "weekly", priority: 1 },
-  { path: "/services", lastModified: "2026-10-26", changeFrequency: "monthly", priority: 0.85 },
-  { path: "/work", lastModified: "2026-09-29", changeFrequency: "monthly", priority: 0.75 },
+  { path: "", lastModified: "2026-12-08", changeFrequency: "weekly", priority: 1 },
+  { path: "/services", lastModified: "2026-12-08", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/work", lastModified: "2026-12-08", changeFrequency: "monthly", priority: 0.75 },
   { path: "/work/calm-authority-ai-search", lastModified: "2026-10-26", changeFrequency: "monthly", priority: 0.7 },
   { path: "/last30days", lastModified: "2026-09-29", changeFrequency: "monthly", priority: 0.85 },
   { path: "/press", lastModified: "2026-10-19", changeFrequency: "weekly", priority: 0.8 },

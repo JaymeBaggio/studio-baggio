@@ -440,17 +440,21 @@ export function SoftwareCarousel({
       <div className={page ? c.bleed : s.frame}>
         <MotionConfig reducedMotion="user">
           <div className={c.stage} ref={stage} data-hn-fade>
-            {/* Holds the stage at the height of the longest product, so nothing below moves when the product changes. */}
-            <div className={c.sizer} aria-hidden="true" inert data-nosnippet="">
-              {products.map((product) => {
+            {/* Holds the stage at the height of the longest product, so nothing below moves when the product changes.
+                It is also where every product's words are in the page before any script runs. */}
+            <div className={c.sizer} aria-hidden="true" inert>
+              {products.map((product, index) => {
                 const parts = sections?.[product.id] ?? [];
+                // The first product is named as a heading in its own card below; the other two are named here.
+                const named = index === 0 ? false : page ? "h2" : "h3";
+                const link = linkOf(product);
                 return (
                   <div key={product.id} className={c.tile} data-full="true">
                     <div className={c.inner}>
                       <div className={c.media} />
                       {parts.length ? (
                         <>
-                          <div className={c.top}>{naming(product, false)}</div>
+                          <div className={c.top}>{naming(product, named)}</div>
                           <div className={c.tabs}>
                             <div className={c.tabList}>
                               <span className={c.tab}>Overview</span>
@@ -474,12 +478,19 @@ export function SoftwareCarousel({
                           </div>
                         </>
                       ) : (
-                        <div className={c.copy}>{copy(product, false)}</div>
+                        <div className={c.copy}>{copy(product, named)}</div>
                       )}
-                      <div className={`${s.cardAction} ${c.action}`}>
-                        <span>{linkOf(product).label}</span>
-                        {linkArrow}
-                      </div>
+                      {index === 0 ? (
+                        <div className={`${s.cardAction} ${c.action}`}>
+                          <span>{link.label}</span>
+                          {linkArrow}
+                        </div>
+                      ) : (
+                        <a className={`${s.cardAction} ${c.action}`} href={link.href} tabIndex={-1}>
+                          <span>{link.label}</span>
+                          {linkArrow}
+                        </a>
+                      )}
                     </div>
                   </div>
                 );
