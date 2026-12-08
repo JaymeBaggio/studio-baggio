@@ -77,7 +77,14 @@ const systemPoints = [
 ];
 
 // What gets built, named by kind, in the words of the live FAQ answer.
-const toolKinds = ["Diagnostics", "Client guides", "Reporting tools", "Research tools", "Resource hubs"];
+const toolKinds = [
+  "Client facing resources",
+  "Marketing tools",
+  "Diagnostics",
+  "Guides",
+  "Reporting & research tools",
+  "Resource hubs",
+];
 
 const questions = [
   "Where is there evidence of unmet client demand?",
