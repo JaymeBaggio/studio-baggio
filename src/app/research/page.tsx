@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { ResearchActionLink } from "@/components/research/ResearchActionLink.client";
 import styles from "@/components/research/research-index.module.css";
 import { researchEditions, researchFranchise, researchListing } from "@/content/research";
 import { pageMetadata } from "@/lib/metadata";
 import { aiSearchFeaturedPress, clientStats, researchCommission, researchWhyNow } from "@/content/site";
-import { ButtonLink } from "@/components/ui/button";
 import { LastWordMark } from "@/components/last-word-mark";
 import { BreadcrumbSchema } from "@/components/breadcrumb-schema";
 
@@ -34,7 +31,7 @@ export default function ResearchIndexPage() {
       <BreadcrumbSchema items={[{ name: "Research", path: "/research" }]} />
       <header className="research-index-masthead">
         <div className="editorial-container research-index-masthead__shell">
-          <p className="eyebrow">Studio Baggio research</p>
+          <p className={styles.kicker}>Studio Baggio research</p>
           <div className="research-index-masthead__frame">
             <h1>
               <LastWordMark text={researchFranchise.name} />
@@ -57,7 +54,7 @@ export default function ResearchIndexPage() {
           </div>
 
           <div className={styles.editions} aria-labelledby="research-editions-title">
-            <p className="eyebrow" id="research-editions-title">Latest editions</p>
+            <p className={styles.label} id="research-editions-title">Latest editions</p>
             <ul className={styles.editionGrid}>
               {editions.map((edition) => (
                 <li key={edition.href} className={styles.editionCard}>
@@ -68,10 +65,9 @@ export default function ResearchIndexPage() {
                     </h2>
                     <p className={styles.editionSummary}>{edition.summary}</p>
                     <p className={styles.editionDate}>Research date {edition.dateLabel}</p>
-                    <ResearchActionLink href={edition.href} className={styles.editionLink}>
+                    <Link href={edition.href} className={styles.editionLink} aria-label={`View results: ${edition.title}`}>
                       View results
-                      <ArrowRight aria-hidden="true" />
-                    </ResearchActionLink>
+                    </Link>
                   </div>
                 </li>
               ))}
@@ -79,12 +75,11 @@ export default function ResearchIndexPage() {
           </div>
 
           <section className={styles.whyNow} aria-labelledby="research-why-now">
-            <div className={styles.whyHead}>
-              <h2 id="research-why-now" className={styles.whyLabel}>
-                {researchWhyNow.label}
-              </h2>
-              <p className={styles.whyStatement}>{researchWhyNow.statement}</p>
-            </div>
+            <h2 id="research-why-now" className={styles.whyTitle}>
+              {researchWhyNow.label}
+              <i className={styles.whyMark} aria-hidden="true" />
+            </h2>
+            <p className={styles.whyStatement}>{researchWhyNow.statement}</p>
             <ul className={styles.whyGrid}>
               {researchWhyNow.stats.map((id) => {
                 const stat = clientStats[id];
@@ -104,7 +99,9 @@ export default function ResearchIndexPage() {
             <p>
               <strong>{researchCommission.title}.</strong> {researchCommission.body}
             </p>
-            <ButtonLink href={researchCommission.cta.href}>{researchCommission.cta.label}</ButtonLink>
+            <Link href={researchCommission.cta.href} className={styles.call}>
+              {researchCommission.cta.label}
+            </Link>
           </div>
         </div>
       </header>

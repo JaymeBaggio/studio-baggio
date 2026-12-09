@@ -1,0 +1,329 @@
+/* About and Contact on the December 2026 system. Tokens come from .page in home-next.module.css:
+   three text sizes, 48/56, 24/32 and 16/24 (Contact's title alone is a step above); spacings 8,
+   24, 48, 96; blue as an accent only. About is built from sections the site already has: the founder section for its
+   opening, the two Services section layouts under it. No line is drawn round any box. */
+.open {
+  padding: 160px 0 var(--hn-section);
+}
+
+.h1 {
+  font-size: 72px;
+  line-height: 80px;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.h1 .mark {
+  width: 0.17em;
+  height: 0.17em;
+  margin-left: 0.07em;
+}
+
+/* The detail under the opening sentence: each paragraph a thought, a line space between them. */
+.bioMore {
+  display: grid;
+  gap: var(--hn-around);
+  max-width: 720px;
+  margin-top: var(--hn-around);
+}
+
+.bioMore p,
+.line {
+  text-wrap: pretty;
+}
+
+.line {
+  max-width: 720px;
+}
+
+/* Links inside running text: bold words that turn blue. */
+.bioMore a,
+.linked a {
+  font-weight: 700;
+  color: var(--hn-ink);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.bioMore a:focus-visible,
+.linked a:focus-visible {
+  outline: none;
+  color: var(--hn-blue);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bioMore a:hover,
+  .linked a:hover {
+    color: var(--hn-blue);
+  }
+}
+
+/* The portrait holds the right, its top on the top of the title's capitals, the role under it. */
+.portrait {
+  margin: 12px 0 0;
+}
+
+.portrait img {
+  display: block;
+  width: 320px;
+  height: 320px;
+  object-fit: cover;
+}
+
+.portrait figcaption {
+  margin-top: var(--hn-in);
+}
+
+/* A service tile: its name turns blue under the cursor and on keyboard focus, as the card lifts. */
+.service:focus-visible {
+  outline: none;
+  color: var(--hn-blue);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service:hover {
+    color: var(--hn-blue);
+  }
+}
+
+/* Under the tiles: how a business can start, a title step below the tiles so their shadows stay
+   clear of it; then the invitation with its button. */
+.start {
+  margin-top: var(--hn-around);
+}
+
+.engage.engage {
+  margin-top: var(--hn-around);
+}
+
+/* The tiles' top edge sits on the top of the title's capitals beside them. */
+@media (min-width: 900px) {
+  .offer {
+    margin-top: 12px;
+  }
+}
+
+/* The press marks follow their section's words at the title step. */
+.pressHead.pressHead {
+  margin-bottom: 0;
+  align-items: start;
+}
+
+.pressHead p {
+  max-width: 720px;
+}
+
+/* The opening sentence's capitals sit on the line of the title's capitals beside it. */
+@media (min-width: 900px) {
+  .pressHead > div {
+    padding-top: 5px;
+  }
+}
+
+/* The event's own mark is white, so it sits on its black. */
+.event {
+  display: block;
+  background: #000;
+}
+
+.event img.eventMark {
+  display: block;
+  height: 32px;
+  width: auto;
+  mix-blend-mode: normal;
+}
+
+/* The section's own action: the blue button, as on the Services page. */
+.call.call {
+  justify-self: start;
+  background: var(--hn-blue);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+    0 1px 2px rgba(17, 17, 17, 0.24),
+    0 6px 14px -6px rgba(17, 17, 17, 0.4);
+  transition:
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+.call.call:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 -3px 0 var(--hn-ink),
+    0 1px 2px rgba(17, 17, 17, 0.24),
+    0 6px 14px -6px rgba(17, 17, 17, 0.4);
+}
+
+.call.call:active {
+  background: #1d4fd8;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35);
+}
+
+/* Contact: the page's words and where to write on the left, the form on the right in a paper card.
+   The form is in view whole on a laptop screen. */
+.contact {
+  min-height: 100svh;
+  padding: 160px 0 var(--hn-section);
+  background: var(--hn-soft);
+}
+
+.contactGrid {
+  display: grid;
+  gap: var(--hn-title);
+  align-items: start;
+}
+
+.contactWords {
+  display: grid;
+  gap: var(--hn-around);
+}
+
+.ways {
+  display: grid;
+  gap: var(--hn-in);
+}
+
+.way {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+  min-height: 44px;
+  padding-block: 10px;
+}
+
+.way svg {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+}
+
+.way a {
+  font-weight: 700;
+  color: var(--hn-ink);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.way a:focus-visible {
+  outline: none;
+  color: var(--hn-blue);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .way a:hover {
+    color: var(--hn-blue);
+  }
+}
+
+.form {
+  min-width: 0;
+}
+
+.pair {
+  display: grid;
+  gap: var(--hn-around);
+  align-items: start;
+}
+
+.form textarea {
+  display: block;
+  min-height: 120px;
+}
+
+.form label span {
+  color: var(--hn-grey);
+}
+
+.formFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hn-in) var(--hn-around);
+}
+
+.trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* The opening arrives by fading in, one part after another; what follows fades in as it is reached.
+   Opacity only. */
+@keyframes pagesFade {
+  from {
+    opacity: 0;
+  }
+}
+
+.in {
+  animation: pagesFade 700ms var(--hn-ease) both;
+}
+
+.in2 {
+  animation-delay: 120ms;
+}
+
+.in3 {
+  animation-delay: 240ms;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: pagesFade linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 220px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .in {
+    animation: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .contactGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+@media (min-width: 600px) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 899px) {
+  .open,
+  .contact {
+    padding-top: 112px;
+  }
+  .h1 {
+    font-size: 54px;
+    line-height: 60px;
+  }
+  /* Phone: the photo first and small with its role, then the text, as the founder section does. */
+  .portrait {
+    order: -1;
+    margin-top: 0;
+  }
+  .portrait img {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+@media (max-width: 399px) {
+  .h1 {
+    font-size: 44px;
+    line-height: 52px;
+  }
+}

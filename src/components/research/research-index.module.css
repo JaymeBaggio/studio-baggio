@@ -8,7 +8,7 @@
 }
 
 .researchIndex :global(.research-index-masthead) {
-  padding: clamp(88px, 7vw, 112px) 0 clamp(44px, 4vw, 64px);
+  padding: 160px 0 96px;
   border-bottom: 0;
 }
 
@@ -17,23 +17,35 @@
   min-height: 0;
 }
 
-.researchIndex :global(.research-index-masthead__shell > .eyebrow) {
+/* The line over the title and the labels on this page sit in the type scale: 16/24, no capitals,
+   no letter spacing. */
+.researchIndex :global(.research-index-masthead) p.kicker.kicker {
   margin: 0;
-  color: var(--index-blue);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--index-body);
+}
+
+.label {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--index-ink);
 }
 
 .researchIndex :global(.research-index-masthead__frame) {
   display: block;
-  margin-top: clamp(24px, 2.5vw, 34px);
+  margin-top: 8px;
 }
 
 .researchIndex :global(.research-index-masthead__frame h1) {
-  max-width: 15ch;
+  max-width: 20ch;
   margin: 0;
-  font-size: clamp(52px, 5.2vw, 72px);
+  font-size: 48px;
   font-weight: 400;
-  letter-spacing: -.035em;
-  line-height: 1.01;
+  letter-spacing: -0.01em;
+  line-height: 56px;
   text-wrap: balance;
 }
 
@@ -41,18 +53,16 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px 28px;
+  gap: 8px 24px;
   max-width: 960px;
-  margin-top: 28px;
+  margin-top: 24px;
 }
 
 .featuredPress > p {
   margin: 0;
-  color: var(--index-muted);
-  font-size: 11px;
-  line-height: 1.5;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  color: var(--index-body);
+  font-size: 16px;
+  line-height: 24px;
 }
 
 .featuredLogos {
@@ -228,11 +238,12 @@
   }
 
   .researchIndex :global(.research-index-masthead) {
-    padding: 88px 0 48px;
+    padding: 112px 0 96px;
   }
 
   .researchIndex :global(.research-index-masthead__frame h1) {
-    font-size: clamp(46px, 13vw, 62px);
+    font-size: 36px;
+    line-height: 44px;
   }
 
   .researchIndex :global(.research-index-editions) {
@@ -268,22 +279,18 @@
   }
 }
 
-/* Editions as cards, in the site's card language (pop-up and hire cards). */
+/* Editions as cards, in the site's card language: paper, a blue top edge, fill and shadow, no
+   line round them. Title at 24, summary and date at 16, the link as bold words. */
 .editions {
-  margin-top: clamp(32px, 3.4vw, 48px);
-}
-
-.editions > :global(.eyebrow) {
-  margin: 0;
-  color: var(--index-muted);
+  margin-top: 48px;
 }
 
 .editionGrid {
   display: grid;
   /* Four studies: two across, so no card sits alone on a row. */
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(18px, 1.8vw, 26px);
-  margin: 16px 0 0;
+  gap: 24px;
+  margin: 8px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -292,18 +299,26 @@
   display: flex;
   flex-direction: column;
   background: #ffffff;
-  border: 1px solid rgba(20, 20, 20, 0.15);
-  box-shadow: 0 2px 6px rgba(20, 20, 20, 0.06), 0 18px 44px rgba(20, 20, 20, 0.1);
-  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow:
+    0 1px 2px rgba(17, 17, 17, 0.1),
+    0 6px 20px rgba(17, 17, 17, 0.06),
+    0 20px 32px -24px rgba(17, 17, 17, 0.18);
+  transition:
+    transform 240ms cubic-bezier(0.16, 0.82, 0.34, 1),
+    box-shadow 240ms cubic-bezier(0.16, 0.82, 0.34, 1);
 }
 
-.editionCard:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 2px 6px rgba(20, 20, 20, 0.06), 0 26px 60px rgba(20, 20, 20, 0.16);
+@media (hover: hover) and (pointer: fine) {
+  .editionCard:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 2px 4px rgba(17, 17, 17, 0.08),
+      0 40px 64px -28px rgba(17, 17, 17, 0.45);
+  }
 }
 
 .editionBar {
-  height: 3px;
+  height: 4px;
   background: var(--index-blue);
 }
 
@@ -311,15 +326,14 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: clamp(20px, 1.8vw, 26px);
+  padding: 24px;
 }
 
 .editionTitle {
   margin: 0;
-  font-size: clamp(20px, 1.45vw, 23px);
+  font-size: 24px;
   font-weight: 400;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  line-height: 32px;
   color: var(--index-ink);
   text-wrap: balance;
 }
@@ -330,139 +344,206 @@
   transition: color 160ms ease;
 }
 
-.editionTitle a:hover {
-  color: var(--index-blue);
-}
-
 .editionSummary {
-  margin: 10px 0 0;
-  font-size: 15px;
-  line-height: 1.55;
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 24px;
   color: var(--index-body);
+  text-wrap: pretty;
 }
 
 .editionDate {
-  margin: auto 0 0;
-  padding-top: 18px;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--index-muted);
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--index-body);
 }
 
+/* The card's link: bold words that turn blue. No line under them, no arrow. */
 .editionLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   align-self: flex-start;
-  margin-top: 10px;
-  font-size: 14px;
+  margin-top: auto;
+  padding-top: 24px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
   color: var(--index-ink);
-  text-decoration: underline;
-  text-decoration-color: rgba(20, 20, 20, 0.3);
-  text-underline-offset: 4px;
+  text-decoration: none;
+  transition: color 160ms ease;
 }
 
-.editionLink svg {
-  width: 16px;
-  height: 16px;
+.editionTitle a:focus-visible,
+.editionLink:focus-visible {
+  outline: none;
+  color: var(--index-blue);
 }
 
-/* Why this matters now: one compact box, as in Jayme's report PDF. */
+@media (hover: hover) and (pointer: fine) {
+  .editionTitle a:hover,
+  .editionLink:hover {
+    color: var(--index-blue);
+  }
+}
+
+/* Why this matters now, as on the HNW report: one paper card with a blue top edge, fill and
+   shadow, no line round it. The title at 48, the statement at 24, then six sourced figures at 16,
+   each inside its sentence. */
 .whyNow {
-  margin-top: clamp(36px, 3.6vw, 52px);
-  padding: clamp(22px, 2.2vw, 30px) clamp(22px, 2.6vw, 38px) clamp(24px, 2.4vw, 32px);
+  margin-top: 48px;
+  padding: 24px;
   background: #ffffff;
-  border: 1px solid #e3e3e3;
-  border-top: 5px solid var(--index-blue);
+  border-top: 4px solid var(--index-blue);
+  box-shadow:
+    0 1px 2px rgba(17, 17, 17, 0.1),
+    0 6px 20px rgba(17, 17, 17, 0.06),
+    0 20px 32px -24px rgba(17, 17, 17, 0.18);
 }
 
-.whyHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 24px;
-}
-
-.whyLabel {
+.whyTitle {
   margin: 0;
-  font-size: 13px;
+  font-size: 36px;
+  line-height: 44px;
   font-weight: 400;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--index-muted);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--index-ink);
+}
+
+.whyMark {
+  display: inline-block;
+  width: 0.17em;
+  height: 0.17em;
+  margin-left: 0.07em;
+  background: var(--index-blue);
 }
 
 .whyStatement {
-  margin: 0;
-  font-size: clamp(19px, 1.5vw, 24px);
-  line-height: 1.3;
+  margin: 8px 0 0;
+  font-size: 24px;
+  line-height: 32px;
+  text-wrap: pretty;
   color: var(--index-ink);
 }
 
 .whyGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px clamp(24px, 3vw, 44px);
-  margin: 22px 0 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px 48px;
+  margin: 48px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .whyText {
   margin: 0;
-  font-size: clamp(16px, 1.15vw, 18px);
-  line-height: 1.45;
+  font-size: 16px;
+  line-height: 24px;
+  text-wrap: pretty;
   color: var(--index-ink);
 }
 
 .whyText strong {
-  font-weight: 600;
+  font-weight: 700;
   color: var(--index-blue);
 }
 
 .whySource {
-  margin: 6px 0 0;
-  font-size: 13px;
-  line-height: 1.4;
-  color: var(--index-muted);
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--index-body);
 }
 
+@media (min-width: 900px) {
+  .whyNow {
+    padding: 48px;
+  }
+  .whyTitle {
+    font-size: 48px;
+    line-height: 56px;
+  }
+  .whyGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Commission a study: its line, then the section's own action as the site's blue button. No rule
+   above it and no outline. */
 .commission {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px 24px;
-  margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px solid var(--index-rule);
+  gap: 24px;
+  margin-top: 48px;
 }
 
 .commission p {
   margin: 0;
-  font-size: 17px;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 24px;
   color: var(--index-body);
 }
 
 .commission strong {
-  font-weight: 600;
+  font-weight: 700;
   color: var(--index-ink);
+}
+
+.call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 24px;
+  background: var(--index-blue);
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+    0 1px 2px rgba(17, 17, 17, 0.24),
+    0 6px 14px -6px rgba(17, 17, 17, 0.4);
+  transition:
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .call:hover {
+    transform: translateY(-1px);
+    background: #1d4fd8;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.34),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+      0 2px 3px rgba(17, 17, 17, 0.26),
+      0 14px 24px -10px rgba(17, 17, 17, 0.5);
+  }
+}
+
+.call:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 -3px 0 var(--index-ink),
+    0 1px 2px rgba(17, 17, 17, 0.24),
+    0 6px 14px -6px rgba(17, 17, 17, 0.4);
+}
+
+.call:active {
+  transform: translateY(1px) scale(0.97);
+  background: #1d4fd8;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35);
 }
 
 @media (max-width: 1023px) {
   .editionGrid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .whyGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 639px) {
-  .whyGrid {
     grid-template-columns: minmax(0, 1fr);
   }
 }

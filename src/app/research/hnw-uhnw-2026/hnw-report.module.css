@@ -93,13 +93,27 @@
   text-wrap: pretty;
 }
 
-/* The opening, as a section opens on the homepage: the title on the left; on the right what was
-   studied at the heading size, then how, in grey at the reading size. No box. */
+/* The opening: the title, then what was studied under it at the heading size, both on the left
+   edge. How it was studied sits on the right in grey under a blue rule, level with the last line
+   of the left. No box. */
 .masthead {
   display: grid;
   gap: var(--h-around);
-  align-items: start;
+  align-items: end;
   margin-top: var(--h-in);
+}
+
+.standfirst {
+  max-width: 720px;
+  margin-top: var(--h-around);
+  text-wrap: pretty;
+}
+
+.method.method {
+  max-width: none;
+  margin: 0;
+  padding-top: var(--h-around);
+  border-top: 4px solid var(--r-blue);
 }
 
 /* An organisation's icon inside a sentence, held to its name. */
@@ -186,8 +200,8 @@
   scroll-margin-top: 96px;
 }
 
-/* The section picker: each section by name, a short line in front of it. The line runs to full
-   length, in blue, beside the section being read. Names never move. */
+/* The section picker: each section by name, the same small square in front of every one. The square
+   is blue beside the section being read. Names never move. */
 .picker {
   display: none;
 }
@@ -200,8 +214,8 @@
 
 .pick {
   display: grid;
-  grid-template-columns: 24px minmax(0, 1fr);
-  gap: var(--h-in);
+  grid-template-columns: 8px minmax(0, 1fr);
+  gap: 16px;
   padding: var(--h-in) 0;
   color: var(--h-grey);
   text-decoration: none;
@@ -211,15 +225,11 @@
 
 .pick i {
   display: block;
-  width: 24px;
-  height: 2px;
-  margin-top: 11px;
-  background: #9a9a9a;
-  transform: scaleX(0.34);
-  transform-origin: left center;
-  transition:
-    transform 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    background-color 200ms ease;
+  width: 8px;
+  height: 8px;
+  margin-top: 8px;
+  background: #c4c4c4;
+  transition: background-color 200ms ease;
 }
 
 .pick:focus-visible {
@@ -229,7 +239,6 @@
 
 .pick:focus-visible i {
   background: var(--r-ink);
-  transform: scaleX(1);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -237,7 +246,7 @@
     color: var(--r-ink);
   }
   .pick:hover i {
-    transform: scaleX(0.6);
+    background: var(--r-ink);
   }
 }
 
@@ -247,7 +256,6 @@
 
 .pick[aria-current] i {
   background: var(--r-blue);
-  transform: scaleX(1);
 }
 
 /* A section's findings: two cards across where the column is wide enough, one where it is not. */
@@ -789,7 +797,8 @@
     --h-pad: 48px;
   }
   .masthead {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    column-gap: 48px;
   }
   .whyGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));

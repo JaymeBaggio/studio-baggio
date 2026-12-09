@@ -264,16 +264,16 @@ export default function HnwUhnwReportPage() {
         <div className="editorial-container">
           <p className={styles.kicker}>{hnwStudy.kicker}</p>
           <div className={styles.masthead}>
-            <h1 className={styles.h1}>
-              {hnwStudy.title}
-              <i className={styles.mark} aria-hidden="true" />
-            </h1>
-            <div className={styles.intro}>
-              <p className={styles.lead}>{hnwStudy.standfirst}</p>
-              <p className={styles.rest}>
-                <WithIcons text={hnwStudy.method} />
-              </p>
+            <div>
+              <h1 className={styles.h1}>
+                {hnwStudy.title}
+                <i className={styles.mark} aria-hidden="true" />
+              </h1>
+              <p className={`${styles.lead} ${styles.standfirst} ${styles.intro}`}>{hnwStudy.standfirst}</p>
             </div>
+            <p className={`${styles.rest} ${styles.method} ${styles.intro}`}>
+              <WithIcons text={hnwStudy.method} />
+            </p>
           </div>
 
         </div>

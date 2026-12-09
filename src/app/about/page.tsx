@@ -159,7 +159,7 @@ export default function AboutPage() {
         id="about-entrance"
         dangerouslySetInnerHTML={{
           __html: [
-            "@keyframes abIn{from{opacity:0;transform:translate3d(0,16px,0);filter:blur(3px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}",
+            "@keyframes abIn{from{opacity:0}to{opacity:1}}",
             "[data-ab-enter]{animation:abIn 0.6s cubic-bezier(0.23,1,0.32,1) both}",
             '[data-ab-enter="e1"]{animation-delay:0s}',
             '[data-ab-enter="e2"]{animation-delay:0.05s}',
@@ -275,8 +275,8 @@ export default function AboutPage() {
                 <p className="ab-engage-line" data-ab-enter="e11">
                   {about.whatWeDo.engageLine}
                 </p>
-                <a className="ab-cta" href={primaryCta.href} data-ab-enter="e11">
-                  {about.whatWeDo.ctaLabel}
+                <a className="ab-cta" href="/enquire" data-ab-enter="e11">
+                  {primaryCta.label}
                 </a>
               </div>
             </div>

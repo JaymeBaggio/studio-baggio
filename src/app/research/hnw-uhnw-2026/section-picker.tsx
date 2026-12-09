@@ -9,8 +9,8 @@ type SmoothScroller = {
   scrollTo: (target: number, options?: { duration?: number; easing?: (t: number) => number }) => void;
 };
 
-// The report's sections, listed down the left. The line beside a name grows while that section is
-// being read; a name jumps to its section.
+// The report's sections, listed down the left. The square beside a name is blue while that section
+// is being read; a name jumps to its section.
 export function SectionPicker({ items }: { items: PickerItem[] }) {
   const [active, setActive] = useState(items[0]?.id);
   const frame = useRef(0);
