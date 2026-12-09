@@ -556,3 +556,8 @@
   }
 }
 
+
+/* The title over the editions: title space under it. */
+.editionsTitle {
+  margin-bottom: 24px;
+}

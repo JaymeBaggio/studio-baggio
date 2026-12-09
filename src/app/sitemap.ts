@@ -15,11 +15,11 @@ const routes: Array<{
   priority: number;
 }> = [
   { path: "", lastModified: "2026-12-08", changeFrequency: "weekly", priority: 1 },
-  { path: "/services", lastModified: "2026-12-08", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/services", lastModified: "2026-12-09", changeFrequency: "monthly", priority: 0.85 },
   { path: "/work", lastModified: "2026-12-08", changeFrequency: "monthly", priority: 0.75 },
   { path: "/work/calm-authority-ai-search", lastModified: "2026-10-26", changeFrequency: "monthly", priority: 0.7 },
-  { path: "/last30days", lastModified: "2026-09-29", changeFrequency: "monthly", priority: 0.85 },
-  { path: "/press", lastModified: "2026-10-19", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/last30days", lastModified: "2026-12-09", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/press", lastModified: "2026-12-09", changeFrequency: "weekly", priority: 0.8 },
   { path: "/about", lastModified: "2026-12-09", changeFrequency: "monthly", priority: 0.75 },
   { path: "/insights", lastModified: "2026-08-09", changeFrequency: "weekly", priority: 0.75 },
   { path: "/contact", lastModified: "2026-12-09", changeFrequency: "monthly", priority: 0.75 },

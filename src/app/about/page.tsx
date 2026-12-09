@@ -3,6 +3,7 @@ import Image from "next/image";
 import { about, metadata as siteMetadata, pressPage, primaryCta, seoSearchPlanName } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 import { LastWordMark } from "@/components/last-word-mark";
+import { HomeNextMotion } from "@/components/home-next/home-next-motion";
 import { BreadcrumbSchema } from "@/components/breadcrumb-schema";
 
 export const metadata: Metadata = pageMetadata({ ...siteMetadata.about, path: "/about" });
@@ -178,11 +179,12 @@ export default function AboutPage() {
         }}
       />
       <div className="home-4b ab-page">
+        <HomeNextMotion />
         <section className="ab-frame">
           <div className="editorial-container ab-container">
             <div className="ab-grid">
               <div className="ab-head">
-                <h1 data-ab-enter="e2">
+                <h1 data-hn-wipe>
                   <LastWordMark text={about.title} />
                 </h1>
               </div>

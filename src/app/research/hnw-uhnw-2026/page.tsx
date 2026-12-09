@@ -20,6 +20,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { siteUrl } from "@/lib/utils";
 import styles from "./hnw-report.module.css";
 import { SectionPicker } from "./section-picker";
+import { HomeNextMotion } from "@/components/home-next/home-next-motion";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 // The HNW & UHNW headline findings as a page: the published PDF's content, in its order and words.
@@ -235,7 +236,7 @@ function Leaders({ group }: { group: (typeof hnwLeaders)[number] }) {
 function Band({ id, title, source, children }: { id: string; title: string; source?: string; children: ReactNode }) {
   return (
     <section id={id} className={styles.section} aria-labelledby={`hnw-${id}`}>
-      <h2 id={`hnw-${id}`} className={`${styles.title} ${styles.reveal}`}>
+      <h2 id={`hnw-${id}`} className={styles.title} data-hn-wipe>
         {title}
         {title.endsWith("?") ? null : <i className={styles.mark} aria-hidden="true" />}
       </h2>
@@ -265,7 +266,7 @@ export default function HnwUhnwReportPage() {
           <p className={styles.kicker}>{hnwStudy.kicker}</p>
           <div className={styles.masthead}>
             <div>
-              <h1 className={styles.h1}>
+              <h1 className={styles.h1} data-hn-wipe>
                 {hnwStudy.title}
                 <i className={styles.mark} aria-hidden="true" />
               </h1>
@@ -281,10 +282,11 @@ export default function HnwUhnwReportPage() {
 
       <div className={styles.body}>
         <div className={`editorial-container ${styles.layout}`}>
+          <HomeNextMotion />
           <SectionPicker items={picker} />
           <div className={styles.sections}>
           <section id="why" className={`${styles.card} ${styles.why} ${styles.section}`} aria-labelledby="hnw-why">
-            <h2 id="hnw-why" className={styles.title}>
+            <h2 id="hnw-why" className={styles.title} data-hn-wipe>
               {researchWhyNow.label}
               <i className={styles.mark} aria-hidden="true" />
             </h2>
@@ -502,7 +504,7 @@ export default function HnwUhnwReportPage() {
 
       <section className={`${styles.band} ${styles.bandWhite}`} aria-labelledby="hnw-dataset">
         <div className="editorial-container">
-          <h2 id="hnw-dataset" className={`${styles.title} ${styles.reveal}`}>
+          <h2 id="hnw-dataset" className={styles.title} data-hn-wipe>
             {hnwStudy.dataset.title}
           </h2>
           <ul className={styles.parts}>

@@ -27023,3 +27023,23 @@ footer a.focus-ring:active {
     grid-column: 1;
   }
 }
+
+/* A title marked to be drawn in: it arrives from the left with a soft edge, the same on every page.
+   Shown in full until the script that draws it has started. */
+[data-hn-wipe] {
+  --hn-wipe: 130%;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--hn-wipe) - 30%), transparent var(--hn-wipe));
+  mask-image: linear-gradient(90deg, #000 calc(var(--hn-wipe) - 30%), transparent var(--hn-wipe));
+}
+
+/* Before the script that draws a part in has reached it, the part waits unseen, so it never shows
+   first and then disappears. Only where scripts run and movement is wanted; the mark on the body is
+   lifted after four seconds as a safeguard. */
+@media (prefers-reduced-motion: no-preference) {
+  body[data-hn-js] [data-hn-wipe]:not([style*="--hn-wipe"]) {
+    --hn-wipe: 0%;
+  }
+  body[data-hn-js] :is([data-hn-fade], [data-hn-item]):not([style*="opacity"]) {
+    opacity: 0;
+  }
+}

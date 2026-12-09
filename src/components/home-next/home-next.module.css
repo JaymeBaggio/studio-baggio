@@ -260,7 +260,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: clamp(28px, 6.2vh, 50px) var(--hn-page-x) clamp(40px, 9vh, 96px);
+  /* The top bar sits over the first 64px; the room under it is what the name used to take. */
+  padding: calc(clamp(28px, 6.2vh, 50px) + 1.2 * clamp(20px, 1.85vw, 28px)) var(--hn-page-x) clamp(40px, 9vh, 96px);
   background: var(--hn-paper);
 }
 

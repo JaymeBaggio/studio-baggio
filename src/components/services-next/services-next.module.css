@@ -180,9 +180,10 @@
   margin-bottom: var(--hn-around);
 }
 
-.closing {
-  margin-top: var(--hn-around);
-  text-wrap: balance;
+/* A title that opens a new block inside a section: title space above and below it. */
+.studiesTitle {
+  margin-top: var(--hn-title);
+  margin-bottom: var(--hn-around);
 }
 
 .areasList {

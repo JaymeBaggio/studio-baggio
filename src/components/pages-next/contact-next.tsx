@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import { contactPage, footer } from "@/content/site";
 import { contactSchema } from "@/lib/contact-schema";
 import { identifyVisitor, postHogDistinctId } from "@/lib/posthog";
+import { HomeNextMotion } from "@/components/home-next/home-next-motion";
 import s from "@/components/home-next/home-next.module.css";
 import a from "./pages-next.module.css";
 
@@ -93,9 +94,10 @@ export function ContactNext() {
 
   return (
     <div className={`${s.page} ${a.contact}`} data-contact>
+      <HomeNextMotion />
       <div className={`${s.frame} ${a.contactGrid}`}>
         <div className={a.contactWords}>
-          <h1 className={`${a.h1} ${a.in}`}>
+          <h1 className={a.h1} data-hn-wipe>
             {contactPage.eyebrow}
             <i className={s.mark} aria-hidden="true" />
           </h1>

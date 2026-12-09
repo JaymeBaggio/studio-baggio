@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { PageReveals } from "@/components/page-reveals";
 import { metadata as siteMetadata, pressPage } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 import { siteUrl } from "@/lib/utils";
-import { LastWordMark } from "@/components/last-word-mark";
+import { PressCarousel, type PressItem } from "@/components/press-next/press-carousel";
+import { HomeNextMotion } from "@/components/home-next/home-next-motion";
+import s from "@/components/home-next/home-next.module.css";
+import c from "@/components/press-next/press-carousel.module.css";
 import { BreadcrumbSchema } from "@/components/breadcrumb-schema";
 
 export const metadata: Metadata = pageMetadata({ ...siteMetadata.press, path: "/press" });
@@ -85,6 +84,45 @@ const pressSchema = {
   }
 };
 
+// The publications' marks as the rest of the site shows them: clean files, at about text height.
+const marks: Record<string, { src: string; height: number; inset?: number }> = {
+  "Money Marketing": { src: "/home-next/money-marketing-clean.png", height: 36, inset: 12 },
+  "The Lawyer": { src: "/home-next/the-lawyer.svg", height: 16 },
+  "FT Adviser": { src: "/assets/logos/ft-adviser.png", height: 28 },
+  "Professional Adviser": { src: "/home-next/professional-adviser-print.png", height: 16 }
+};
+
+// Every article as one card: the featured ones with their series, writer and a line from the piece,
+// then the earlier coverage.
+const items: PressItem[] = [
+  ...pressPage.features.map((item) => ({
+    publication: item.publication,
+    logo: marks[item.publication],
+    date: item.date,
+    title: item.title,
+    meta: `${item.series} · ${item.author}`,
+    description: item.description,
+    pullout: item.pullout,
+    quotation: item.pulloutIsQuotation,
+    links: [
+      { label: `Read in ${item.publication}`, href: item.href, external: true },
+      ...(item.researchHref ? [{ label: "Read the research", href: item.researchHref }] : [])
+    ]
+  })),
+  ...pressPage.earlier.map((item) => ({
+    publication: item.publication,
+    logo: marks[item.publication],
+    date: item.date,
+    title: item.title,
+    meta: pressPage.earlierTitle.replace(/\.$/, ""),
+    description: item.description,
+    links: [{ label: "Read coverage", href: item.href, external: true }]
+  }))
+];
+
+// "MEDIA ENQUIRIES" is shown as "Media enquiries": the capitals belonged to the old layout.
+const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCase();
+
 export default function PressPage() {
   return (
     <>
@@ -94,127 +132,23 @@ export default function PressPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pressSchema) }}
       />
-      <PageReveals />
-      <div className="home-4b studio-page press-page">
-        <section className="press-hero" data-header-theme="light">
-          <div className="editorial-container">
-            <p className="eyebrow" data-reveal>
-              Press
-            </p>
-            <h1 className="press-hero-title" data-reveal>
-              <LastWordMark text={pressPage.title} />
-            </h1>
-          </div>
-        </section>
-
-        <section className="press-features-section">
-          <div className="editorial-container">
-            <p className="eyebrow press-section-label" data-reveal data-motion="label">
-              Featured coverage
-            </p>
-            <div className="press-feature-list">
-              {pressPage.features.map((item, index) => (
-                <article className="press-feature-row" data-reveal key={item.href}>
-                  <div className="press-feature-meta">
-                    <Image
-                      src={item.logo.src}
-                      alt={item.publication}
-                      width={item.logo.width}
-                      height={item.logo.height}
-                      sizes="(max-width: 767px) 240px, 300px"
-                      className={`press-feature-logo${item.publication === "Money Marketing" ? " is-money-marketing" : ""}${item.publication === "FT Adviser" ? " is-ft-adviser" : ""}`}
-                      priority={index === 0}
-                    />
-                    <p>
-                      {item.series} · {item.date}
-                      <br />
-                      {item.author}
-                    </p>
-                  </div>
-
-                  <div className="press-feature-copy">
-                    <h2>{item.title}</h2>
-                    <p className="press-feature-description">{item.description}</p>
-                    {item.pulloutIsQuotation ? (
-                      <blockquote className="press-feature-pullout">“{item.pullout}”</blockquote>
-                    ) : (
-                      <p className="press-feature-pullout">{item.pullout}</p>
-                    )}
-                    <div className="press-feature-actions">
-                      <a
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="focus-ring press-primary-link"
-                        aria-label={`${item.title} - read in ${item.publication}`}
-                      >
-                        Read in {item.publication}
-                        <ArrowRight aria-hidden="true" />
-                      </a>
-                      {item.researchHref ? (
-                        <Link
-                          href={item.researchHref}
-                          className="focus-ring press-secondary-link"
-                        >
-                          Read the research
-                          <ArrowRight aria-hidden="true" />
-                        </Link>
-                      ) : null}
-                    </div>
-                  </div>
-                </article>
-              ))}
+      <div className={s.page} data-press-page>
+        <HomeNextMotion />
+        <PressCarousel title={pressPage.title} items={items}>
+          <div className={c.media}>
+            <h2 className={s.heading} data-hn-wipe>
+              {sentenceCase(pressPage.media.eyebrow)}
+              <i className={s.mark} aria-hidden="true" />
+            </h2>
+            <div className={c.mediaText} data-hn-fade>
+              <p>{pressPage.media.title}</p>
+              <p className={s.grey}>{pressPage.media.body}</p>
             </div>
+            <a href={`mailto:${pressPage.media.email}`} className={c.mail} data-hn-fade>
+              {pressPage.media.email}
+            </a>
           </div>
-        </section>
-
-        <section className="press-coverage-section">
-          <div className="editorial-container">
-            <div className="press-section-header">
-              <h2 data-reveal>{pressPage.earlierTitle}</h2>
-            </div>
-            <div className="press-coverage-grid" data-reveal>
-              {pressPage.earlier.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="focus-ring press-coverage-card"
-                  aria-label={`${item.title} - read in ${item.publication}`}
-                >
-                  <article>
-                    <div className="press-coverage-meta">
-                      <p>{item.publication}</p>
-                      <p>{item.date}</p>
-                    </div>
-                    <h3>{item.title}</h3>
-                    <p className="press-coverage-description">{item.description}</p>
-                    <span>
-                      Read coverage
-                      <ArrowRight aria-hidden="true" />
-                    </span>
-                  </article>
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="press-media-section" data-header-theme="dark">
-          <div className="editorial-container press-media-grid">
-            <p className="eyebrow" data-reveal data-motion="label">
-              {pressPage.media.eyebrow}
-            </p>
-            <div data-reveal>
-              <h2>{pressPage.media.title}</h2>
-              <p>{pressPage.media.body}</p>
-              <a href={`mailto:${pressPage.media.email}`} className="focus-ring press-media-link">
-                {pressPage.media.email}
-              </a>
-            </div>
-          </div>
-        </section>
+        </PressCarousel>
       </div>
     </>
   );

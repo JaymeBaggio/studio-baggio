@@ -1,0 +1,396 @@
+/* The Press page: the articles as cards in one carousel, then media enquiries. Tokens from .page:
+   text 48/56, 24/32 and 16/24; spacings 8, 24, 48, 96; blue as an accent only; square corners. */
+.section.section {
+  padding-block: calc(var(--hn-bar) + var(--hn-around)) var(--hn-title);
+}
+
+.head.head {
+  align-items: center;
+}
+
+.controls {
+  align-items: center;
+}
+
+.count {
+  margin-right: var(--hn-in);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- The row ---------- */
+.track {
+  --glide: 540ms cubic-bezier(0.42, 0, 0.21, 1);
+  position: relative;
+  height: calc(var(--stage, 440px) + 48px);
+  margin-top: var(--hn-around);
+  overflow: clip;
+  isolation: isolate;
+  opacity: 0;
+  transition: opacity 300ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.track[data-ready="true"] {
+  opacity: 1;
+}
+
+.track:focus {
+  outline: none;
+}
+
+/* A card is as wide as the large one and is moved along the row; its paper is drawn at the size of
+   its place. The words are never scaled: the large and small sets fade over one another. */
+.card {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  z-index: 1;
+  width: 56%;
+  height: var(--stage, 440px);
+  transform: translate3d(var(--x), 0, 0);
+  transition: transform var(--glide);
+  pointer-events: none;
+}
+
+.card[data-slot="centre"] {
+  z-index: 2;
+}
+
+.paper {
+  position: absolute;
+  inset: 0;
+  background: var(--hn-paper);
+  transform-origin: left top;
+  transform: translateY(var(--py, 0px)) scale(var(--sx), var(--sy));
+  transition:
+    transform var(--glide),
+    box-shadow 240ms ease;
+  box-shadow:
+    0 1px 2px rgba(17, 17, 17, 0.08),
+    0 10px 24px -14px rgba(17, 17, 17, 0.2);
+}
+
+/* The article on show carries the accent along its top edge. */
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(4px / var(--sy));
+  background: var(--hn-blue);
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.card[data-slot="centre"] .paper::before {
+  opacity: 1;
+}
+
+.card[data-slot="centre"] .paper {
+  box-shadow:
+    0 1px 2px rgba(17, 17, 17, 0.08),
+    0 24px 48px -28px rgba(17, 17, 17, 0.3);
+}
+
+/* The large card starts at the top of the row, so its publication, date and name stay where they
+   are from one article to the next; the small cards sit level with the row's middle. */
+.full,
+.compact {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: var(--hn-around);
+  opacity: 0;
+  transition:
+    opacity 130ms ease-out,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.full {
+  width: 100%;
+}
+
+.compact {
+  top: calc((var(--stage, 440px) - var(--side, 200px)) / 2);
+  width: calc(100% * 20 / 56);
+  height: var(--side, auto);
+}
+
+.card[data-slot="centre"] .full,
+.card[data-slot="before"] .compact,
+.card[data-slot="after"] .compact {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 240ms cubic-bezier(0.23, 1, 0.32, 1) 130ms;
+}
+
+/* Going round the back, and while the row is being measured, nothing travels. */
+.card[data-round="true"],
+.card[data-round="true"] .paper,
+.track[data-ready="false"] .card,
+.track[data-ready="false"] .paper {
+  transition: none;
+}
+
+/* ---------- A card's contents ---------- */
+.identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hn-in) var(--hn-around);
+}
+
+.identity img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left;
+}
+
+.name {
+  margin-top: var(--hn-around);
+}
+
+.meta {
+  margin-top: var(--hn-in);
+}
+
+.text {
+  margin-top: var(--hn-around);
+  text-wrap: pretty;
+}
+
+/* A line from the article sits in a soft grey box; a person's own words are italic and blue. */
+.line {
+  margin: var(--hn-around) 0 0;
+  padding: var(--hn-around);
+  background: var(--hn-soft);
+  text-wrap: pretty;
+}
+
+/* Every line in a grey bar is set the same way, blue and italic, whether or not it is a quotation;
+   only a quotation carries quotation marks. */
+.line,
+.quote p {
+  font-style: italic;
+  color: var(--hn-blue);
+}
+
+/* Links: bold words. Blue under the cursor and on keyboard focus. */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--hn-around);
+  margin-top: 14px;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--hn-ink);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.links {
+  margin-bottom: -10px;
+}
+
+/* The small card: publication, date under it, the article's name. The whole card is the button. */
+.compact .identity {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.pick {
+  appearance: none;
+  display: block;
+  width: 100%;
+  margin: var(--hn-around) 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-wrap: balance;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.pick::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.pick:focus-visible {
+  outline: none;
+  color: var(--hn-blue);
+}
+
+.pick:active {
+  color: var(--hn-blue);
+}
+
+/* Pressed: the small card's words sink a little and its shadow tightens, so the press is felt at once. */
+.compact {
+  transform-origin: center;
+}
+
+.card:has(.pick:active) .compact {
+  transform: scale(0.97);
+  transition:
+    opacity 130ms ease-out,
+    transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.card:has(.pick:active) .paper.paper {
+  box-shadow: 0 1px 2px rgba(17, 17, 17, 0.14);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .links a:hover,
+  .pick:hover {
+    color: var(--hn-blue);
+  }
+  .card:has(.pick:hover) .paper {
+    box-shadow:
+      0 1px 2px rgba(17, 17, 17, 0.1),
+      0 24px 40px -20px rgba(17, 17, 17, 0.4);
+  }
+}
+
+/* ---------- Media enquiries: one row under the cards, on the cards' own three places ---------- */
+.media {
+  display: grid;
+  gap: var(--hn-in);
+  margin-top: var(--hn-in);
+}
+
+.mediaText {
+  display: grid;
+  gap: var(--hn-in);
+  max-width: 700px;
+}
+
+.mediaText p {
+  text-wrap: pretty;
+}
+
+.mail {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  color: var(--hn-ink);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mail:hover {
+    color: var(--hn-blue);
+  }
+}
+
+.mail:focus-visible {
+  outline: none;
+  color: var(--hn-blue);
+}
+
+@media (min-width: 1200px) {
+  .media {
+    grid-template-columns: 20% 56% 20%;
+    column-gap: 2%;
+    align-items: first baseline;
+  }
+  /* The address keeps its 44px of touch height without pushing the row taller. */
+  .mail {
+    margin-block: -10px;
+  }
+}
+
+/* ---------- Narrower: the cards in a row, swiped sideways, one card to a screen ---------- */
+@media (max-width: 1199px) {
+  .track {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    height: auto;
+    margin: calc(var(--hn-around) - 8px) calc(var(--hn-page-x) * -1) -40px;
+    padding: 8px var(--hn-page-x) 48px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--hn-page-x);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    opacity: 1;
+  }
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+  .card {
+    position: relative;
+    top: auto;
+    flex: 0 0 calc(100% - 20px);
+    width: auto;
+    height: auto;
+    background: var(--hn-paper);
+    transform: none;
+    transition: none;
+    pointer-events: auto;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    box-shadow:
+      inset 0 4px 0 var(--hn-blue),
+      0 1px 2px rgba(17, 17, 17, 0.08),
+      0 10px 24px -14px rgba(17, 17, 17, 0.2);
+  }
+  .paper,
+  .compact {
+    display: none;
+  }
+  .full {
+    position: static;
+    padding: 28px var(--hn-around) var(--hn-around);
+    opacity: 1;
+    pointer-events: auto;
+    transition: none;
+  }
+}
+
+@media (max-width: 799px) {
+  .head.head {
+    flex-wrap: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .card,
+  .paper,
+  .paper::before,
+  .full,
+  .compact {
+    transition: none !important;
+  }
+}
+
+/* Desktop: the page is one frame. It fills the window, the site's footer is left off and there is
+   nothing below to scroll to; every page is one click away in the bar. */
+@media (min-width: 1200px) {
+  .section.section {
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+  :global(body:has([data-press-page])) :global(.site-shell) > footer {
+    display: none;
+  }
+}

@@ -6,6 +6,7 @@ import { researchEditions, researchFranchise, researchListing } from "@/content/
 import { pageMetadata } from "@/lib/metadata";
 import { aiSearchFeaturedPress, clientStats, researchCommission, researchWhyNow } from "@/content/site";
 import { LastWordMark } from "@/components/last-word-mark";
+import { HomeNextMotion } from "@/components/home-next/home-next-motion";
 import { BreadcrumbSchema } from "@/components/breadcrumb-schema";
 
 const hasPublishedEdition = researchEditions.some(
@@ -29,11 +30,11 @@ export default function ResearchIndexPage() {
   return (
     <div className={`${styles.researchIndex} home-4b research-page research-index`} data-research-page>
       <BreadcrumbSchema items={[{ name: "Research", path: "/research" }]} />
+      <HomeNextMotion />
       <header className="research-index-masthead">
         <div className="editorial-container research-index-masthead__shell">
-          <p className={styles.kicker}>Studio Baggio research</p>
           <div className="research-index-masthead__frame">
-            <h1>
+            <h1 data-hn-wipe>
               <LastWordMark text={researchFranchise.name} />
             </h1>
           </div>
@@ -54,7 +55,10 @@ export default function ResearchIndexPage() {
           </div>
 
           <div className={styles.editions} aria-labelledby="research-editions-title">
-            <p className={styles.label} id="research-editions-title">Latest editions</p>
+            <h2 className={`${styles.whyTitle} ${styles.editionsTitle}`} id="research-editions-title" data-hn-wipe>
+              Latest editions
+              <i className={styles.whyMark} aria-hidden="true" />
+            </h2>
             <ul className={styles.editionGrid}>
               {editions.map((edition) => (
                 <li key={edition.href} className={styles.editionCard}>
@@ -75,7 +79,7 @@ export default function ResearchIndexPage() {
           </div>
 
           <section className={styles.whyNow} aria-labelledby="research-why-now">
-            <h2 id="research-why-now" className={styles.whyTitle}>
+            <h2 id="research-why-now" className={styles.whyTitle} data-hn-wipe>
               {researchWhyNow.label}
               <i className={styles.whyMark} aria-hidden="true" />
             </h2>

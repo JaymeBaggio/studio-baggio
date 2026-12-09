@@ -174,7 +174,7 @@ export default function HomeNextPage() {
         Skip to content
       </a>
 
-      <div className={s.bar} data-hn-bar>
+      <div className={s.bar} data-on="true">
         <div className={m.barStart}>
           <MenuControl />
           <a
@@ -195,35 +195,6 @@ export default function HomeNextPage() {
       </div>
 
       <header className={s.hero} id="top" data-hn-hero>
-        <a
-          className={`${s.wordmark} ${s.wordmarkLarge} ${s.enter} ${m.wideGhost}`}
-          href="#top"
-          aria-label="Studio Baggio"
-        >
-          STUDIO BAGGIO
-          <i aria-hidden="true" />
-        </a>
-        <MenuControl className={`${m.inHero} ${s.enter}`} />
-        <div className={`${m.heroRow} ${s.enter}`}>
-          <a className={s.wordmark} href="#top" aria-label="Studio Baggio">
-            STUDIO BAGGIO
-            <i aria-hidden="true" />
-          </a>
-          <MenuRow links={footerLinks} />
-          <a className={s.button} href={enquireHref}>
-            <span className={s.buttonLabel}>
-              <span>{actionLabel}</span>
-            </span>
-          </a>
-        </div>
-        <a
-          className={`${s.button} ${s.heroAction} ${s.enter} ${m.wideHide}`}
-          href={enquireHref}
-        >
-          <span className={s.buttonLabel}>
-            <span>{actionLabel}</span>
-          </span>
-        </a>
         <div className={s.heroCopy}>
           <h1 className={s.heroTitle} data-hn-hero-title>
             <span className={s.heroLine}>

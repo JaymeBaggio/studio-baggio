@@ -22,23 +22,6 @@ const scanOut = CustomEase.create("hnScanOut", "M0,0 C0.2,0.08 0.34,0.92 1,1");
 const settleOut = CustomEase.create("hnSettleOut", "M0,0 C0.16,0.82 0.34,1 1,1");
 
 export function HomeNextMotion() {
-  // Bar: on once the opening has left the screen.
-  useEffect(() => {
-    const hero = document.querySelector<HTMLElement>("[data-hn-hero]");
-    const bar = document.querySelector<HTMLElement>("[data-hn-bar]");
-    if (!hero || !bar) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        bar.dataset.on = entry.isIntersecting ? "false" : "true";
-      },
-      { rootMargin: "-64px 0px 0px 0px", threshold: 0 },
-    );
-    observer.observe(hero);
-    return () => {
-      observer.disconnect();
-    };
-  }, []);
-
   // Magnetic: with a mouse, buttons and controls lean towards the cursor as it comes near and ease
   // back when it leaves; a card leans a little under it. Text links do not lean: in a list each one
   // dragged its neighbours about, so a text link only turns blue. The lean is set on the element's

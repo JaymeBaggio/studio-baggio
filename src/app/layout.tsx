@@ -114,6 +114,16 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="en" className={aileron.variable}>
       <body suppressHydrationWarning>
+        {/* Runs before anything is painted. It marks that scripts are on, so a part that is drawn in
+            starts hidden instead of showing, vanishing and then arriving. The mark is lifted after
+            four seconds whatever happens, so nothing can stay hidden. */}
+        <script
+          id="studio-baggio-entrance-mark"
+          dangerouslySetInnerHTML={{
+            __html:
+              'document.body.setAttribute("data-hn-js","");setTimeout(function(){document.body.removeAttribute("data-hn-js")},4000)'
+          }}
+        />
         {/* Plain JSON-LD in the server HTML: AI crawlers run no JavaScript, so a
             next/script injection would hide the organisation from them. */}
         <script

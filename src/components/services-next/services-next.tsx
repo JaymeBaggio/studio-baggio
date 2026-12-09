@@ -302,7 +302,7 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
         Skip to content
       </a>
 
-      <div className={s.bar} data-hn-bar>
+      <div className={s.bar} data-on="true">
         <div className={m.barStart}>
           <MenuControl />
           <a className={s.wordmark} href="/" aria-label="Studio Baggio, home">
@@ -319,28 +319,6 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
       </div>
 
       <header className={s.hero} id="top" data-hn-hero>
-        <a className={`${s.wordmark} ${s.wordmarkLarge} ${s.enter} ${m.wideGhost}`} href="/" aria-label="Studio Baggio, home">
-          STUDIO BAGGIO
-          <i aria-hidden="true" />
-        </a>
-        <MenuControl className={`${m.inHero} ${s.enter}`} />
-        <div className={`${m.heroRow} ${s.enter}`}>
-          <a className={s.wordmark} href="/" aria-label="Studio Baggio, home">
-            STUDIO BAGGIO
-            <i aria-hidden="true" />
-          </a>
-          <MenuRow links={footerLinks} current="/services" />
-          <a className={s.button} href={enquireHref}>
-            <span className={s.buttonLabel}>
-              <span>{actionLabel}</span>
-            </span>
-          </a>
-        </div>
-        <a className={`${s.button} ${s.heroAction} ${s.enter} ${m.wideHide}`} href={enquireHref}>
-          <span className={s.buttonLabel}>
-            <span>{actionLabel}</span>
-          </span>
-        </a>
         <div className={s.heroCopy}>
           <h1 className={s.heroTitle} data-hn-hero-title>
             <span className={s.nowrap}>
@@ -412,15 +390,12 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
               <p className={s.grey}>
                 {"Alternatively, start with a 90\u2011day programme to identify and prioritise opportunities, implement an agreed solution and measure its effectiveness."}
               </p>
-              <p>
+              <p className={s.grey}>
                 We lead the research, strategy, solution design, development and implementation, working alongside your
                 existing teams and infrastructure.
               </p>
             </div>
           </div>
-          <p className={w.label} data-hn-fade>
-            Selected areas of implementation
-          </p>
           <div className={w.areasList} data-hn-group>
             <Area
               id="commercial-intelligence"
@@ -514,11 +489,11 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
             >
               <p className={w.label}>What we build</p>
               <Points items={toolKinds} />
+              <div className={w.proof}>
+                <p>Specific systems, software and research can also be commissioned directly.</p>
+              </div>
             </Area>
           </div>
-          <p className={`${s.heading} ${w.closing}`} data-hn-fade>
-            Specific systems, software and research can also be commissioned directly.
-          </p>
         </div>
       </section>
 
@@ -570,9 +545,10 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
             </div>
           </div>
           <div className={w.foot} data-hn-group>
-            <p className={w.label} data-hn-item>
+            <h2 className={`${s.title} ${w.studiesTitle}`} data-hn-wipe>
               Selected published research
-            </p>
+              <i className={s.mark} aria-hidden="true" />
+            </h2>
             <div className={w.studies}>
               {studies.map((study) => (
                 <a key={study.href} className={`${v.quoteCard} ${w.study}`} href={study.href} data-hn-item>

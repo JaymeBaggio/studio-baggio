@@ -7,6 +7,7 @@ import {
 } from "@/components/home-next/software-carousel";
 import { products } from "@/components/home-next/software-options";
 import { workItems, type WorkItem } from "@/content/work";
+import { HomeNextMotion } from "@/components/home-next/home-next-motion";
 import s from "@/components/home-next/home-next.module.css";
 import v from "@/components/home-next/home-sections.module.css";
 import p from "./products-next.module.css";
@@ -301,6 +302,7 @@ const extras = Object.fromEntries(products.map((product) => [product.id, firstOf
 export function ProductsNext() {
   return (
     <div className={s.page} data-products>
+      <HomeNextMotion />
       <SoftwareCarousel page links={links} sections={sections} extras={extras} />
     </div>
   );
