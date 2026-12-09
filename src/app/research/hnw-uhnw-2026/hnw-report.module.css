@@ -12,8 +12,8 @@
 .hero,
 .band,
 .body {
-  --h-page: 72px;
-  --h-page-line: 80px;
+  --h-page: 48px;
+  --h-page-line: 56px;
   --h-display: 48px;
   --h-display-line: 56px;
   --h-heading: 24px;
@@ -31,19 +31,19 @@
 
 /* The opening, on the homepage's system: the bar's height, then a section's space above and below. */
 .hero {
-  padding: 160px 0 96px;
+  padding: 88px 0 96px;
 }
 
+/* The title opens the page; no small line over it. */
 .kicker {
-  margin: 0;
-  color: var(--h-grey);
+  display: none;
 }
 
 .h1,
 .title {
   margin: 0;
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   text-wrap: balance;
 }
 
@@ -71,10 +71,7 @@
   min-width: 0;
   padding: var(--h-around);
   background: #fff;
-  box-shadow:
-    0 1px 2px rgba(17, 17, 17, 0.1),
-    0 6px 20px rgba(17, 17, 17, 0.06),
-    0 20px 32px -24px rgba(17, 17, 17, 0.18);
+  box-shadow: 0 1px 2px rgba(17, 17, 17, 0.08), 0 24px 48px -28px rgba(17, 17, 17, 0.3);
 }
 
 /* A card's title at the heading size; the text under it in grey at the reading size. */
@@ -100,7 +97,7 @@
   display: grid;
   gap: var(--h-around);
   align-items: end;
-  margin-top: var(--h-in);
+  margin-top: 0;
 }
 
 .standfirst {
@@ -112,8 +109,8 @@
 .method.method {
   max-width: none;
   margin: 0;
-  padding-top: var(--h-around);
-  border-top: 4px solid var(--r-blue);
+  padding-top: 0;
+  border-top: 0;
 }
 
 /* An organisation's icon inside a sentence, held to its name. */
@@ -135,7 +132,7 @@
    figures, each inside its sentence. */
 .why {
   padding: var(--h-pad);
-  border-top: 4px solid var(--r-blue);
+  border-top: 0;
 }
 
 .whyStatement {
@@ -332,15 +329,14 @@
   display: block;
   height: 12px;
   background: #ececec;
-  border-radius: 0 4px 4px 0;
+  border-radius: 0;
 }
 
 .barFill {
   display: block;
   height: 100%;
-  /* Soft at the baseline, the full blue only at the bar's end: tints of the one blue. */
-  background: linear-gradient(90deg, #cfdcfb 0%, #7ea1f3 55%, var(--r-blue) 100%);
-  border-radius: 0 4px 4px 0;
+  background: var(--r-blue);
+  border-radius: 0;
   transition: filter 160ms ease;
 }
 
@@ -425,7 +421,7 @@
 
 /* The second measure in a pair is drawn in neutral grey. */
 .barFillGrey {
-  background: linear-gradient(90deg, #e4e4e4 0%, #b9b9b9 55%, #767676 100%);
+  background: #9a9a9a;
 }
 
 /* The three platforms side by side: icon and name, the figure under it. */
@@ -499,7 +495,7 @@
   margin-top: 48px;
   padding: 0;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 0;
 }
 
 .table {
@@ -823,13 +819,13 @@
   .hero,
   .band,
   .body {
-    --h-page: 54px;
-    --h-page-line: 60px;
+    --h-page: 36px;
+    --h-page-line: 44px;
     --h-display: 36px;
     --h-display-line: 44px;
   }
   .hero {
-    padding: 104px 0 72px;
+    padding: 88px 0 72px;
   }
   .band,
   .body {
@@ -868,5 +864,12 @@
     padding-inline: 16px;
     white-space: normal;
     text-align: center;
+  }
+}
+
+/* Phone: the action is 44 high. */
+@media (max-width: 899px) {
+  .button {
+    padding-block: 10px;
   }
 }

@@ -7,7 +7,7 @@ export function SysTitle({ text }: { text: string }) {
   const head = cut === -1 ? "" : clean.slice(0, cut + 1);
   const last = cut === -1 ? clean : clean.slice(cut + 1);
   return (
-    <h1 className={styles.title} data-hn-wipe>
+    <h1 className={styles.title}>
       {head}
       <span className={styles.nowrap}>
         {last}

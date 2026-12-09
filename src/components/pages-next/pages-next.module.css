@@ -1,22 +1,22 @@
 /* About and Contact on the December 2026 system. Tokens come from .page in home-next.module.css:
-   three text sizes, 48/56, 24/32 and 16/24 (Contact's title alone is a step above); spacings 8,
+   three text sizes, 48/56, 24/32 and 16/24 (the page title is 48/56 as everywhere); spacings 8,
    24, 48, 96; blue as an accent only. About is built from sections the site already has: the founder section for its
    opening, the two Services section layouts under it. No line is drawn round any box. */
 .open {
-  padding: 160px 0 var(--hn-section);
+  padding: 88px 0 var(--hn-section);
 }
 
 .h1 {
-  font-size: 72px;
-  line-height: 80px;
-  letter-spacing: -0.01em;
+  font-size: var(--hn-display);
+  line-height: var(--hn-display-line);
+  letter-spacing: normal;
   text-wrap: balance;
 }
 
 .h1 .mark {
-  width: 0.17em;
-  height: 0.17em;
-  margin-left: 0.07em;
+  width: 8px;
+  height: 8px;
+  margin-left: 4px;
 }
 
 /* The detail under the opening sentence: each paragraph a thought, a line space between them. */
@@ -165,7 +165,7 @@
    The form is in view whole on a laptop screen. */
 .contact {
   min-height: 100svh;
-  padding: 160px 0 var(--hn-section);
+  padding: 88px 0 var(--hn-section);
   background: var(--hn-soft);
 }
 
@@ -304,11 +304,7 @@
 @media (max-width: 899px) {
   .open,
   .contact {
-    padding-top: 112px;
-  }
-  .h1 {
-    font-size: 54px;
-    line-height: 60px;
+    padding-top: 88px;
   }
   /* Phone: the photo first and small with its role, then the text, as the founder section does. */
   .portrait {
@@ -321,9 +317,3 @@
   }
 }
 
-@media (max-width: 399px) {
-  .h1 {
-    font-size: 44px;
-    line-height: 52px;
-  }
-}

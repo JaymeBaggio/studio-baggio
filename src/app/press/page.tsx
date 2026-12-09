@@ -136,7 +136,7 @@ export default function PressPage() {
         <HomeNextMotion />
         <PressCarousel title={pressPage.title} items={items}>
           <div className={c.media}>
-            <h2 className={s.heading} data-hn-wipe>
+            <h2 className={s.heading} style={{ fontWeight: 700 }} data-hn-wipe>
               {sentenceCase(pressPage.media.eyebrow)}
               <i className={s.mark} aria-hidden="true" />
             </h2>

@@ -1425,3 +1425,7 @@
   padding: var(--sys-section) 0 !important;
   border: 0 !important;
 }
+
+.referenceReport.referenceReport.referenceReport.referenceReport.referenceReport :global(.fa3-masthead h1) {
+  margin: 0 !important;
+}

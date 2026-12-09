@@ -382,6 +382,19 @@
   }
 }
 
+.research-page.research-page .fa3-section :is(div, header):has(> .fa3-kicker) > h2:not(.law-report__visually-hidden) {
+  max-width: 34ch !important;
+  margin: 0 !important;
+  font-size: var(--sys-heading) !important;
+  line-height: var(--sys-heading-line) !important;
+}
+
+.research-page.research-page :is(.fa3-masthead__title, .fa3-masthead__intro, .fa3-masthead__copy) {
+  align-self: start;
+  margin-top: 0;
+  padding-top: 0;
+}
+
 /* ---------- Shared pieces any page can use ---------- */
 
 .sys-text { color: var(--sys-ink); font-size: var(--sys-text); font-weight: 400; line-height: var(--sys-text-line); letter-spacing: normal; text-transform: none; }
@@ -582,4 +595,52 @@
   .home-4b.insight-article-page.insight-article-page .insight-article-body a:hover {
     color: var(--sys-blue);
   }
+}
+
+/* ---------- About ---------- */
+
+.home-4b.ab-page.ab-page .ab-borderline,
+.home-4b.ab-page.ab-page .ab-col-right::before {
+  display: none;
+}
+
+.home-4b.ab-page.ab-page .ab-svc-row,
+.home-4b.ab-page.ab-page .ab-svc-row:first-of-type {
+  padding: 4px 0;
+  border: 0;
+}
+
+.home-4b.ab-page.ab-page .ab-cta {
+  min-height: 40px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 899px) {
+  .home-4b.ab-page.ab-page .ab-cta {
+    min-height: 44px;
+  }
+}
+
+/* Report openings: the title sits 24 under the bar, as on every page. */
+.research-page.research-page.research-page .fa3-masthead {
+  display: block !important;
+  min-height: 0 !important;
+  padding: calc(64px + var(--sys-around)) 0 var(--sys-section) !important;
+}
+
+.research-page.research-page.research-page .fa3-masthead__grid {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  align-items: start !important;
+}
+
+.research-page.research-page.research-page :is(.fa3-masthead__title, .fa3-masthead__intro) {
+  align-self: start !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.research-page.research-page.research-page .fa3-masthead__title h1 {
+  margin-top: 0 !important;
 }

@@ -103,6 +103,16 @@
   font-weight: 700;
 }
 
+/* A product is a name: bold, closed with the small blue square. */
+.name::after {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-left: 4px;
+  background: var(--hn-blue);
+}
+
 .points.points {
   margin-top: 0;
   max-width: 720px;

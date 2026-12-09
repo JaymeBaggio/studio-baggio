@@ -46,7 +46,7 @@
 
 /* The page's own action: the site's filled button, in blue. */
 .visit.visit {
-  min-height: 44px;
+  min-height: 40px;
   background: var(--hn-blue);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.28),
@@ -148,5 +148,24 @@
 @media (prefers-reduced-motion: reduce) {
   .visit.visit {
     transition: none;
+  }
+}
+
+/* Section names are names: bold. Supporting text is grey. */
+.words h2,
+.uses h2,
+.box h2 {
+  font-weight: 700;
+}
+
+.words p,
+.uses li,
+.box p {
+  color: var(--hn-grey);
+}
+
+@media (max-width: 899px) {
+  .visit.visit {
+    min-height: 44px;
   }
 }
