@@ -57,14 +57,14 @@ function useInterestForm(variant: Variant) {
 function StatusLine({ status, className = "" }: { status: Status; className?: string }) {
   if (status.tone === "success") {
     return (
-      <p className={`text-sm text-ink ${className}`} role="status" aria-live="polite">
+      <p className={`sys-text ${className}`} role="status" aria-live="polite">
         {privateDataset.success}
       </p>
     );
   }
   if (status.tone === "error") {
     return (
-      <p className={`text-sm text-[#b42318] ${className}`} role="alert" aria-live="assertive">
+      <p className={`sys-text sys-bold ${className}`} role="alert" aria-live="assertive">
         {status.message}
       </p>
     );
@@ -87,13 +87,12 @@ function CardBody({ onClose, id, layout = "stack", content = privateDataset }: {
 
   return (
     <>
-      <div className="h-[3px] w-full bg-[color:var(--sb-accent-blue)]" aria-hidden="true" />
-      <div className={layout === "split" ? "relative grid gap-6 p-6 lg:grid-cols-2 lg:gap-10 lg:px-8 lg:py-6" : layout === "tight" ? "relative p-5" : "relative p-6"}>
+            <div className={layout === "split" ? "relative grid gap-6 p-6 lg:grid-cols-2 lg:gap-12" : "relative p-6"}>
        <div>
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-[12px] uppercase tracking-[0.16em] text-ink/60">{content.kicker}</p>
-            <h2 id={`${id}-title`} className="mt-1.5 text-[24px] leading-[1.15] text-ink">
+            <p className="sys-text sys-grey">{content.kicker}</p>
+            <h2 id={`${id}-title`} className="mt-2 sys-heading">
               {content.title}
             </h2>
           </div>
@@ -113,27 +112,27 @@ function CardBody({ onClose, id, layout = "stack", content = privateDataset }: {
 
         <ul className="mt-4">
           {content.stats.map((stat) => (
-            <li key={stat.value} className="border-t border-ink/10 py-3 text-[17px] leading-snug text-ink">
-              <strong className="mr-2 text-[28px] font-medium leading-none text-[color:var(--sb-accent-blue)]">{stat.value}</strong>
+            <li key={stat.value} className="pt-4 sys-text">
+              <strong className="block sys-heading">{stat.value}</strong>
               {stat.copy}
-              <span className="mt-1.5 block text-[11px] uppercase tracking-[0.08em] text-ink/60">{stat.source}</span>
+              <span className="block sys-text sys-grey">{stat.source}</span>
             </li>
           ))}
         </ul>
        </div>
 
-       <div className={layout === "split" ? "lg:border-l lg:border-ink/10 lg:pl-10" : ""}>
-        <div className={layout === "split" ? "border-t border-ink/10 lg:border-t-0" : "mt-1 border-t border-ink/10"}>
+       <div className={layout === "split" ? "" : ""}>
+        <div className={layout === "split" ? "" : "mt-4"}>
           {content.points.map((point, index) => {
             const isOpen = openRow === index;
             return (
-              <div key={point.label} className="border-b border-ink/10 py-2.5">
+              <div key={point.label} className="py-2">
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={`${id}-row-${index}`}
                   onClick={() => setOpenRow(isOpen ? null : index)}
-                  className="focus-ring flex w-full cursor-pointer items-center justify-between gap-4 text-left text-[16px] text-ink"
+                  className="focus-ring flex w-full cursor-pointer items-center justify-between gap-4 text-left sys-text sys-bold"
                 >
                   <span>{point.label}</span>
                   <svg
@@ -145,7 +144,7 @@ function CardBody({ onClose, id, layout = "stack", content = privateDataset }: {
                   </svg>
                 </button>
                 {isOpen ? (
-                  <p id={`${id}-row-${index}`} className="mt-2 text-[16px] leading-snug text-ink/80">
+                  <p id={`${id}-row-${index}`} className="mt-2 sys-text sys-grey">
                     {point.copy}
                   </p>
                 ) : null}
@@ -154,7 +153,7 @@ function CardBody({ onClose, id, layout = "stack", content = privateDataset }: {
           })}
         </div>
 
-        <p className="mt-3 text-[14px] leading-snug text-ink/60">{content.body}</p>
+        <p className="mt-4 sys-text sys-grey">{content.body}</p>
 
         <form
           className="mt-4"
@@ -176,7 +175,7 @@ function CardBody({ onClose, id, layout = "stack", content = privateDataset }: {
             className="absolute -left-[9999px] h-px w-px opacity-0"
           />
           {askOpen ? (
-            <div className="flex min-h-12 items-stretch border border-ink">
+            <div className="flex min-h-11 items-stretch bg-[color:var(--sys-soft)]">
               <label className="flex min-w-0 flex-1 items-center">
                 <span className="sr-only">Work email</span>
                 <input
@@ -187,7 +186,7 @@ function CardBody({ onClose, id, layout = "stack", content = privateDataset }: {
                   placeholder="Work email"
                   required
                   autoFocus
-                  className="fa3-dataset-input h-full w-full border-0 bg-transparent px-4 py-2 text-[17px] text-ink placeholder:text-ink/40"
+                  className="fa3-dataset-input h-full w-full border-0 bg-transparent px-4 py-2 sys-text placeholder:text-ink/40"
                 />
               </label>
               <button
@@ -208,7 +207,7 @@ function CardBody({ onClose, id, layout = "stack", content = privateDataset }: {
                 setOpenRow(null);
                 setAskOpen(true);
               }}
-              className="focus-ring inline-flex min-h-12 w-full items-center justify-center bg-ink px-4 py-3 text-[15px] uppercase tracking-[0.06em] text-white transition-colors hover:bg-[color:var(--sb-accent-blue)]"
+              className="sys-button focus-ring"
             >
               {content.button}
             </button>
@@ -302,7 +301,7 @@ export function PrivateDatasetCard({ content = privateDataset }: { content?: Pri
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: prefersReducedMotion ? 0 : 12, transition: { duration: 0.18 } }}
               transition={transition}
-              className="fa3-dataset-card pointer-events-auto relative w-[420px] border border-ink/15 bg-white shadow-[0_2px_6px_rgba(20,20,20,0.06),0_26px_60px_rgba(20,20,20,0.18)]"
+              className="fa3-dataset-card sys-card pointer-events-auto relative w-[420px]"
               aria-labelledby={`${id}-title`}
             >
               <CardBody onClose={() => setOpen(false)} id={id} content={content} />
@@ -320,15 +319,15 @@ export function PrivateDatasetCard({ content = privateDataset }: { content?: Pri
                 type="button"
                 onClick={() => setOpen(true)}
                 aria-expanded={false}
-                className="focus-ring inline-flex items-center gap-3.5 border border-ink bg-white py-3.5 pl-5 pr-9 text-left text-ink shadow-[0_10px_30px_rgba(20,20,20,0.12)] transition-colors hover:bg-ink hover:text-white"
+                className="sys-card focus-ring inline-flex items-center gap-3 py-3 pl-6 pr-10 text-left"
               >
                 <span
                   className="h-1.5 w-1.5 flex-none rounded-full bg-[color:var(--sb-accent-blue)]"
                   aria-hidden="true"
                 />
                 <span className="flex flex-col gap-1">
-                  <span className="text-[13px] uppercase leading-none tracking-[0.1em]">{content.kicker}</span>
-                  <span className="text-[13px] leading-none text-ink/60 transition-colors group-hover:text-white/70">
+                  <span className="sys-text sys-bold">{content.kicker}</span>
+                  <span className="sys-text sys-grey">
                     {content.pillLine}
                   </span>
                 </span>
@@ -337,7 +336,7 @@ export function PrivateDatasetCard({ content = privateDataset }: { content?: Pri
                 type="button"
                 onClick={dismiss}
                 aria-label="Hide"
-                className="focus-ring absolute -right-2.5 -top-2.5 flex h-6 w-6 items-center justify-center rounded-full border border-ink/25 bg-white text-ink/60 shadow-sm transition-colors hover:text-ink"
+                className="focus-ring absolute -right-2.5 -top-2.5 flex h-6 w-6 items-center justify-center rounded-full bg-white text-ink/60 shadow-sm transition-colors hover:text-ink"
               >
                 <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
                   <path d="M1 1l8 8M9 1L1 9" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
@@ -350,7 +349,7 @@ export function PrivateDatasetCard({ content = privateDataset }: { content?: Pri
 
       {/* Phones and narrow windows: the card sits under the masthead. */}
       <section className="editorial-container pb-4 pt-10 lg:hidden" aria-labelledby={`${id}-static-title`}>
-        <div className="relative border border-ink/15 bg-white shadow-[0_2px_6px_rgba(20,20,20,0.06),0_18px_44px_rgba(20,20,20,0.14)]">
+        <div className="sys-card relative">
           <CardBody id={`${id}-static`} content={content} />
         </div>
       </section>
@@ -363,7 +362,7 @@ export function PrivateDatasetBox({ content = privateDataset }: { content?: Priv
   const id = useId();
   return (
     <aside
-      className="fa3-dataset-box border border-ink/15 bg-white shadow-[0_2px_6px_rgba(20,20,20,0.06),0_14px_36px_rgba(20,20,20,0.10)]"
+      className="fa3-dataset-box sys-card"
       aria-labelledby={`${id}-title`}
     >
       <CardBody id={id} layout="tight" content={content} />

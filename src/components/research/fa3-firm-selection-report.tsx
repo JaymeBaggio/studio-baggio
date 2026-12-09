@@ -262,7 +262,7 @@ export function Fa3QuestionExplorer({
                             <>
                             <span>{String(index + 1).padStart(2, "0")}</span>
                             <strong>{studyQuestion.query_text}</strong>
-                              <small>View results →</small>
+                              <small>View results</small>
                             </>
                           }
                         >
@@ -588,7 +588,7 @@ export function Fa3BreadthExplorer({
                         trigger={
                           <>
                             <span>{entity.canonical_name}</span>
-                            <small aria-hidden="true">View results →</small>
+                            <small aria-hidden="true">View results</small>
                           </>
                         }
                       >
@@ -793,7 +793,7 @@ export function Fa3MethodDrawer() {
             href="#fa3-questions-title"
             onClick={closeDrawer}
           >
-            View the questions →
+            View the questions
           </Link>
         </div>
       )}

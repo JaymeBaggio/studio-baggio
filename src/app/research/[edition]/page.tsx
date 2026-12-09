@@ -180,7 +180,7 @@ export default async function ResearchEditionPage({ params }: ResearchEditionPag
         <div className="editorial-container">
           <p>Want to know where your firm appears in AI search?</p>
           <Link href="/services?utm_content=research-inline-cta#seo-and-ai-search-opportunity-audit">
-            See what the {seoSearchPlanName} covers →
+            See what the {seoSearchPlanName} covers
           </Link>
         </div>
       </aside>

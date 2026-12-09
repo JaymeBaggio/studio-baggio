@@ -163,7 +163,7 @@ export function SportsLawMethodDrawer() {
       eyebrow="About the study"
       title="How this study was run"
       triggerClassName="fa3-method-trigger"
-      trigger="View method →"
+      trigger="View method"
     >
       {(closeDrawer) => (
         <div className="fa3-method-content">
@@ -224,7 +224,7 @@ export function SportsLawMethodDrawer() {
             href="#sports-question-explorer"
             onClick={closeDrawer}
           >
-            View all 90 questions →
+            View all 90 questions
           </a>
         </div>
       )}
@@ -531,7 +531,7 @@ export function SportsEntityExplorer({
               aria-label={`Show more names. ${visible.length - limit} remaining.`}
               onClick={() => setLimit(limit + 20)}
             >
-              Show more names <span aria-hidden="true">→</span>
+              Show more names
             </button>
           </p>
         ) : null}
@@ -761,7 +761,7 @@ export function SportsQuestionExplorer({ questions }: { questions: SportsQuestio
                           <span>{question.id}</span>
                           <strong>{question.question}</strong>
                           <small>
-                            {question.leader ? `${question.leader} ${question.leaderAnswerCount}/9` : "No tracked leader"} →
+                            {question.leader ? `${question.leader} ${question.leaderAnswerCount}/9` : "No tracked leader"}
                           </small>
                         </>
                       }

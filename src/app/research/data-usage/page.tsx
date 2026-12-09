@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { PageReveals } from "@/components/page-reveals";
 import {
   researchDataUsageDate,
   researchDataUsagePath,
@@ -7,6 +6,8 @@ import {
 } from "@/lib/research-schema";
 import { pageMetadata } from "@/lib/metadata";
 import { BreadcrumbSchema } from "@/components/breadcrumb-schema";
+import { SysTitle } from "@/components/system/sys-title";
+import styles from "@/components/system/sys-page.module.css";
 
 const title = "Research data usage | Studio Baggio";
 const description =
@@ -48,44 +49,32 @@ const usageItems = [
 
 export default function ResearchDataUsagePage() {
   return (
-    <>
+    <main className={styles.page}>
       <BreadcrumbSchema items={[{ name: "Research", path: "/research" }, { name: "Research data usage", path: "/research/data-usage" }]} />
-      <PageReveals />
-      <div className="home-4b studio-page">
-        <section className="studio-page-hero">
-          <div className="editorial-container studio-page-frame">
-            <div>
-              <p className="eyebrow" data-reveal data-motion="label">Research data</p>
-              <h1 className="studio-page-title" data-split>
-                Using Studio Baggio research data.
-              </h1>
-              <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink/60">
-                These terms explain how Studio Baggio research may be cited and when permission
-                is required.
-              </p>
-              <p
-                id={`version-${researchDataUsageDate}`}
-                className="mt-3 text-sm uppercase tracking-[0.08em] text-ink/60"
-              >
-                Version {researchDataUsageVersion} · {researchDataUsageDate}
-              </p>
-            </div>
-          </div>
-        </section>
-        <section>
-          <div className="editorial-container">
-            <div className="studio-page-rows is-full">
-              {usageItems.map((item, index) => (
-                <article key={item.title} className="studio-page-row" data-reveal>
-                  <span className="studio-page-row-number">0{index + 1}</span>
-                  <h2 className="studio-page-row-title">{item.title}</h2>
-                  <p className="studio-page-row-copy">{item.body}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-      </div>
-    </>
+      <section className={styles.opening}>
+        <div className={styles.frame}>
+          <SysTitle text="Using Studio Baggio research data." />
+          <p className={styles.lead}>
+            These terms explain how Studio Baggio research may be cited and when permission
+            is required.
+          </p>
+          <p id={`version-${researchDataUsageDate}`} className={styles.text}>
+            Version {researchDataUsageVersion} · {researchDataUsageDate}
+          </p>
+        </div>
+      </section>
+      <section className={styles.body}>
+        <div className={styles.frame}>
+          <ul className={styles.cards}>
+            {usageItems.map((item) => (
+              <li key={item.title} className={styles.card}>
+                <h2 className={styles.cardTitle}>{item.title}</h2>
+                <p className={styles.cardText}>{item.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </main>
   );
 }

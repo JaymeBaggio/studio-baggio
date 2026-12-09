@@ -328,7 +328,7 @@ export function AiLiterateBusinessArticle() {
         </Item>
         <Item as="p" className="ail-download">
           <a href="/downloads/how-to-build-an-ai-literate-business-in-90-days.pdf" target="_blank" rel="noopener">
-            Download the PDF <span aria-hidden="true">→</span>
+            Download the PDF
           </a>
         </Item>
       </Reveal>

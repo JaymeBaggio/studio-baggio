@@ -580,7 +580,6 @@ function ArticleClosingCta({ heading, paragraphs, href = "/contact" }: { heading
           const label = paragraph.replace(/^→\s*/, "").replace(/\*\*/g, "");
           return (
             <Link href={href} key={paragraph}>
-              <span aria-hidden="true">→</span>
               <strong>{label}</strong>
             </Link>
           );
@@ -1580,9 +1579,6 @@ function ArticleMoreArticles({ articles }: { articles: InsightArticle[] }) {
           <Link className="insight-article-more-row" href={getInsightPath(related)} key={related.slug}>
             <span>{related.category}</span>
             <strong>{related.title}</strong>
-            <span className="insight-article-more-arrow" aria-hidden="true">
-              →
-            </span>
           </Link>
         ))}
       </div>
@@ -1617,7 +1613,7 @@ export default async function InsightArticlePage({ params }: ArticlePageProps) {
           <div className="editorial-container insight-article-hero-frame">
             <div className="insight-article-kicker-row">
               <Link href="/insights" className="insight-article-breadcrumb">
-                Insights <span aria-hidden="true">→</span> {article.category}
+                Insights <span aria-hidden="true">·</span> {article.category}
               </Link>
             </div>
             <h1 className="insight-article-hero-title">
@@ -1638,7 +1634,7 @@ export default async function InsightArticlePage({ params }: ArticlePageProps) {
               <div className="insight-article-actions">
                 {article.slug === ninetyDaysSlug ? (
                   <a className="insight-article-pdf-link" href="/downloads/how-to-build-an-ai-literate-business-in-90-days.pdf" target="_blank" rel="noopener">
-                    Download the PDF <span aria-hidden="true">→</span>
+                    Download the PDF
                   </a>
                 ) : null}
                 <InsightShareButton title={article.title} url={`${siteUrl}${getInsightPath(article)}`} />

@@ -15,6 +15,7 @@ import { metadata as siteMetadata } from "@/content/site";
 import { defaultTwitterImage, shareImageUrls, shareImages } from "@/lib/metadata";
 import { siteUrl } from "@/lib/utils";
 import "./globals.css";
+import "./system-skin.css";
 
 const aileron = localFont({
   src: [

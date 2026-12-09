@@ -17,8 +17,8 @@
   --sports-support-size: 15px;
   --sports-label-size: 11px;
   --sports-section-space: clamp(64px, 7vw, 104px);
-  color: var(--sports-ink);
-  background: var(--sports-paper);
+  color: var(--sys-ink);
+  background: var(--sys-paper);
 }
 
 .referenceReport :global(.editorial-container) {
@@ -27,12 +27,12 @@
 
 .referenceReport :global(.fa3-kicker) {
   margin: 0;
-  color: var(--sports-blue);
-  font-size: var(--sports-label-size);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  line-height: 1.3;
-  text-transform: uppercase;
+  color: var(--sys-ink);
+  font-size: var(--sys-text);
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: var(--sys-text-line);
+  text-transform: none;
 }
 
 .referenceReport.referenceReport :global(.fa3-masthead) {
@@ -42,7 +42,7 @@
   align-items: center;
   padding: clamp(112px, 11vw, 176px) 0 clamp(72px, 7vw, 112px) !important;
   border-bottom: 0;
-  background: var(--sports-paper);
+  background: var(--sys-paper);
 }
 
 .referenceReport :global(.fa3-masthead__grid) {
@@ -56,40 +56,40 @@
   width: 100%;
   max-width: none !important;
   margin: clamp(52px, 6vw, 88px) 0 0 !important;
-  font-size: var(--sports-display) !important;
+  font-size: var(--sys-title) !important;
   font-weight: 400 !important;
-  letter-spacing: -0.035em !important;
-  line-height: 1.02 !important;
+  letter-spacing: normal !important;
+  line-height: var(--sys-title-line) !important;
 }
 
 .referenceReport :global(.fa3-masthead__title h1 span) {
-  color: var(--sports-blue);
+  color: var(--sys-ink);
 }
 
 .referenceReport :global(.fa3-masthead__copy) {
   max-width: none;
   margin-top: 0;
-  border-left: 2px solid var(--sports-blue) !important;
-  padding-left: clamp(28px, 3.2vw, 52px) !important;
+  border-left: 0 !important;
+  padding-left: 0 !important;
 }
 
 .referenceReport.referenceReport :global(.fa3-masthead__copy > .fa3-masthead__standfirst) {
   margin: 0;
-  color: var(--sports-ink);
-  font-size: var(--sports-lead-size) !important;
+  color: var(--sys-ink);
+  font-size: var(--sys-heading) !important;
   font-weight: 400;
-  line-height: 1.45 !important;
+  line-height: var(--sys-heading-line) !important;
 }
 
 .referenceReport :global(.sports-law-report__standfirst-accent) {
-  color: var(--sports-blue);
+  color: var(--sys-ink);
 }
 
 .referenceReport.referenceReport :global(.fa3-masthead__copy > p:not(.fa3-masthead__standfirst)) {
   margin: 20px 0 0;
-  color: var(--sports-body);
-  font-size: var(--sports-body-size) !important;
-  line-height: 1.55 !important;
+  color: var(--sys-grey);
+  font-size: var(--sys-text) !important;
+  line-height: var(--sys-text-line) !important;
 }
 
 .referenceReport :global(.fa3-masthead__meta) {
@@ -109,9 +109,9 @@
   justify-items: start;
   padding: 0;
   border: 0 !important;
-  color: #555;
-  font-size: var(--sports-label-size);
-  line-height: 1.35;
+  color: var(--sys-grey);
+  font-size: var(--sys-text);
+  line-height: var(--sys-text-line);
   text-align: left;
 }
 
@@ -120,11 +120,11 @@
 }
 
 .referenceReport :global(.fa3-masthead__meta strong) {
-  color: var(--sports-blue);
-  font-size: clamp(32px, 2.8vw, 42px);
+  color: var(--sys-ink);
+  font-size: var(--sys-title);
   font-weight: 400;
-  letter-spacing: -0.035em;
-  line-height: 1;
+  letter-spacing: normal;
+  line-height: var(--sys-title-line);
 }
 
 .referenceReport :global(.fa3-method-trigger) {
@@ -133,9 +133,10 @@
   justify-content: flex-start;
   margin-left: calc(clamp(28px, 3.2vw, 52px) + 2px);
   margin-top: 24px;
-  color: var(--sports-blue);
-  font-size: var(--sports-support-size);
-  font-weight: 600;
+  color: var(--sys-ink);
+  font-size: var(--sys-text);
+  font-weight: 700;
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.fa3-method-trigger::after) {
@@ -150,19 +151,19 @@
 .referenceReport.referenceReport :global(.fa3-section) {
   min-height: 0 !important;
   padding: var(--sports-section-space) 0 !important;
-  border-bottom: 1px solid var(--sports-rule);
+  border-bottom: 1px solid var(--sys-rule);
 }
 
 .referenceReport.referenceReport :global(.sports-law-report__lead-finding) {
   min-height: 0 !important;
   padding: clamp(40px, 4vw, 60px) 0 !important;
   border-top: 0 !important;
-  background: var(--sports-navy) !important;
-  color: #fff;
+  background: var(--sys-soft) !important;
+  color: var(--sys-ink);
 }
 
 .referenceReport :global(.sports-law-report__lead-finding .fa3-kicker) {
-  color: #9f9f9f;
+  color: var(--sys-grey);
 }
 
 .referenceReport :global(.sports-law-report__lead-finding .fa3-executive__grid) {
@@ -175,11 +176,11 @@
 .referenceReport.referenceReport.referenceReport :global(.sports-law-report__lead-finding .fa3-executive__statement h2) {
   max-width: 100% !important;
   margin: 12px 0 0;
-  color: #fff;
-  font-size: clamp(38px, 3.1vw, 48px) !important;
+  color: var(--sys-ink);
+  font-size: var(--sys-title) !important;
   font-weight: 400 !important;
-  letter-spacing: -.035em !important;
-  line-height: 1.03 !important;
+  letter-spacing: normal !important;
+  line-height: var(--sys-title-line) !important;
 }
 
 .referenceReport :global(.sports-law-report__lead-finding .fa3-executive__summary-list li) {
@@ -189,21 +190,21 @@
 }
 
 .referenceReport :global(.sports-law-report__lead-finding .fa3-executive__summary-list span) {
-  font-size: var(--sports-body-size);
-  line-height: 1.5;
+  font-size: var(--sys-text);
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-law-report__absence-fact) {
   max-width: 50ch;
   margin: 18px 0 0;
-  color: #d6d6d6;
-  font-size: var(--sports-body-size) !important;
-  line-height: 1.55 !important;
+  color: var(--sys-ink);
+  font-size: var(--sys-text) !important;
+  line-height: var(--sys-text-line) !important;
 }
 
 .referenceReport.referenceReport :global(.sports-law-report__individuals) {
   padding: clamp(64px, 6vw, 88px) 0 !important;
-  background: var(--sports-wash) !important;
+  background: var(--sys-soft) !important;
 }
 
 .referenceReport :global(.sports-law-report__individuals .editorial-container),
@@ -227,20 +228,20 @@
 .referenceReport.referenceReport :global(.sports-law-individuals__header h2) {
   max-width: 15ch;
   margin: 14px 0 0;
-  font-size: var(--sports-title) !important;
+  font-size: var(--sys-title) !important;
   font-weight: 400 !important;
-  letter-spacing: 0 !important;
-  line-height: 1.04 !important;
+  letter-spacing: normal !important;
+  line-height: var(--sys-title-line) !important;
 }
 
 .referenceReport.referenceReport :global(.sports-law-report__leaders-section) {
   padding: clamp(48px, 4.5vw, 64px) 0 !important;
-  background: var(--sports-paper) !important;
+  background: var(--sys-paper) !important;
 }
 
 .referenceReport.referenceReport :global(.sports-law-report__overseas-section) {
   padding: clamp(48px, 4.5vw, 64px) 0 !important;
-  background: var(--sports-wash) !important;
+  background: var(--sys-soft) !important;
 }
 
 .referenceReport :global(.sports-law-report__leaders-layout) {
@@ -254,7 +255,7 @@
 
 .referenceReport :global(.sports-law-report__leaders-section .sports-winners__heading .fa3-kicker) {
   margin: 0;
-  color: var(--sports-blue) !important;
+  color: var(--sys-ink) !important;
 }
 
 .referenceReport :global(.sports-law-report__leaders-section .sports-winners__heading > p) {
@@ -264,8 +265,8 @@
 
 .referenceReport.referenceReport :global(.sports-law-report__leaders-section .sports-winners__heading h2) {
   max-width: none;
-  font-size: var(--sports-title) !important;
-  line-height: 1.04 !important;
+  font-size: var(--sys-title) !important;
+  line-height: var(--sys-title-line) !important;
 }
 
 .referenceReport :global(.sports-winner-matrix) {
@@ -286,31 +287,31 @@
   align-items: center;
   min-height: 62px;
   padding: 16px 0;
-  border-bottom: 1px solid var(--sports-rule);
+  border-bottom: 1px solid var(--sys-rule);
 }
 
 .referenceReport :global(.sports-winner-matrix span),
 .referenceReport :global(.sports-winner-matrix strong) {
-  font-size: var(--sports-support-size);
-  line-height: 1.35;
+  font-size: var(--sys-text);
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-winner-matrix span) {
-  color: var(--sports-blue);
-  font-weight: 600;
+  color: var(--sys-ink);
+  font-weight: 700;
 }
 
 .referenceReport :global(.sports-winner-matrix strong) {
-  color: var(--sports-ink);
-  font-weight: 600;
+  color: var(--sys-ink);
+  font-weight: 700;
 }
 
 .referenceReport :global(.sports-law-report__individual-summary) {
   max-width: 46ch;
   margin: 0;
-  color: var(--sports-body);
-  font-size: var(--sports-body-size);
-  line-height: 1.55;
+  color: var(--sys-grey);
+  font-size: var(--sys-text);
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-law-individuals__tables) {
@@ -321,10 +322,10 @@
 
 .referenceReport :global(.sports-law-individuals__tables h3) {
   margin: 0 0 20px;
-  color: var(--sports-ink);
-  font-size: var(--sports-subheading-size);
-  font-weight: 600;
-  line-height: 1.25;
+  color: var(--sys-ink);
+  font-size: var(--sys-heading);
+  font-weight: 400;
+  line-height: var(--sys-heading-line);
 }
 
 .referenceReport :global(.sports-law-individuals__table-wrap) {
@@ -340,45 +341,48 @@
 .referenceReport :global(.sports-law-individuals__tables th),
 .referenceReport :global(.sports-law-individuals__tables td) {
   padding: 18px 0;
-  border-bottom: 1px solid var(--sports-rule);
-  color: var(--sports-body);
-  font-size: var(--sports-support-size);
-  line-height: 1.4;
+  border-bottom: 1px solid var(--sys-rule);
+  color: var(--sys-grey);
+  font-size: var(--sys-text);
+  line-height: var(--sys-text-line);
   text-align: left;
   vertical-align: middle;
 }
 
 .referenceReport :global(.sports-law-individuals__tables thead th) {
-  border-top: 1px solid var(--sports-ink);
-  color: var(--sports-muted);
-  font-size: var(--sports-label-size);
+  border-top: 1px solid var(--sys-ink);
+  color: var(--sys-grey);
+  font-size: var(--sys-text);
   font-weight: 700;
-  letter-spacing: .1em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-law-individuals__tables tbody th) {
   width: 34%;
-  color: var(--sports-ink);
-  font-size: var(--sports-support-size);
-  font-weight: 600;
+  color: var(--sys-ink);
+  font-size: var(--sys-text);
+  font-weight: 700;
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-law-individuals__tables tbody td:first-child) {
   width: 74px;
   padding-right: 24px;
-  color: var(--sports-blue);
+  color: var(--sys-ink);
   font-weight: 700;
 }
 
 .referenceReport :global(.sports-law-individuals__tables tbody td:last-child) {
-  color: var(--sports-muted);
-  font-size: var(--sports-support-size);
+  color: var(--sys-grey);
+  font-size: var(--sys-text);
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport.referenceReport :global(.sports-client-impact) {
   padding: var(--sports-section-space) 0 !important;
-  background: var(--sports-paper) !important;
+  background: var(--sys-paper) !important;
 }
 
 .referenceReport.referenceReport :global(.sports-client-impact__intro) {
@@ -391,25 +395,25 @@
 .referenceReport.referenceReport :global(.sports-client-impact__intro h2) {
   max-width: 12ch;
   margin: 14px 0 0;
-  font-size: var(--sports-title) !important;
+  font-size: var(--sys-title) !important;
   font-weight: 400 !important;
-  letter-spacing: 0 !important;
-  line-height: 1.04 !important;
+  letter-spacing: normal !important;
+  line-height: var(--sys-title-line) !important;
 }
 
 .referenceReport :global(.sports-client-impact__intro > p) {
   max-width: 40ch;
   margin: 22px 0 0;
-  color: var(--sports-body);
-  font-size: var(--sports-body-size);
-  line-height: 1.55;
+  color: var(--sys-grey);
+  font-size: var(--sys-text);
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-client-impact__intro > .fa3-kicker) {
   margin: 0;
-  color: var(--sports-blue);
-  font-size: var(--sports-label-size);
-  line-height: 1.3;
+  color: var(--sys-ink);
+  font-size: var(--sys-text);
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport.referenceReport :global(.sports-client-impact__grid) {
@@ -430,7 +434,7 @@
   align-content: start;
   min-width: 0;
   padding: 10px clamp(22px, 2.4vw, 36px);
-  border-left: 1px solid var(--sports-rule);
+  border-left: 1px solid var(--sys-rule);
 }
 
 .referenceReport :global(.sports-client-impact__stats article:first-child) {
@@ -439,30 +443,31 @@
 
 .referenceReport :global(.sports-client-impact__stats strong) {
   display: block;
-  color: var(--sports-blue);
-  font-size: clamp(42px, 4vw, 58px);
+  color: var(--sys-ink);
+  font-size: var(--sys-title);
   font-weight: 400;
-  letter-spacing: -.035em;
-  line-height: 1;
+  letter-spacing: normal;
+  line-height: var(--sys-title-line);
 }
 
 .referenceReport :global(.sports-client-impact__stats p) {
   max-width: 24ch;
   margin: 18px 0 0;
-  color: var(--sports-body);
-  font-size: var(--sports-support-size);
-  line-height: 1.5;
+  color: var(--sys-grey);
+  font-size: var(--sys-text);
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-client-impact__stats cite) {
   display: block;
   margin-top: 18px;
-  color: var(--sports-muted);
-  font-size: var(--sports-label-size);
+  color: var(--sys-grey);
+  font-size: var(--sys-text);
   font-style: normal;
   font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport.referenceReport :global(.sports-law-report__open),
@@ -487,10 +492,10 @@
 .referenceReport.referenceReport :global(.law-explorer__intro h2) {
   max-width: 15ch;
   margin: 14px 0 0;
-  font-size: var(--sports-title) !important;
+  font-size: var(--sys-title) !important;
   font-weight: 400 !important;
-  letter-spacing: 0 !important;
-  line-height: 1.04 !important;
+  letter-spacing: normal !important;
+  line-height: var(--sys-title-line) !important;
 }
 
 .referenceReport :global(.sports-winners__heading > p),
@@ -499,15 +504,15 @@
 .referenceReport :global(.law-explorer__intro > p) {
   max-width: 58ch;
   margin: 0;
-  color: var(--sports-body);
-  font-size: var(--sports-body-size);
-  line-height: 1.55;
+  color: var(--sys-grey);
+  font-size: var(--sys-text);
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-winner-list) {
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--sports-ink);
+  border-top: 1px solid var(--sys-ink);
   list-style: none;
 }
 
@@ -518,12 +523,13 @@
   align-items: center;
   min-height: 42px;
   padding: 7px 0;
-  border-bottom: 1px solid var(--sports-rule);
+  border-bottom: 1px solid var(--sys-rule);
 }
 
 .referenceReport :global(.sports-winner-list__sport) {
-  color: var(--sports-body);
-  font-size: var(--sports-body-size);
+  color: var(--sys-grey);
+  font-size: var(--sys-text);
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-winner-list__result) {
@@ -534,10 +540,10 @@
 }
 
 .referenceReport :global(.sports-winner-list__result strong) {
-  color: var(--sports-ink);
-  font-size: var(--sports-body-size);
-  font-weight: 600;
-  line-height: 1.25;
+  color: var(--sys-ink);
+  font-size: var(--sys-text);
+  font-weight: 700;
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-winner-list__score) {
@@ -545,9 +551,10 @@
 }
 
 .referenceReport :global(.sports-winner-list__score b) {
-  color: var(--sports-blue);
-  font-size: var(--sports-subheading-size);
-  font-weight: 500;
+  color: var(--sys-ink);
+  font-size: var(--sys-heading);
+  font-weight: 400;
+  line-height: var(--sys-heading-line);
 }
 
 .referenceReport :global(.sports-law-report__overseas-heading) {
@@ -561,26 +568,26 @@
 .referenceReport.referenceReport :global(.sports-law-report__overseas-heading h2) {
   max-width: 15ch !important;
   margin: 14px 0 0;
-  color: var(--sports-ink);
-  font-size: var(--sports-title) !important;
+  color: var(--sys-ink);
+  font-size: var(--sys-title) !important;
   font-weight: 400 !important;
-  letter-spacing: 0 !important;
-  line-height: 1.04 !important;
+  letter-spacing: normal !important;
+  line-height: var(--sys-title-line) !important;
 }
 
 .referenceReport :global(.sports-law-report__overseas-copy) {
   max-width: 52ch;
   margin: 0;
   justify-self: end;
-  border-left: 2px solid var(--sports-blue);
-  padding-left: clamp(24px, 3vw, 40px);
+  border-left: 0;
+  padding-left: 0;
 }
 
 .referenceReport :global(.sports-law-report__overseas-copy p) {
   margin: 0;
-  color: var(--sports-body) !important;
-  font-size: var(--sports-body-size);
-  line-height: 1.55;
+  color: var(--sys-grey) !important;
+  font-size: var(--sys-text);
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-law-report__overseas-copy p + p) {
@@ -595,11 +602,11 @@
 
 .referenceReport :global(.sports-entity-explorer .law-ranked__metric-heading small) {
   margin-top: 4px;
-  color: var(--sports-muted);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0;
-  line-height: 1.2;
+  color: var(--sys-grey);
+  font-size: var(--sys-text);
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: var(--sys-text-line);
   text-transform: none;
 }
 
@@ -608,8 +615,8 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 0;
   padding: 0;
-  border-block: 1px solid var(--sports-rule);
-  background: var(--sports-paper);
+  border-block: 1px solid var(--sys-rule);
+  background: var(--sys-paper);
   list-style: none;
 }
 
@@ -619,7 +626,7 @@
   min-height: 132px;
   grid-template-rows: auto auto 1fr;
   gap: 5px;
-  border-right: 1px solid var(--sports-rule);
+  border-right: 1px solid var(--sys-rule);
   padding: clamp(18px, 2vw, 24px);
 }
 
@@ -628,42 +635,43 @@
 }
 
 .referenceReport :global(.sports-law-report__overseas-cards li > span) {
-  color: var(--sports-muted);
-  font-size: var(--sports-label-size);
-  font-weight: 500;
-  letter-spacing: .07em;
-  line-height: 1.3;
-  text-transform: uppercase;
+  color: var(--sys-grey);
+  font-size: var(--sys-text);
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: var(--sys-text-line);
+  text-transform: none;
 }
 
 .referenceReport :global(.sports-law-report__overseas-cards strong) {
   max-width: 22ch;
   overflow-wrap: anywhere;
-  color: var(--sports-ink);
-  font-size: var(--sports-subheading-size);
-  font-weight: 600;
-  line-height: 1.2;
+  color: var(--sys-ink);
+  font-size: var(--sys-heading);
+  font-weight: 400;
+  line-height: var(--sys-heading-line);
 }
 
 .referenceReport :global(.sports-law-report__overseas-cards p) {
   align-self: end;
   margin: 14px 0 0;
-  color: var(--sports-body);
-  font-size: var(--sports-support-size);
-  line-height: 1.4;
+  color: var(--sys-grey);
+  font-size: var(--sys-text);
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-law-report__overseas-cards b) {
-  color: var(--sports-blue);
+  color: var(--sys-ink);
   font-size: inherit;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .referenceReport :global(.sports-law-report__examples-label) {
   margin: 0 0 18px;
-  color: var(--sports-ink);
-  font-size: var(--sports-subheading-size);
-  font-weight: 600;
+  color: var(--sys-ink);
+  font-size: var(--sys-heading);
+  font-weight: 400;
+  line-height: var(--sys-heading-line);
 }
 
 .referenceReport :global(.sports-law-report__open-grid) {
@@ -676,18 +684,18 @@
 .referenceReport :global(.sports-law-report__open-intro h2) {
   max-width: 12ch;
   margin: 14px 0 0;
-  font-size: var(--sports-title) !important;
+  font-size: var(--sys-title) !important;
   font-weight: 400 !important;
-  letter-spacing: 0 !important;
-  line-height: 1.04 !important;
+  letter-spacing: normal !important;
+  line-height: var(--sys-title-line) !important;
 }
 
 .referenceReport :global(.sports-law-report__open-intro > p) {
   max-width: 42ch;
   margin: 28px 0 0;
-  color: var(--sports-body);
-  font-size: var(--sports-body-size);
-  line-height: 1.55;
+  color: var(--sys-grey);
+  font-size: var(--sys-text);
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-law-report__open-examples) {
@@ -702,7 +710,7 @@
   gap: 0 22px;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--sports-ink);
+  border-top: 1px solid var(--sys-ink);
   list-style: none;
 }
 
@@ -712,41 +720,43 @@
   gap: 20px;
   align-items: center;
   min-height: 52px;
-  border-bottom: 1px solid var(--sports-rule);
+  border-bottom: 1px solid var(--sys-rule);
 }
 
 .referenceReport :global(.sports-law-report__open-number),
 .referenceReport :global(.sports-law-report__open-sport) {
-  font-size: var(--sports-label-size);
+  font-size: var(--sys-text);
   font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-law-report__open-link) {
   display: inline-block;
   margin-top: 24px;
-  color: var(--sports-blue);
-  font-size: var(--sports-label-size);
+  color: var(--sys-ink);
+  font-size: var(--sys-text);
   font-weight: 700;
-  letter-spacing: .12em;
+  letter-spacing: normal;
   text-decoration: none;
-  text-transform: uppercase;
+  text-transform: none;
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-law-report__open-number) {
-  color: var(--sports-blue);
+  color: var(--sys-ink);
 }
 
 .referenceReport :global(.sports-law-report__open-sport) {
-  color: var(--sports-muted);
+  color: var(--sys-grey);
 }
 
 .referenceReport :global(.sports-law-report__open-list a) {
-  color: var(--sports-ink);
-  font-size: var(--sports-support-size);
-  font-weight: 600;
-  line-height: 1.4;
+  color: var(--sys-ink);
+  font-size: var(--sys-text);
+  font-weight: 700;
+  line-height: var(--sys-text-line);
   text-decoration: none;
 }
 
@@ -759,10 +769,11 @@
 }
 
 .referenceReport :global(.sports-law-report__open-more summary) {
-  color: var(--sports-blue);
-  font-size: var(--sports-support-size);
-  font-weight: 600;
+  color: var(--sys-ink);
+  font-size: var(--sys-text);
+  font-weight: 700;
   cursor: pointer;
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport.referenceReport :global(.sports-rankings__heading) {
@@ -787,7 +798,7 @@
 
 .referenceReport.referenceReport :global(.sports-entity-explorer) {
   border-block: 0;
-  background: #ffffff !important;
+  background: var(--sys-paper) !important;
 }
 
 .referenceReport :global(.sports-entity-explorer .law-report__legal500-table-wrap) {
@@ -810,49 +821,51 @@
 
 .referenceReport.referenceReport :global(.sports-entity-results) {
   margin-top: 0;
-  border-top: 1px solid var(--sports-rule);
+  border-top: 1px solid var(--sys-rule);
 }
 
 .referenceReport :global(.law-explorer__result-count),
 .referenceReport :global(.law-explorer__note) {
-  font-size: var(--sports-support-size) !important;
-  line-height: 1.5 !important;
+  font-size: var(--sys-text) !important;
+  line-height: var(--sys-text-line) !important;
 }
 
 .referenceReport :global(.law-ranked__count),
 .referenceReport :global(.law-ranked__text) {
-  font-size: var(--sports-support-size) !important;
-  line-height: 1.5 !important;
+  font-size: var(--sys-text) !important;
+  line-height: var(--sys-text-line) !important;
 }
 
 .referenceReport :global(.sports-entity-result__identity strong) {
-  font-size: var(--sports-body-size) !important;
-  line-height: 1.3;
+  font-size: var(--sys-text) !important;
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-entity-result__identity small),
 .referenceReport :global(.sports-entity-result__metrics small),
 .referenceReport :global(.sports-entity-result__action),
 .referenceReport :global(.sports-entity-result__rank) {
-  font-size: var(--sports-label-size) !important;
+  font-size: var(--sys-text) !important;
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-entity-result__metrics strong) {
-  font-size: var(--sports-support-size) !important;
+  font-size: var(--sys-text) !important;
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.fa3-question-group summary p),
 .referenceReport :global(.fa3-question-index__row strong),
 .referenceReport :global(.fa3-question-index__trigger strong) {
-  font-size: var(--sports-support-size) !important;
-  line-height: 1.5 !important;
+  font-size: var(--sys-text) !important;
+  line-height: var(--sys-text-line) !important;
 }
 
 .referenceReport :global(.sports-question-groups) {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 0 clamp(36px, 5vw, 72px) !important;
-  border-top: 1px solid var(--sports-rule);
+  border-top: 1px solid var(--sys-rule);
 }
 
 .referenceReport :global(.sports-question-groups > .sports-question-group__trigger) {
@@ -865,35 +878,37 @@
   margin: 0 !important;
   padding: 16px 0;
   border: 0;
-  border-bottom: 1px solid var(--sports-rule) !important;
+  border-bottom: 1px solid var(--sys-rule) !important;
   background: transparent;
-  color: var(--sports-ink);
+  color: var(--sys-ink);
   text-align: left;
 }
 
 .referenceReport :global(.sports-question-group__identity small) {
   display: block;
   margin-bottom: 7px;
-  color: var(--sports-body);
-  font-size: var(--sports-label-size);
+  color: var(--sys-grey);
+  font-size: var(--sys-text);
   font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-question-group__identity strong) {
   display: block;
-  font-size: 26px;
+  font-size: var(--sys-heading);
   font-weight: 400;
-  line-height: 1.1;
+  line-height: var(--sys-heading-line);
 }
 
 .referenceReport :global(.sports-question-group__action) {
-  color: var(--sports-blue);
-  font-size: var(--sports-label-size);
+  color: var(--sys-ink);
+  font-size: var(--sys-text);
   font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: var(--sys-text-line);
 }
 
 @media (max-width: 900px) {
@@ -924,7 +939,7 @@
   }
 
   .referenceReport :global(.sports-law-report__overseas-cards li:nth-child(-n + 2)) {
-    border-bottom: 1px solid var(--sports-rule);
+    border-bottom: 1px solid var(--sys-rule);
   }
 
   .referenceReport :global(.sports-law-report__leaders-layout) {
@@ -971,7 +986,7 @@
 
   .referenceReport.referenceReport :global(.sports-client-impact__stats article) {
     border-left: 0;
-    border-top: 1px solid var(--sports-rule);
+    border-top: 1px solid var(--sys-rule);
   }
 
   .referenceReport :global(.sports-client-impact__stats article:first-child) {
@@ -993,7 +1008,8 @@
   }
 
   .referenceReport.referenceReport :global(.fa3-masthead__title h1) {
-    font-size: 46px !important;
+    font-size: var(--sys-title) !important;
+    line-height: var(--sys-title-line);
   }
 
   .referenceReport :global(.fa3-masthead__meta) {
@@ -1025,7 +1041,7 @@
   .referenceReport :global(.sports-law-report__overseas-cards li) {
     min-height: 132px;
     border-right: 0;
-    border-bottom: 1px solid var(--sports-rule);
+    border-bottom: 1px solid var(--sys-rule);
   }
 
   .referenceReport :global(.sports-law-report__overseas-cards li:last-child) {
@@ -1068,25 +1084,25 @@
 .referenceReport.referenceReport :global(.sports-question-explorer__heading h2) {
   max-width: 18ch;
   margin: 14px 0 0;
-  font-size: var(--sports-title) !important;
+  font-size: var(--sys-title) !important;
   font-weight: 400 !important;
-  letter-spacing: -.025em !important;
-  line-height: 1.04 !important;
+  letter-spacing: normal !important;
+  line-height: var(--sys-title-line) !important;
 }
 
 .referenceReport :global(.sports-rankings__heading > p),
 .referenceReport :global(.sports-question-explorer__heading > p) {
   max-width: 58ch;
   margin: 0;
-  color: var(--sports-body);
-  font-size: var(--sports-body-size);
-  line-height: 1.55;
+  color: var(--sys-grey);
+  font-size: var(--sys-text);
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-entity-table-wrap) {
   width: 100%;
   overflow-x: auto;
-  border-top: 1px solid var(--sports-ink);
+  border-top: 1px solid var(--sys-ink);
   outline: none;
   scrollbar-width: thin;
 }
@@ -1106,10 +1122,10 @@
 .referenceReport :global(.sports-entity-table th),
 .referenceReport :global(.sports-entity-table td) {
   padding: 19px 18px;
-  border-bottom: 1px solid var(--sports-rule);
-  color: var(--sports-ink);
-  font-size: var(--sports-support-size);
-  line-height: 1.4;
+  border-bottom: 1px solid var(--sys-rule);
+  color: var(--sys-ink);
+  font-size: var(--sys-text);
+  line-height: var(--sys-text-line);
   text-align: left;
   vertical-align: middle;
 }
@@ -1126,12 +1142,13 @@
 
 .referenceReport :global(.sports-entity-table thead th) {
   padding-block: 13px;
-  background: var(--sports-wash);
-  color: var(--sports-body);
-  font-size: var(--sports-label-size);
-  font-weight: 600;
-  letter-spacing: .045em;
-  text-transform: uppercase;
+  background: var(--sys-soft);
+  color: var(--sys-grey);
+  font-size: var(--sys-text);
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-entity-table thead th:nth-child(1)) { width: 27%; }
@@ -1151,10 +1168,11 @@
   position: absolute;
   top: 22px;
   left: 0;
-  color: var(--sports-blue);
-  font-size: var(--sports-label-size);
+  color: var(--sys-ink);
+  font-size: var(--sys-text);
   font-weight: 700;
-  letter-spacing: .06em;
+  letter-spacing: normal;
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-entity-table__trigger) {
@@ -1166,25 +1184,26 @@
   gap: 6px 14px;
   border: 0;
   background: transparent;
-  color: var(--sports-ink);
+  color: var(--sys-ink);
   cursor: pointer;
   font: inherit;
   text-align: left;
 }
 
 .referenceReport :global(.sports-entity-table__trigger > span) {
-  font-size: var(--sports-body-size);
-  font-weight: 600;
-  letter-spacing: -.015em;
-  line-height: 1.25;
+  font-size: var(--sys-text);
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-entity-table__trigger > small) {
-  color: var(--sports-blue);
-  font-size: var(--sports-label-size);
+  color: var(--sys-ink);
+  font-size: var(--sys-text);
   font-weight: 700;
-  letter-spacing: .05em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-entity-table__trigger:focus-visible) {
@@ -1197,39 +1216,41 @@
 .referenceReport :global(.sports-entity-table__question small) {
   display: block;
   margin-top: 4px;
-  color: var(--sports-muted);
-  font-size: var(--sports-label-size);
-  line-height: 1.4;
+  color: var(--sys-grey);
+  font-size: var(--sys-text);
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-entity-table__type) {
   display: block;
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .referenceReport :global(.sports-entity-table__number strong) {
   display: block;
-  color: var(--sports-blue);
-  font-size: 25px;
+  color: var(--sys-ink);
+  font-size: var(--sys-heading);
   font-weight: 400;
-  letter-spacing: -.025em;
-  line-height: 1;
+  letter-spacing: normal;
+  line-height: var(--sys-heading-line);
 }
 
 .referenceReport :global(.sports-entity-table__question > span) {
   display: block;
-  color: var(--sports-ink);
-  font-size: var(--sports-support-size);
-  font-weight: 600;
+  color: var(--sys-ink);
+  font-size: var(--sys-text);
+  font-weight: 700;
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-entity-table__question em) {
   display: block;
   margin-top: 5px;
-  color: var(--sports-blue);
-  font-size: var(--sports-label-size);
+  color: var(--sys-ink);
+  font-size: var(--sys-text);
   font-style: normal;
-  font-weight: 600;
+  font-weight: 700;
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-question-groups) {
@@ -1237,12 +1258,12 @@
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   column-gap: clamp(40px, 5vw, 72px) !important;
   row-gap: 0 !important;
-  border-top: 1px solid var(--sports-ink);
+  border-top: 1px solid var(--sys-ink);
 }
 
 .referenceReport :global(.sports-question-group) {
   margin: 0;
-  border-bottom: 1px solid var(--sports-rule);
+  border-bottom: 1px solid var(--sys-rule);
 }
 
 .referenceReport :global(.sports-question-group > summary) {
@@ -1255,26 +1276,29 @@
 }
 
 .referenceReport :global(.sports-question-group .fa3-question-group__number) {
-  font-size: var(--sports-support-size);
+  font-size: var(--sys-text);
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-question-group > summary div > span) {
   margin-bottom: 4px;
-  font-size: var(--sports-label-size);
+  font-size: var(--sys-text);
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-question-group > summary strong) {
-  font-size: var(--sports-subheading-size) !important;
-  font-weight: 500;
-  line-height: 1.2;
+  font-size: var(--sys-heading) !important;
+  font-weight: 400;
+  line-height: var(--sys-heading-line);
 }
 
 .referenceReport :global(.sports-question-group > summary > small) {
-  font-size: var(--sports-label-size);
+  font-size: var(--sys-text);
+  line-height: var(--sys-text-line);
 }
 
 .referenceReport :global(.sports-question-index li:target) {
-  background: #edf3ff;
+  background: var(--sys-soft);
   box-shadow: inset 3px 0 0 var(--sports-blue);
 }
 
@@ -1284,11 +1308,11 @@
 
 @media (hover: hover) and (pointer: fine) {
   .referenceReport :global(.sports-entity-table tbody tr:hover) {
-    background: #fafbfc;
+    background: var(--sys-paper);
   }
 
   .referenceReport :global(.sports-entity-table__trigger:hover > span) {
-    color: var(--sports-blue);
+    color: var(--sys-blue);
   }
 }
 
@@ -1311,7 +1335,7 @@
 
 /* One restrained focus treatment; the global report outline is deliberately suppressed here. */
 .referenceReport :global(.law-explorer__search-field:focus-within) {
-  border-color: var(--sports-ink);
+  border-color: var(--sys-ink);
   box-shadow: inset 0 -2px 0 var(--sports-blue);
   outline: 0;
 }
@@ -1324,16 +1348,16 @@
 }
 
 .referenceReport.referenceReport :global(.research-audit-cta h2) {
-  font-size: var(--sports-title) !important;
-  line-height: 1.04 !important;
+  font-size: var(--sys-title) !important;
+  line-height: var(--sys-title-line) !important;
 }
 
 .referenceReport.referenceReport :global(.research-audit-cta__grid > .eyebrow) {
-  font-size: var(--sports-label-size) !important;
-  font-weight: 600 !important;
-  letter-spacing: .16em !important;
-  line-height: 1.35 !important;
-  text-transform: uppercase;
+  font-size: var(--sys-text) !important;
+  font-weight: 700 !important;
+  letter-spacing: normal !important;
+  line-height: var(--sys-text-line) !important;
+  text-transform: none;
 }
 
 @media (max-width: 700px) {
@@ -1347,10 +1371,57 @@
   }
 
   .referenceReport :global(.sports-entity-table__number strong) {
-    font-size: 22px;
+    font-size: var(--sys-heading);
+    line-height: var(--sys-heading-line);
   }
 
   .referenceReport :global(.sports-question-group > summary) {
     min-height: 78px;
   }
+}
+
+/* Shared system: a section's name is its 48px title, the sentence under it the 24px lead line. */
+.referenceReport.referenceReport.referenceReport.referenceReport :global(.fa3-section .fa3-kicker),
+.referenceReport.referenceReport.referenceReport.referenceReport :global(.law-explorer__intro .fa3-kicker),
+.referenceReport.referenceReport.referenceReport.referenceReport :global(.sports-rankings__heading .fa3-kicker) {
+  display: block !important;
+  margin: 0 0 var(--sys-around) !important;
+  max-width: none !important;
+  color: var(--sys-ink) !important;
+  font-size: var(--sys-title) !important;
+  font-weight: 400 !important;
+  line-height: var(--sys-title-line) !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+
+.referenceReport.referenceReport.referenceReport.referenceReport :global(.fa3-kicker)::after {
+  width: 8px !important;
+  height: 8px !important;
+  margin-left: 4px !important;
+}
+
+.referenceReport.referenceReport.referenceReport.referenceReport :global(.fa3-masthead .fa3-kicker) {
+  display: none !important;
+}
+
+.referenceReport.referenceReport.referenceReport.referenceReport :global(:is(div, header):has(> .fa3-kicker) > h2) {
+  max-width: 34ch !important;
+  margin: 0 !important;
+  font-size: var(--sys-heading) !important;
+  font-weight: 400 !important;
+  line-height: var(--sys-heading-line) !important;
+}
+
+.referenceReport.referenceReport.referenceReport.referenceReport :global(.fa3-masthead h1),
+.referenceReport.referenceReport.referenceReport.referenceReport :global(.research-audit-cta h2) {
+  font-size: var(--sys-title) !important;
+  font-weight: 400 !important;
+  line-height: var(--sys-title-line) !important;
+}
+
+.referenceReport.referenceReport.referenceReport.referenceReport :global(.fa3-section),
+.referenceReport.referenceReport.referenceReport.referenceReport :global(.research-audit-cta) {
+  padding: var(--sys-section) 0 !important;
+  border: 0 !important;
 }

@@ -111,7 +111,7 @@ export function LatestInsights({ items, allHref }: { items: LatestInsight[]; all
                 {item.category} · {item.dateLabel} · {item.readTime}
               </span>
               <span className="latest-insights-title">{item.title}</span>
-              <span className="latest-insights-read">Read the article →</span>
+              <span className="latest-insights-read">Read the article</span>
             </Link>
           );
         })}

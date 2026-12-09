@@ -181,7 +181,7 @@ export function LawMethodDrawer() {
             href="#law-question-explorer-title"
             onClick={closeDrawer}
           >
-            View all 90 questions →
+            View all 90 questions
           </Link>
         </div>
       )}
@@ -383,7 +383,7 @@ export function LawQuestionExplorer({ questions }: { questions: LawQuestionSumma
                               <em className="law-question-index__ask">then: which UK law firms should I consider instructing?</em>
                             ) : null}
                           </strong>
-                          <small>View answer and sources →</small>
+                          <small>View answer and sources</small>
                         </>
                       }
                     >

@@ -1,41 +1,33 @@
 import type { Metadata } from "next";
-import { PageReveals } from "@/components/page-reveals";
 import { metadata as siteMetadata, privacyPage } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 import { BreadcrumbSchema } from "@/components/breadcrumb-schema";
+import { SysTitle } from "@/components/system/sys-title";
+import styles from "@/components/system/sys-page.module.css";
 
 export const metadata: Metadata = pageMetadata({ ...siteMetadata.privacy, path: "/privacy" });
 
 export default function PrivacyPage() {
   return (
-    <>
+    <main className={styles.page}>
       <BreadcrumbSchema items={[{ name: "Privacy", path: "/privacy" }]} />
-      <PageReveals />
-      <div className="home-4b studio-page">
-        <section className="studio-page-hero">
-          <div className="editorial-container studio-page-frame">
-            <div>
-              <p className="eyebrow" data-reveal data-motion="label">{privacyPage.eyebrow}</p>
-              <h1 className="studio-page-title" data-split>
-                {privacyPage.title}
-              </h1>
-            </div>
-          </div>
-        </section>
-        <section>
-          <div className="editorial-container">
-            <div className="studio-page-rows is-full">
-              {privacyPage.items.map((item, index) => (
-                <article key={item.title} className="studio-page-row" data-reveal>
-                  <span className="studio-page-row-number">0{index + 1}</span>
-                  <h2 className="studio-page-row-title">{item.title}</h2>
-                  <p className="studio-page-row-copy">{item.body}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-      </div>
-    </>
+      <section className={styles.opening}>
+        <div className={styles.frame}>
+          <SysTitle text={privacyPage.title} />
+        </div>
+      </section>
+      <section className={styles.body}>
+        <div className={styles.frame}>
+          <ul className={styles.cards}>
+            {privacyPage.items.map((item) => (
+              <li key={item.title} className={styles.card}>
+                <h2 className={styles.cardTitle}>{item.title}</h2>
+                <p className={styles.cardText}>{item.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </main>
   );
 }

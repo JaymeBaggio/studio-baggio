@@ -388,7 +388,7 @@ export default function UkSportsLawReportPage() {
                 </li>
               ))}
             </ol>
-            <a className="sports-law-report__open-link" href="#sports-question-explorer">View full question set &rarr;</a>
+            <a className="sports-law-report__open-link" href="#sports-question-explorer">View full question set</a>
           </div>
         </div>
       </section>

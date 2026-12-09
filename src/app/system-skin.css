@@ -1,0 +1,585 @@
+/* Older pages drawn with the shared values in globals.css (:root --sys-*).
+   One section rhythm, one title, one card, one button, one field. */
+
+/* ---------- Reports: UK law, UK financial advice ---------- */
+
+.research-page.research-page.research-page {
+  background: var(--sys-paper);
+  color: var(--sys-ink);
+}
+
+.research-page.research-page .editorial-container {
+  width: min(calc(100% - 232px), 1280px);
+}
+
+@media (max-width: 1511px) {
+  .research-page.research-page .editorial-container {
+    width: min(calc(100% - 2 * clamp(24px, 5.6vw, 80px)), 1280px);
+  }
+}
+
+@media (max-width: 899px) {
+  .research-page.research-page .editorial-container {
+    width: calc(100% - 32px);
+  }
+}
+
+.research-page.research-page .fa3-section,
+.research-page.research-page .research-audit-cta {
+  padding: var(--sys-section) 0;
+  border: 0;
+}
+
+.research-page.research-page .fa3-masthead {
+  padding: calc(64px + var(--sys-around)) 0 var(--sys-section);
+  border: 0;
+  background: var(--sys-paper);
+}
+
+/* The small line over the page title goes; the title is the title. */
+.research-page.research-page .fa3-masthead .fa3-kicker,
+.research-page.research-page .law-report__bench-copy .fa3-kicker,
+.research-page.research-page .research-audit-cta__grid > .eyebrow {
+  display: none;
+}
+
+.research-page.research-page .fa3-masthead h1,
+.research-page.research-page .fa3-section h2,
+.research-page.research-page .law-report__bench-copy h2,
+.research-page.research-page .research-audit-cta h2 {
+  margin: 0;
+  max-width: 20ch;
+  color: var(--sys-ink);
+  font-size: var(--sys-title);
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: var(--sys-title-line);
+}
+
+/* A section's name is its title; the sentence under it is the 24px lead line. */
+.research-page.research-page .fa3-section .fa3-kicker {
+  margin: 0 0 var(--sys-around);
+  max-width: none;
+  color: var(--sys-ink);
+  font-size: var(--sys-title);
+  font-weight: 400;
+  line-height: var(--sys-title-line);
+}
+
+.research-page.research-page .fa3-section .fa3-kicker::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 4px;
+  background: var(--sys-blue);
+}
+
+.research-page.research-page .fa3-section :is(div, header):has(> .fa3-kicker) > h2:not(.law-report__visually-hidden) {
+  max-width: 34ch;
+  font-size: var(--sys-heading);
+  line-height: var(--sys-heading-line);
+}
+
+.research-page.research-page .fa3-section-heading {
+  align-items: start;
+  gap: var(--sys-gap);
+  margin: 0 0 var(--sys-gap);
+  padding: 0;
+  border: 0;
+}
+
+.research-page.research-page .fa3-section-heading > p,
+.research-page.research-page .fa3-section p {
+  color: var(--sys-grey);
+}
+
+/* Masthead: title left, opening right, no rule down the side. */
+.research-page.research-page .fa3-masthead__grid {
+  align-items: start;
+  gap: var(--sys-gap);
+}
+
+.research-page.research-page .fa3-masthead__copy {
+  padding: 0;
+  border: 0;
+}
+
+.research-page.research-page .fa3-masthead__copy > p {
+  margin: 0 0 var(--sys-in);
+  color: var(--sys-grey);
+  font-size: var(--sys-text);
+  line-height: var(--sys-text-line);
+}
+
+.research-page.research-page .fa3-masthead__copy > p:first-child {
+  margin-bottom: var(--sys-around);
+  color: var(--sys-ink);
+  font-size: var(--sys-heading);
+  line-height: var(--sys-heading-line);
+}
+
+.research-page.research-page .fa3-masthead__meta {
+  gap: var(--sys-around);
+  margin-top: var(--sys-around);
+  padding: var(--sys-around);
+  border: 0;
+  background: var(--sys-paper);
+  box-shadow: var(--sys-card-shadow);
+}
+
+.research-page.research-page .fa3-masthead__meta span {
+  gap: 0;
+  justify-items: start;
+  padding: 0;
+  border: 0;
+  color: var(--sys-grey);
+  text-align: left;
+}
+
+.research-page.research-page .fa3-masthead__meta strong {
+  color: var(--sys-ink);
+  font-size: var(--sys-heading);
+  font-weight: 400;
+  line-height: var(--sys-heading-line);
+}
+
+.research-page.research-page .fa3-method-trigger {
+  margin-top: var(--sys-around);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sys-ink);
+  font-weight: 700;
+}
+
+/* Findings: three cards, as on the HNW report. */
+.research-page.research-page .law-report__found {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sys-around);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.research-page.research-page .law-report__found > div {
+  margin: 0;
+  padding: var(--sys-around);
+  border: 0;
+  background: var(--sys-paper);
+  box-shadow: var(--sys-card-shadow);
+}
+
+.research-page.research-page .law-report__found h3 {
+  margin: 0 0 var(--sys-in);
+  color: var(--sys-ink);
+  font-size: var(--sys-heading);
+  font-weight: 400;
+  line-height: var(--sys-heading-line);
+}
+
+.research-page.research-page .law-report__found p {
+  margin: 0;
+  color: var(--sys-grey);
+}
+
+/* Stat cards: figure, sentence, source. */
+.research-page.research-page .fa3-context__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sys-around);
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.research-page.research-page .fa3-context__stats article {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: var(--sys-around);
+  border: 0;
+  background: var(--sys-paper);
+  box-shadow: var(--sys-card-shadow);
+}
+
+.research-page.research-page .fa3-context__stats article > strong {
+  display: block;
+  margin: 0 0 var(--sys-in);
+  color: var(--sys-ink);
+  font-size: var(--sys-title);
+  font-weight: 400;
+  line-height: var(--sys-title-line);
+}
+
+.research-page.research-page .fa3-context__stats article > p {
+  margin: 0 0 var(--sys-around);
+  color: var(--sys-ink);
+}
+
+.research-page.research-page .fa3-context__stats .fa3-context__inline-stat {
+  color: inherit;
+  font: inherit;
+}
+
+.research-page.research-page .fa3-context__stats cite {
+  margin-top: auto;
+  color: var(--sys-grey);
+  font-style: normal;
+}
+
+.research-page.research-page .fa3-context {
+  background: var(--sys-soft);
+}
+
+/* The one button. */
+.research-page.research-page .research-action-link,
+.research-page.research-page .research-action-link-surface {
+  text-decoration: none;
+}
+
+.research-page.research-page .research-action-link-surface,
+.research-page.research-page .law-ranked__more button,
+.sys-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-height: 40px;
+  padding: 0 var(--sys-around);
+  border: 0;
+  background: var(--sys-blue);
+  box-shadow: 0 1px 2px rgba(17, 17, 17, 0.14), 0 10px 20px -12px rgba(37, 99, 235, 0.6);
+  color: #ffffff;
+  font-size: var(--sys-text);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: var(--sys-text-line);
+  text-transform: uppercase;
+}
+
+.research-page.research-page .law-ranked__more button {
+  background: var(--sys-ink);
+  box-shadow: none;
+}
+
+/* Closing section. */
+.research-page.research-page .research-audit-cta {
+  background: var(--sys-soft);
+  color: var(--sys-ink);
+}
+
+.research-page.research-page .research-audit-cta__grid {
+  display: block;
+}
+
+.research-page.research-page .research-audit-cta__grid > div > p {
+  max-width: 68ch;
+  margin: var(--sys-around) 0 0;
+  color: var(--sys-grey);
+}
+
+.research-page.research-page .research-audit-cta .research-action-link {
+  display: inline-flex;
+  margin-top: var(--sys-around);
+}
+
+/* Fields and pickers: soft fill, no line round them. */
+.research-page.research-page :is(input[type="search"], input[type="text"], select, .law-select button, .law-select__trigger) {
+  min-height: 44px;
+  border: 0;
+  background: var(--sys-soft);
+  box-shadow: none;
+  color: var(--sys-ink);
+  font-size: var(--sys-text);
+}
+
+.research-page.research-page :is(.law-ranked__controls, .law-explorer__controls, .fa3-breadth-controls) {
+  gap: var(--sys-around);
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* Tables: quiet headers, soft lines between rows, figures in black. */
+.research-page.research-page table th {
+  color: var(--sys-grey);
+  font-size: var(--sys-text);
+  font-weight: 400;
+  line-height: var(--sys-text-line);
+}
+
+.research-page.research-page table td {
+  border-color: var(--sys-rule);
+  font-size: var(--sys-text);
+  line-height: var(--sys-text-line);
+}
+
+.research-page.research-page table td :is(strong, b, span, a, small, div) {
+  font-size: var(--sys-text);
+  line-height: var(--sys-text-line);
+}
+
+/* Cards inside reports: one card, no line on top at rest. */
+.research-page.research-page .fa3-dataset-box h2,
+.research-page.research-page .fa3-dataset-card h2 {
+  max-width: none;
+  font-size: var(--sys-heading);
+  line-height: var(--sys-heading-line);
+}
+
+.research-page.research-page :is(.fa3-findings__list, .fa3-family-columns) {
+  gap: var(--sys-around);
+  border: 0;
+}
+
+.research-page.research-page :is(.fa3-findings__list > *, .fa3-family-columns > *, .fa3-implication__sources > li) {
+  padding: var(--sys-around);
+  border: 0;
+  background: var(--sys-paper);
+  box-shadow: var(--sys-card-shadow);
+}
+
+.research-page.research-page .fa3-implication__sources {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--sys-around);
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.research-page.research-page .fa3-inline-cta {
+  border: 0;
+  background: var(--sys-soft);
+}
+
+.research-page.research-page .fa3-inline-cta a,
+.research-page.research-page :is(.fa3-experiment__links a, .law-ranked__count-help, .sports-law-report__open-link) {
+  color: var(--sys-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .research-page.research-page :is(.fa3-inline-cta a, .fa3-experiment__links a, .law-ranked__count-help, .sports-law-report__open-link, .fa3-method-trigger):hover {
+    color: var(--sys-blue);
+  }
+}
+
+@media (max-width: 899px) {
+  .research-page.research-page :is(.law-report__found, .fa3-context__stats, .fa3-implication__sources, .fa3-masthead__meta) {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1279px) {
+  .research-page.research-page :is(.fa3-context__stats, .fa3-implication__sources) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Shared pieces any page can use ---------- */
+
+.sys-text { color: var(--sys-ink); font-size: var(--sys-text); font-weight: 400; line-height: var(--sys-text-line); letter-spacing: normal; text-transform: none; }
+.sys-heading { color: var(--sys-ink); font-size: var(--sys-heading); font-weight: 400; line-height: var(--sys-heading-line); letter-spacing: normal; }
+.sys-title { color: var(--sys-ink); font-size: var(--sys-title); font-weight: 400; line-height: var(--sys-title-line); letter-spacing: normal; }
+.sys-grey { color: var(--sys-grey); }
+.sys-bold { font-weight: 700; }
+.sys-card { background: var(--sys-paper); box-shadow: var(--sys-card-shadow); }
+.sys-button { cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.sys-button:active { transform: scale(0.97); }
+
+@media (max-width: 899px) {
+  .sys-button { min-height: 44px; }
+}
+
+.research-page.research-page .fa3-executive__summary-list {
+  display: grid;
+  gap: var(--sys-around);
+  border: 0;
+}
+
+.research-page.research-page .fa3-executive__summary-list > li {
+  padding: var(--sys-around);
+  border: 0;
+  background: var(--sys-paper);
+  box-shadow: var(--sys-card-shadow);
+}
+
+.research-page.research-page .fa3-method-trigger::after {
+  color: var(--sys-ink);
+  font-weight: 700;
+}
+
+/* ---------- Insights: index and articles ---------- */
+
+.home-4b.home-4b .editorial-container {
+  width: min(calc(100% - 232px), 1280px);
+}
+
+@media (max-width: 1511px) {
+  .home-4b.home-4b .editorial-container {
+    width: min(calc(100% - 2 * clamp(24px, 5.6vw, 80px)), 1280px);
+  }
+}
+
+@media (max-width: 899px) {
+  .home-4b.home-4b .editorial-container {
+    width: calc(100% - 32px);
+  }
+}
+
+.home-4b.home-4b .sb-mark {
+  width: 8px !important;
+  height: 8px !important;
+  margin-left: 4px !important;
+}
+
+.home-4b.insights-page.insights-page .insights-hero {
+  padding-block: calc(64px + var(--sys-around)) var(--sys-gap);
+  border: 0;
+}
+
+.home-4b.insights-page.insights-page .insights-hero-eyebrow {
+  display: none;
+}
+
+.home-4b.insights-page.insights-page .insights-hero-title {
+  margin: 0;
+}
+
+.home-4b.insights-page.insights-page .insights-category-filter button {
+  padding: 0 var(--sys-around) 0 0;
+  background: none;
+  color: var(--sys-ink);
+  font-weight: 700;
+}
+
+.home-4b.insights-page.insights-page .insights-category-filter button.is-active {
+  background: none;
+  color: var(--sys-blue);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-4b.insights-page.insights-page .insights-category-filter button:hover {
+    background: none;
+    color: var(--sys-blue);
+  }
+}
+
+.home-4b.insight-article-page.insight-article-page .insight-article-hero {
+  padding-block: calc(64px + var(--sys-around)) var(--sys-gap);
+  border: 0;
+}
+
+.home-4b.insight-article-page.insight-article-page .insight-article-hero-title {
+  margin: var(--sys-in) 0 var(--sys-around);
+  max-width: 28ch;
+  font-size: var(--sys-title);
+  font-weight: 400;
+  line-height: var(--sys-title-line);
+}
+
+/* Section headings inside an article are the 24px heading, in black. */
+.home-4b.insight-article-page.insight-article-page .insight-article-body :is(h2, h3) {
+  color: var(--sys-ink);
+  font-size: var(--sys-heading);
+  font-weight: 400;
+  line-height: var(--sys-heading-line);
+}
+
+.home-4b.insight-article-page.insight-article-page .insight-article-body h4,
+.home-4b.insight-article-page.insight-article-page .insight-article-signal-label,
+.home-4b.insight-article-page.insight-article-page .service-next-step-label,
+.home-4b.insight-article-page.insight-article-page .insight-article-more-label {
+  color: var(--sys-ink);
+  font-size: var(--sys-text);
+  font-weight: 700;
+  line-height: var(--sys-text-line);
+}
+
+/* Quotes: blue italic in a soft box, no rule. */
+.home-4b.insight-article-page.insight-article-page :is(blockquote, .insight-article-pullquote) {
+  margin: var(--sys-around) 0;
+  padding: var(--sys-around);
+  border: 0;
+  background: var(--sys-soft);
+  color: var(--sys-blue);
+  font-size: var(--sys-heading);
+  font-style: italic;
+  line-height: var(--sys-heading-line);
+}
+
+.home-4b.home-4b .service-next-step-button,
+.home-4b.insight-article-page.insight-article-page .insight-article-body .service-next-step a.service-next-step-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 var(--sys-around);
+  border: 0;
+  background: var(--sys-blue);
+  box-shadow: 0 1px 2px rgba(17, 17, 17, 0.14), 0 10px 20px -12px rgba(37, 99, 235, 0.6);
+  color: #ffffff;
+  font-size: var(--sys-text);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: var(--sys-text-line);
+  text-transform: uppercase;
+}
+
+@media (max-width: 899px) {
+  .home-4b.home-4b .service-next-step-button {
+    min-height: 44px;
+  }
+}
+
+.home-4b.home-4b .service-next-step {
+  border: 0;
+  background: var(--sys-paper);
+  box-shadow: var(--sys-card-shadow);
+}
+
+@media (min-width: 1100px) {
+  .home-4b.insight-article-page.insight-article-page .insight-article-layout,
+  .home-4b.insight-article-page.insight-article-page .insight-article-layout.is-source-exact {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: var(--sys-gap);
+  }
+}
+
+.home-4b.home-4b .service-next-step {
+  padding: var(--sys-around);
+}
+
+.home-4b.home-4b .service-next-step-button {
+  padding: 0 16px;
+  white-space: nowrap;
+}
+
+/* Text links: bold words, no line under them, blue on hover. */
+.home-4b.home-4b :is(.hire-card-link, .product-copy-links a, .service-next-step-link, a.underline, .latest-insights-read),
+.home-4b.insight-article-page.insight-article-page .insight-article-body a {
+  border: 0;
+  background-image: none;
+  box-shadow: none;
+  color: var(--sys-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-4b.home-4b :is(.hire-card-link, .product-copy-links a, .service-next-step-link, a.underline, .latest-insights-read)::after,
+.home-4b.home-4b :is(.hire-card-link, .product-copy-links a, .service-next-step-link, a.underline, .latest-insights-read)::before {
+  content: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-4b.home-4b :is(.hire-card-link, .product-copy-links a, .service-next-step-link, a.underline, .latest-insights-read):hover,
+  .home-4b.insight-article-page.insight-article-page .insight-article-body a:hover {
+    color: var(--sys-blue);
+  }
+}

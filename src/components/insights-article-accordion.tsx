@@ -233,9 +233,6 @@ export function InsightsArticleAccordion({ articles, categories }: InsightsArtic
               <span className="insights-card-summary">{renderInlineMarkdown(article.summary)}</span>
               <span className="insights-card-foot">
                 <span className="insights-card-date">{article.dateLabel}</span>
-                <span className="insights-card-arrow" aria-hidden="true">
-                  →
-                </span>
               </span>
             </Link>
           ))
