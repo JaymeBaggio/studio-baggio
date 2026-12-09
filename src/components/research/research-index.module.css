@@ -388,21 +388,29 @@
   font-size: 16px;
   line-height: 24px;
   font-weight: 700;
-  color: var(--index-ink);
+  color: var(--index-blue);
   text-decoration: none;
   transition: color 160ms ease;
 }
 
-.editionTitle a:focus-visible,
-.editionLink:focus-visible {
+/* The card's link words are blue at rest and go to ink under the cursor or on keyboard focus; the
+   card's name does the reverse. */
+.editionTitle a:focus-visible {
   outline: none;
   color: var(--index-blue);
 }
 
+.editionLink:focus-visible {
+  outline: none;
+  color: var(--index-ink);
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .editionTitle a:hover,
-  .editionLink:hover {
+  .editionTitle a:hover {
     color: var(--index-blue);
+  }
+  .editionLink:hover {
+    color: var(--index-ink);
   }
 }
 
