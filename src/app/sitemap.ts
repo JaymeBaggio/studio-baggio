@@ -20,9 +20,9 @@ const routes: Array<{
   { path: "/work/calm-authority-ai-search", lastModified: "2026-10-26", changeFrequency: "monthly", priority: 0.7 },
   { path: "/last30days", lastModified: "2026-09-29", changeFrequency: "monthly", priority: 0.85 },
   { path: "/press", lastModified: "2026-10-19", changeFrequency: "weekly", priority: 0.8 },
-  { path: "/about", lastModified: "2026-10-11", changeFrequency: "monthly", priority: 0.75 },
+  { path: "/about", lastModified: "2026-12-09", changeFrequency: "monthly", priority: 0.75 },
   { path: "/insights", lastModified: "2026-08-09", changeFrequency: "weekly", priority: 0.75 },
-  { path: "/contact", lastModified: "2026-10-11", changeFrequency: "monthly", priority: 0.75 },
+  { path: "/contact", lastModified: "2026-12-09", changeFrequency: "monthly", priority: 0.75 },
   { path: "/privacy", lastModified: "2026-10-11", changeFrequency: "monthly", priority: 0.75 },
   { path: "/research/hnw-uhnw-2026", lastModified: "2026-12-08", changeFrequency: "monthly", priority: 0.8 },
   { path: "/research/data-usage", lastModified: "2026-08-22", changeFrequency: "monthly", priority: 0.4 }
@@ -60,7 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
                     edition.publishedAt ??
                     edition.preparedForReview
                 )
-                .concat("2026-10-01")
+                .concat("2026-12-09")
                 .sort()
                 .at(-1) ?? "2026-07-30"
             ),
