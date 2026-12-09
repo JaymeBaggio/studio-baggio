@@ -315,9 +315,13 @@
     display: none;
   }
   .stage > .tile {
-    flex: 0 0 100%;
+    flex: 0 0 calc(100% - 20px);
     scroll-snap-align: start;
     scroll-snap-stop: always;
+  }
+  /* In a swiped row only the strip at the foot is the link, so a touch on the card is a swipe. */
+  .stage > .tile .action::after {
+    content: none;
   }
 }
 

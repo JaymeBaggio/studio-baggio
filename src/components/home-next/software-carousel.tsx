@@ -13,7 +13,7 @@ import { linkArrow, products, type Product } from "./software-options";
 // either side as small tiles. Changing product morphs the tiles between those places (Details Vault
 // "Morphing Carousel": the same card travels and resizes, its text swaps), and the film plays once
 // the tile has landed. Arrangement after Calendly's customer stories.
-// Under 1200px the three cards sit in a row that is swiped sideways, one card to a screen.
+// Under 1200px the three cards sit in a row that is swiped sideways, the next card showing at the edge.
 // On the Products page (`page`) the same carousel fills the screen, its title is the page's own,
 // and the product changes only when the visitor chooses. There each card also carries the
 // product's sections: a row of tabs beside its name, and the section chosen takes the place of the
@@ -266,30 +266,42 @@ export function SoftwareCarousel({
     setTab(overview);
   }, []);
 
-  // Swiped row: the card that fills the row is the product on show.
+  // Swiped row: the row is the browser's own sideways scroll, and nothing is redrawn while it moves.
+  // Once it has come to rest, the card nearest its start is the product on show.
   useEffect(() => {
     if (wide) return;
     const row = stage.current;
     if (!row) return;
-    const seen = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const index = tiles.current.indexOf(entry.target as HTMLElement);
-          if (index < 0) return;
-          landAt.current = 0;
-          setShown(([current, before]) => {
-            if (index === current) return [current, before];
-            setTab(overview);
-            return [index, current];
-          });
-          setFailed(false);
-        });
-      },
-      { root: row, threshold: 0.6 },
-    );
-    tiles.current.forEach((tile) => tile && seen.observe(tile));
-    return () => seen.disconnect();
+    let wait = 0;
+    const rest = () => {
+      const start = parseFloat(getComputedStyle(row).paddingLeft) || 0;
+      let index = 0;
+      let nearest = Infinity;
+      tiles.current.forEach((tile, at) => {
+        if (!tile) return;
+        const away = Math.abs(tile.offsetLeft - start - row.scrollLeft);
+        if (away < nearest) {
+          nearest = away;
+          index = at;
+        }
+      });
+      landAt.current = 0;
+      setShown(([current, before]) => {
+        if (index === current) return [current, before];
+        setTab(overview);
+        return [index, current];
+      });
+      setFailed(false);
+    };
+    const moved = () => {
+      window.clearTimeout(wait);
+      wait = window.setTimeout(rest, 140);
+    };
+    row.addEventListener("scroll", moved, { passive: true });
+    return () => {
+      window.clearTimeout(wait);
+      row.removeEventListener("scroll", moved);
+    };
   }, [wide]);
 
   // The film of the product on show plays; every other one is stopped.
@@ -525,7 +537,6 @@ export function SoftwareCarousel({
                   }}
                   whileHover={live && wide ? { y: -4 } : undefined}
                   whileTap={!live && wide ? { scale: 0.97 } : undefined}
-                  inert={!wide && !live}
                   // The press effect would make the card itself a tab stop; its own button already is one.
                   tabIndex={-1}
                 >
