@@ -317,9 +317,30 @@
   }
 }
 
+/* The blue line along a card's top is drawn in from the left under the cursor or on keyboard focus,
+   as on the Insights cards; at rest the card has none. */
 .editionBar {
   height: 4px;
   background: var(--index-blue);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.editionCard:focus-within .editionBar {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .editionCard:hover .editionBar {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editionBar {
+    transition: none;
+  }
 }
 
 .editionBody {
