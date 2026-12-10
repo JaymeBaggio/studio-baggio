@@ -204,15 +204,6 @@ export default function AboutPage() {
                     <p key={paragraph}>{renderLinkedText(paragraph)}</p>
                   ))}
                 </div>
-                <div className="ab-press-line" data-ab-enter="e6">
-                  <span className="ab-press-line-name">{about.signoffName}</span>
-                  {about.signoffRole ? (
-                    <>
-                      <br />
-                      {about.signoffRole}
-                    </>
-                  ) : null}
-                </div>
                 <div className="ab-press-row" data-ab-enter="e12" aria-label="Featured press">
                   <span className="eyebrow">{about.featuredInLabel}</span>
                   {aboutFeaturedPress.map((feature) => (
