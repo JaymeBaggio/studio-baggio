@@ -12,6 +12,7 @@ import { PressStrip } from "@/components/home-next/press-strip";
 import { researchListing } from "@/content/research";
 import s from "@/components/home-next/home-next.module.css";
 import v from "@/components/home-next/home-sections.module.css";
+import { Area } from "./area";
 import { Faqs, type Faq } from "./faqs";
 import w from "./services-next.module.css";
 
@@ -179,41 +180,6 @@ function Part({
         <i className={s.mark} aria-hidden="true" />
       </h3>
       {children}
-    </article>
-  );
-}
-
-// One area of implementation: a full-width card inside the second way. Its name and opening
-// sentences on the left, its list and one proof on the right. It holds links, so it stays still. `also` holds the addresses older links to this area still use.
-function Area({
-  id,
-  also = [],
-  title,
-  opening,
-  more,
-  children,
-}: {
-  id: string;
-  also?: string[];
-  title: string;
-  opening: string;
-  more?: string;
-  children: ReactNode;
-}) {
-  return (
-    <article className={w.areaRow} id={id} data-hn-item>
-      {also.map((old) => (
-        <span key={old} id={old} className={w.anchor} aria-hidden="true" />
-      ))}
-      <div className={w.areaLead}>
-        <h3 className={`${s.heading} ${v.bold}`}>
-          {title}
-          <i className={s.mark} aria-hidden="true" />
-        </h3>
-        <p>{opening}</p>
-        {more ? <p className={s.grey}>{more}</p> : null}
-      </div>
-      <div className={w.areaDetail}>{children}</div>
     </article>
   );
 }
@@ -422,6 +388,26 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
               title="SEO & AI Search"
               opening="Be found and chosen when prospective clients search Google or ask AI who to hire."
               more="We identify the questions that matter most commercially, where your business appears today, who appears instead and what is needed to win more of that work."
+              voice={
+                  <blockquote className={`${v.quoteCard} ${v.voice} ${w.areaVoice}`}>
+                    <p>
+                      “SEO & AI SEO were something we were never able to master. Jayme changed that completely: we went
+                      from page four to first on Google - above Microsoft, and we show up in AI search for the key buyer
+                      questions our customers ask.”
+                    </p>
+                    <p className={w.areaVoiceResult}>
+                      Result:{" "}
+                      <span className={w.figure}>
+                        more than 20 additional enquiries through AI search within two weeks
+                      </span>
+                      .
+                    </p>
+                    <footer>
+                      <b>Emma Corbett</b>
+                      {" · Product Specialist and Co-founder, Get-Planner"}
+                    </footer>
+                  </blockquote>
+              }
             >
               <p className={w.label}>{"AI Search Strategy & Implementation Plan"}</p>
               <Points items={searchPoints} />
@@ -438,24 +424,6 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
                   <span>See more</span>
                 </a>
               </div>
-              <blockquote className={`${v.quoteCard} ${v.voice} ${w.areaVoice}`}>
-                <p>
-                  “SEO & AI SEO were something we were never able to master. Jayme changed that completely: we went
-                  from page four to first on Google - above Microsoft, and we show up in AI search for the key buyer
-                  questions our customers ask.”
-                </p>
-                <p className={w.areaVoiceResult}>
-                  Result:{" "}
-                  <span className={w.figure}>
-                    more than 20 additional enquiries through AI search within two weeks
-                  </span>
-                  .
-                </p>
-                <footer>
-                  <b>Emma Corbett</b>
-                  {" · Product Specialist and Co-founder, Get-Planner"}
-                </footer>
-              </blockquote>
             </Area>
 
             <Area
@@ -464,6 +432,20 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
               title="AI Operating Systems"
               opening="AI set up around your business: your clients, your strategic priorities, your people and what good looks like to you."
               more="Each person starts with the context for their role, and their specialist knowledge and templates become skills they use in their work. It’s built to grow with the business."
+              voice={
+                <blockquote className={`${v.quoteCard} ${v.voice} ${w.areaVoice}`}>
+                  <p>
+                    “Jayme spent time with people across the team individually to understand how we work, then built
+                    and implemented the system for us … with each person’s setup tailored to their role. Several of
+                    the team have since developed their own tools with it, including a live client-facing reporting
+                    platform and a deal-tracking tool.”
+                  </p>
+                  <footer>
+                    <b>Joe Churchill</b>
+                    {" · Founder & CEO"}
+                  </footer>
+                </blockquote>
+              }
             >
               <p className={w.label}>What we build</p>
               <Points items={systemPoints} />

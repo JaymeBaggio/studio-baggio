@@ -167,8 +167,8 @@
 
 /* ---------- The second way, which holds the four areas of implementation. ----------
    Its name sits on the left and its lead, line and action beside it; the four areas follow across
-   the full width. Each area is one card: name and opening on the left, its list and one proof on
-   the right. */
+   the full width. Each area is one row: its name on the left and its opening sentence beside it
+   always show; its list and one proof open in place under them. */
 .wide {
   display: grid;
   gap: var(--hn-around);
@@ -188,22 +188,155 @@
 
 .areasList {
   display: grid;
-  gap: var(--hn-around);
+  gap: var(--hn-in);
 }
 
-/* The card's look is the homepage card's (paper, soft shadow, no line round it), set here on its
-   own class: this card holds links, so it stays still. It does not rise or lean under the cursor;
-   what responds is each link inside it. Reached from a link, it stops clear of the bar. */
+/* A row is the page's opening-row tile, as the questions list has it: paper on the soft section,
+   fill only, no shadow and no line round it, a small gap between rows. It holds links, so it stays
+   still; what responds is its head and each link inside it. Reached from a link, it stops clear of
+   the bar. */
 .areaRow {
   position: relative;
-  display: grid;
-  gap: var(--hn-around);
-  padding: var(--hn-around);
+  padding: 16px var(--hn-around);
   background: var(--hn-paper);
-  box-shadow:
-    0 1px 2px rgba(17, 17, 17, 0.08),
-    0 24px 48px -28px rgba(17, 17, 17, 0.3);
   scroll-margin-top: calc(var(--hn-bar) + var(--hn-around));
+}
+
+/* The head of a row: its name at the text size, bold and blue, its opening sentence and the plus
+   that becomes a minus. */
+.areaHead {
+  position: relative;
+  display: grid;
+  gap: var(--hn-in);
+}
+
+.areaHead > h3 {
+  padding-right: var(--hn-title);
+}
+
+.areaHead p {
+  text-wrap: pretty;
+}
+
+.areaButton {
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  color: var(--hn-blue);
+  background: none;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+/* The whole head opens the row, out to the row's edges. */
+.areaButton::after {
+  content: "";
+  position: absolute;
+  inset: -16px calc(var(--hn-around) * -1);
+}
+
+.areaRow[data-open="true"] .areaButton::after {
+  bottom: calc(var(--hn-in) * -1);
+}
+
+.areaButton:focus-visible {
+  outline: none;
+  color: var(--hn-ink);
+}
+
+.areaIcon {
+  position: absolute;
+  top: 4px;
+  right: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--hn-ink);
+  pointer-events: none;
+  transition:
+    color 160ms ease,
+    transform 320ms var(--hn-ease);
+}
+
+.areaIcon::before,
+.areaIcon::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+  transition:
+    transform 320ms var(--hn-ease),
+    opacity 200ms ease;
+}
+
+.areaIcon::after {
+  transform: rotate(90deg);
+}
+
+.areaRow[data-open="true"] .areaIcon {
+  transform: rotate(180deg);
+}
+
+.areaRow[data-open="true"] .areaIcon::after {
+  transform: rotate(180deg);
+  opacity: 0;
+}
+
+/* The rest of a row is in the page all along; opening it lets it take its height, from the head
+   that was pressed. */
+.areaFold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms var(--hn-ease);
+}
+
+.areaRow[data-open="true"] .areaFold {
+  grid-template-rows: 1fr;
+}
+
+.areaFoldInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.areaRow[data-settled="true"] .areaFoldInner {
+  overflow: visible;
+}
+
+.areaBody {
+  display: grid;
+  gap: var(--hn-in);
+  padding-block: var(--hn-in);
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.areaRow[data-open="true"] .areaBody {
+  opacity: 1;
+  transition: opacity 320ms var(--hn-ease) 60ms;
+}
+
+/* Under the cursor the name goes to ink and a closed row's plus makes a quarter turn. */
+@media (hover: hover) and (pointer: fine) {
+  .areaHead:hover .areaButton {
+    color: var(--hn-ink);
+  }
+  .areaRow:not([data-open="true"]) .areaHead:hover .areaIcon {
+    transform: rotate(90deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .areaIcon,
+  .areaIcon::before,
+  .areaIcon::after,
+  .areaFold,
+  .areaBody,
+  .areaRow[data-open="true"] .areaBody {
+    transition: none;
+  }
 }
 
 /* Older addresses for an area: an empty mark at the card's top, so those links still land on it. */
@@ -212,14 +345,6 @@
   top: 0;
   left: 0;
   scroll-margin-top: calc(var(--hn-bar) + var(--hn-around));
-}
-
-.areaLead > * + * {
-  margin-top: var(--hn-in);
-}
-
-.areaLead p {
-  text-wrap: pretty;
 }
 
 .areaDetail {
@@ -311,9 +436,11 @@
   color: var(--hn-ink);
 }
 
-/* A client's words inside an area: the homepage quote card, with its result as on the live page. */
+/* A client's words inside an area: the homepage quote card, with its result as on the live page.
+   Under the name on a wide screen, after the detail on a phone. */
 .areaVoice {
-  margin-top: var(--hn-around);
+  order: 2;
+  margin-top: calc(var(--hn-around) - var(--hn-in));
 }
 
 .areaVoice .areaVoiceResult {
@@ -511,11 +638,30 @@
     gap: var(--hn-title);
     align-items: end;
   }
-  /* The card's left column is narrower by the card's own inset, so its right column starts on the
+  /* The row's left column is narrower by the row's own inset, so its right column starts on the
      same line as the heading's line and action above. */
-  .areaRow {
+  .areaHead,
+  .areaBody {
     grid-template-columns: calc(100% / 3 - var(--hn-around)) minmax(0, 1fr);
-    gap: var(--hn-title);
+    gap: var(--hn-in) var(--hn-title);
+  }
+  .areaHead > h3 {
+    padding-right: 0;
+  }
+  .areaHead > p {
+    padding-right: var(--hn-title);
+  }
+  /* Side by side, the name and the plus sit level with the middle of the sentence, so a row whose
+     sentence runs to two lines is not top-heavy. */
+  .areaHead {
+    align-items: center;
+  }
+  .areaIcon {
+    top: calc(50% - 8px);
+  }
+  .areaBody > .areaDetail,
+  .areaBody > .areaVoice {
+    grid-column: 2;
   }
   .pointsGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -648,5 +794,18 @@
   .intro .opening {
     font-size: var(--hn-text);
     line-height: var(--hn-text-line);
+  }
+}
+
+/* Wide enough for a quote to read in the left column: it sits under the name, beside the detail. */
+@media (min-width: 1100px) {
+  .areaBody > .areaDetail {
+    grid-row: 1;
+  }
+  .areaBody > .areaVoice {
+    order: 0;
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
   }
 }
