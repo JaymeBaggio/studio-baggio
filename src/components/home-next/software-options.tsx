@@ -30,9 +30,9 @@ export const products: Product[] = [
       "An AI research and market intelligence app.",
       "Ask about a competitor, trend, product category, new release, customer concern or live event.",
       "It searches public evidence from the previous 30 days and returns a structured report in under 60 seconds.",
-      "Used by over 600 individual and corporate users."
+      "Used by over 700 individual and corporate users."
     ],
-    accentLine: "Used by over 600 individual and corporate users.",
+    accentLine: "Used by over 700 individual and corporate users.",
     link: { label: "View Last30Days", href: "https://last30days.app" }
   },
   {
