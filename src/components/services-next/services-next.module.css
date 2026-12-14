@@ -4,18 +4,143 @@
    and action in one third, its detail in the other two, and anything that closes the way (a quote,
    the published studies) across the full width beneath. */
 
-/* Opening: the three ways, named, each a link to its own section. */
+/* Opening: the three ways, named, each a tile that goes to its own section. Below the width that
+   holds all three in a row they stack as one centred block, as wide as the longest name. */
 .index {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, max-content);
   justify-content: center;
-  gap: var(--hn-in) var(--hn-title);
+  gap: var(--hn-in);
+  width: 100%;
   margin-top: clamp(22px, 4.6vh, 44px);
+}
+
+.indexTile {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: baseline;
+  gap: var(--hn-in);
+  padding: var(--hn-in) 16px;
+  background: var(--hn-soft);
+  font-weight: 700;
+  text-align: left;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 200ms ease;
+}
+
+/* The blue: it waits below the tile's foot and rises to fill it. */
+.indexTile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--hn-blue);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+  clip-path: inset(100% 0 0 0);
+  transition:
+    clip-path 300ms cubic-bezier(0.25, 0.8, 0.3, 1),
+    box-shadow 120ms ease;
+}
+
+/* The tile answers from half the gap round it, so the cursor is never between two tiles. */
+.indexTile::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+
+.indexNumber,
+.indexName {
+  transition: color 140ms ease;
 }
 
 .indexNumber {
   color: var(--hn-grey);
   font-variant-numeric: tabular-nums;
+}
+
+.indexName {
+  color: var(--hn-ink);
+  text-wrap-style: balance;
+}
+
+/* Keyboard focus and a press: filled, every word white. */
+.indexTile:focus-visible::before,
+.indexTile:active::before {
+  clip-path: inset(0);
+}
+
+.indexTile:focus-visible span,
+.indexTile:active span {
+  color: #fff;
+}
+
+.indexTile:focus-visible {
+  box-shadow:
+    0 1px 2px rgba(37, 99, 235, 0.3),
+    0 10px 20px -8px rgba(37, 99, 235, 0.55);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .indexTile:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      0 1px 2px rgba(37, 99, 235, 0.3),
+      0 10px 20px -8px rgba(37, 99, 235, 0.55);
+    transition-delay: 0ms, 90ms;
+  }
+  .indexTile:hover::before {
+    clip-path: inset(0);
+  }
+  .indexTile:hover span {
+    color: #fff;
+  }
+}
+
+/* Pressed: goes down a pixel and the light flips to the inside. */
+.indexTile:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: none;
+  transition-delay: 0ms;
+}
+
+.indexTile:active::before {
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35);
+}
+
+/* A finger gets its answer at once: no rise to wait for. */
+@media (hover: none) {
+  .indexTile::before {
+    transition-duration: 80ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indexTile,
+  .indexTile::before {
+    transition: none;
+  }
+  .indexTile:hover,
+  .indexTile:active {
+    transform: none;
+  }
+}
+
+@media (min-width: 1100px) {
+  .index {
+    display: flex;
+    justify-content: center;
+  }
+  .indexTile {
+    padding-inline: var(--hn-around);
+    white-space: nowrap;
+  }
 }
 
 /* A way of working. Reached from a link, it stops clear of the bar. */
@@ -760,18 +885,6 @@
 }
 
 @media (max-width: 899px) {
-  /* Stacked, the three names share a left edge and the list sits centred as one block. */
-  .index {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-    width: fit-content;
-    margin-inline: auto;
-    text-align: left;
-  }
-  .index a {
-    align-items: flex-start;
-  }
   .layout {
     gap: var(--hn-around);
   }

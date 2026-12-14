@@ -108,6 +108,101 @@ export function HomeNextMotion() {
     };
   }, []);
 
+  // Tiles marked data-hn-pull lean on a spring. Under the cursor a tile follows it, most at its
+  // edges and not at all at its centre; outside, the lean fades to nothing over half the gap to the
+  // next tile. So it never jumps as the cursor arrives, no two tiles lean at once, and on leaving it
+  // settles back with a little give. The words inside travel slightly further than the tile.
+  useEffect(() => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches)
+      return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const across = 5;
+    const down = 3;
+    const words = 0.6;
+    const reach = 4;
+    const stiffness = 220;
+    const damping = 20;
+    type Lean = { x: number; y: number; vx: number; vy: number };
+    const at = new WeakMap<HTMLElement, Lean>();
+    const place = (el: HTMLElement, x: number, y: number, by: number) => {
+      el.style.translate =
+        x || y ? `${(x * by).toFixed(2)}px ${(y * by).toFixed(2)}px` : "";
+    };
+    let px = -1e5;
+    let py = -1e5;
+    let frame = 0;
+    let last = 0;
+    const tick = (time: number) => {
+      const dt = Math.min(Math.max((time - last) / 1000, 1 / 240), 1 / 30);
+      last = time;
+      let moving = false;
+      document.querySelectorAll<HTMLElement>("[data-hn-pull]").forEach((el) => {
+        const now = at.get(el) ?? { x: 0, y: 0, vx: 0, vy: 0 };
+        const r = el.getBoundingClientRect();
+        if (!r.width) return;
+        const halfW = r.width / 2;
+        const halfH = r.height / 2;
+        const dx = px - (r.left - now.x + halfW);
+        const dy = py - (r.top - now.y + halfH);
+        const outside = Math.max(Math.abs(dx) - halfW, Math.abs(dy) - halfH, 0);
+        const hold = Math.max(1 - outside / reach, 0);
+        const tx = hold * Math.max(-1, Math.min(1, dx / halfW)) * across;
+        const ty = hold * Math.max(-1, Math.min(1, dy / halfH)) * down;
+        now.vx += ((tx - now.x) * stiffness - now.vx * damping) * dt;
+        now.vy += ((ty - now.y) * stiffness - now.vy * damping) * dt;
+        now.x += now.vx * dt;
+        now.y += now.vy * dt;
+        const still =
+          Math.abs(tx - now.x) < 0.02 &&
+          Math.abs(ty - now.y) < 0.02 &&
+          Math.abs(now.vx) < 0.5 &&
+          Math.abs(now.vy) < 0.5;
+        if (still) {
+          now.x = tx;
+          now.y = ty;
+          now.vx = 0;
+          now.vy = 0;
+        } else {
+          moving = true;
+        }
+        at.set(el, now);
+        place(el, now.x, now.y, 1);
+        Array.from(el.children).forEach((child) =>
+          place(child as HTMLElement, now.x, now.y, words),
+        );
+      });
+      frame = moving ? requestAnimationFrame(tick) : 0;
+    };
+    const wake = () => {
+      if (frame) return;
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    };
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      px = event.clientX;
+      py = event.clientY;
+      wake();
+    };
+    const onLeave = () => {
+      px = -1e5;
+      py = -1e5;
+      wake();
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("scroll", wake, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onLeave);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("scroll", wake);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
+      cancelAnimationFrame(frame);
+      document
+        .querySelectorAll<HTMLElement>("[data-hn-pull], [data-hn-pull] > *")
+        .forEach((el) => (el.style.translate = ""));
+    };
+  }, []);
+
   // Product videos rest on their opening screen (the poster). When one is reached it holds that screen
   // for a beat, then plays from the beginning, once. Reached again, it starts again from the beginning.
   // The visitor can pause or replay each one; a paused video stays paused. Under reduced motion nothing

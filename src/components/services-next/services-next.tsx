@@ -298,9 +298,9 @@ export function ServicesNext({ quotes = "inside" }: { quotes?: "inside" | "toget
           </p>
           <nav className={`${w.index} ${s.enter} ${s.enter4}`} aria-label="On this page">
             {index.map((item) => (
-              <a key={item.n} className={s.link} href={item.href}>
+              <a key={item.n} className={w.indexTile} href={item.href} data-hn-pull>
                 <span className={w.indexNumber}>{item.n}</span>
-                <span>{item.title}</span>
+                <span className={w.indexName}>{item.title}</span>
               </a>
             ))}
           </nav>
