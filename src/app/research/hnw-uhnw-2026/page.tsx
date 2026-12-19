@@ -166,6 +166,7 @@ function Chart({
             <span className={styles.barTrack} aria-hidden="true">
               <span
                 className={bar.tone === "grey" ? `${styles.barFill} ${styles.barFillGrey}` : styles.barFill}
+                data-hn-bar
                 style={{ width: `${bar.share * 100}%` }}
               />
             </span>
@@ -220,7 +221,7 @@ function Leaders({ group }: { group: (typeof hnwLeaders)[number] }) {
               <Named name={name} slot />
             </span>
             <span className={styles.barTrack} aria-hidden="true">
-              <span className={styles.barFill} style={{ width: `${(count / hnwLeaderBase) * 100}%` }} />
+              <span className={styles.barFill} data-hn-bar style={{ width: `${(count / hnwLeaderBase) * 100}%` }} />
             </span>
             <span className={styles.barValue}>{count}</span>
             <span className={styles.tip} role="tooltip">
@@ -389,7 +390,7 @@ export default function HnwUhnwReportPage() {
       <Band id={behaves.id} title={behaves.title}>
         <div className={styles.grid}>
           <Card full finding={behaves.findings[0]} />
-          <Card finding={behaves.findings[1]}>
+          <Card wide finding={behaves.findings[1]}>
             <div className={styles.chart}>
               <p className={styles.chartLabel}>{hnwPlatforms.label}</p>
               <ul className={styles.platforms}>
@@ -408,7 +409,7 @@ export default function HnwUhnwReportPage() {
           </Card>
           <Card finding={behaves.findings[2]} />
           <Card finding={behaves.findings[3]} />
-          <Card finding={behaves.findings[4]} />
+          <Card full finding={behaves.findings[4]} />
           <Card full finding={behaves.findings[5]}>
             <div className={styles.pairs}>
               {hnwCited.firms.map((firm) => (
@@ -441,10 +442,10 @@ export default function HnwUhnwReportPage() {
               ))}
             </div>
           </Card>
-          <Card finding={behaves.findings[6]}>
+          <Card wide finding={behaves.findings[6]}>
             <Chart chart={hnwCharts.sources} value={36} />
           </Card>
-          <Card finding={behaves.findings[7]}>
+          <Card wide finding={behaves.findings[7]}>
             <Chart chart={hnwCharts.leagueTables} stack value={48} />
           </Card>
         </div>

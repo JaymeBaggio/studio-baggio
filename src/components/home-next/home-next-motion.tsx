@@ -694,6 +694,34 @@ export function HomeNextMotion() {
         );
       });
 
+      // Chart bars grow from the axis as their chart is reached, one after another down the chart,
+      // each at its own pace: a bar is a measure, so it is drawn rather than faded.
+      const bars: gsap.core.Tween[] = [];
+      const byChart = new Map<Element, HTMLElement[]>();
+      document.querySelectorAll<HTMLElement>("[data-hn-bar]").forEach((bar) => {
+        const chart = bar.closest("ul, ol") ?? bar;
+        byChart.set(chart, [...(byChart.get(chart) ?? []), bar]);
+      });
+      byChart.forEach((fills, chart) => {
+        gsap.set(fills, { "--hn-bar": 0 });
+        bars.push(
+          gsap.to(fills, {
+            "--hn-bar": 1,
+            duration: 1.1,
+            ease: "power3.out",
+            stagger: {
+              amount: Math.min(0.09 * (fills.length - 1), 0.45),
+              ease: "power1.out",
+            },
+            scrollTrigger: {
+              trigger: chart,
+              start: "top 84%",
+              toggleActions: "play none none none",
+            },
+          }),
+        );
+      });
+
       // How we work: the line follows the scroll; each step wakes as the line reaches it.
       const how = document.querySelector<HTMLElement>("[data-hn-how]");
       const progress =
@@ -764,10 +792,13 @@ export function HomeNextMotion() {
         });
         page?.removeAttribute("data-hn-ready");
         drawn.forEach((split) => split.revert());
-        [...entrances, ...titles].forEach((tween) => {
+        [...entrances, ...titles, ...bars].forEach((tween) => {
           tween.scrollTrigger?.kill();
           tween.kill();
         });
+        byChart.forEach((fills) =>
+          fills.forEach((fill) => fill.style.removeProperty("--hn-bar")),
+        );
         howTween?.scrollTrigger?.kill();
         howTween?.kill();
         stepItems.forEach((step) => delete step.dataset.on);

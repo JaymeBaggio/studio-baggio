@@ -332,12 +332,24 @@
   border-radius: 0;
 }
 
+/* A bar grows from the axis when its chart is reached: the script moves one 0 to 1 value on the
+   bar itself. Left alone, the bar is simply there at full length. */
 .barFill {
   display: block;
   height: 100%;
   background: var(--r-blue);
   border-radius: 0;
+  transform: scaleX(var(--hn-bar, 1));
+  transform-origin: left center;
   transition: filter 160ms ease;
+}
+
+/* Until the script reaches a bar it waits at the axis, so it never shows full and then restarts.
+   Only where scripts run and movement is wanted. */
+@media (prefers-reduced-motion: no-preference) {
+  :global(body[data-hn-js]) .barFill:not([style*="--hn-bar"]) {
+    --hn-bar: 0;
+  }
 }
 
 .barValue {
